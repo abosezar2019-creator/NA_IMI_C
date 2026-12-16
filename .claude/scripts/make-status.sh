@@ -4,7 +4,8 @@
 # الصوت يُحذف: الأغنية تُضاف من مكتبة إنستغرام وقت النشر.
 #
 # الاستخدام:
-#   make-status.sh <input> "السطر الأول" ["السطر الثاني"] [--look warm|bw] [--len 12] [--font ruqaa|amiri] [--out out.mp4]
+#   make-status.sh <input> "السطر الأول" ["السطر الثاني"] [--look warm|bw] [--len 12] [--font ruqaa|amiri] [--y 29] [--out out.mp4]
+#   --y: بُعد النص عن أعلى الشاشة بالمئة (افتراضي 29). خفّضه إذا كانت الأضواء أو التفاصيل في الثلث الأعلى.
 # أمثلة:
 #   make-status.sh media/raw/coffee.mp4 "في ناس بيجوا متل القهوة…" "مُرّة، بس ما منقدر نستغنى عنهم" --look warm
 #   make-status.sh media/raw/chairs.jpg "الكرسي اللي جنبي…" "لسا محجوزلك" --look bw --len 10
@@ -13,10 +14,10 @@ here="$(cd "$(dirname "$0")/.." && pwd)"
 in="${1:?اكتب مسار اللقطة}"; shift
 l1="${1:?اكتب السطر الأول}"; shift
 l2=""; [[ $# -gt 0 && "$1" != --* ]] && { l2="$1"; shift; }
-look=warm len=12 font=ruqaa out="" handle="@na_imi_1"
+look=warm len=12 font=ruqaa out="" handle="@na_imi_1" ypct=29
 while [[ $# -gt 0 ]]; do case "$1" in
   --look) look="$2"; shift 2;; --len) len="$2"; shift 2;; --font) font="$2"; shift 2;;
-  --out) out="$2"; shift 2;; --handle) handle="$2"; shift 2;;
+  --out) out="$2"; shift 2;; --y) ypct="$2"; shift 2;; --handle) handle="$2"; shift 2;;
   *) echo "خيار غير معروف: $1" >&2; exit 1;; esac; done
 [[ -f "$in" ]] || { echo "الملف غير موجود: $in" >&2; exit 1; }
 # أميري مقاييسه الرأسية كبيرة فيحتاج رقم حجم أكبر ليطلع بنفس حجم رقعة
@@ -36,7 +37,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: L,$fname,$fs,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,0,3,8,90,90,560,1
+Style: L,$fname,$fs,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,0,3,8,90,90,$((1920*ypct/100)),1
 Style: H,Amiri,56,&H70FFFFFF,&H70FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,54,54,150,1
 
 [Events]
@@ -46,7 +47,7 @@ Dialogue: 0,0:00:00.00,9:00:00.00,H,,0,0,0,,$handle
 ASS
 
 case "$look" in
-  warm) grade="eq=contrast=1.06:saturation=1.08:brightness=-0.03,colorbalance=rs=.06:gs=.02:bs=-.06:rm=.04:bm=-.04,vignette=PI/5";;
+  warm) grade="eq=contrast=1.06:saturation=1.08:brightness=0,colorbalance=rs=.06:gs=.02:bs=-.06:rm=.04:bm=-.04,vignette=PI/5";;
   bw)   grade="hue=s=0,eq=contrast=1.15:brightness=-0.02,vignette=PI/5";;
   *) echo "اللون: warm أو bw" >&2; exit 1;;
 esac
