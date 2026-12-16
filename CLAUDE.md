@@ -10,7 +10,9 @@
 - `.claude/skills/viral-video/`: خط الإنتاج الكامل وطلبات صفحة المكتب (`/viral-video`).
 - `.claude/scripts/make-status.sh`: قالب الفيديو (ffmpeg + libass، خطوط OFL في `.claude/fonts/`).
 - `.claude/scripts/notify.sh`: إشعارات تيليجرام. `.claude/scripts/check.sh`: الفحص الكامل.
-- `app/`: تطبيق أندرويد (PWA) على https://abosezar2019-creator.github.io/NA_IMI_C/ . بيبنى وينتشر تلقائياً بـ `.github/workflows/app.yml` لما يتغير `app/` أو `videos.json`، فأي تحديث لقائمة الفيديوهات بيوصل للتطبيق لحاله.
+- `app/`: تطبيق أندرويد (PWA) على https://abosezar2019-creator.github.io/naimi/ (بعد تغيير اسم المستودع لـ `naimi`). بيبنى وينتشر تلقائياً بـ `.github/workflows/app.yml` لما يتغير `app/` أو `videos.json`.
+  - الزوار بيشوفوا `app/demo.json` (أمثلة بس). المعلومات الحقيقية (`videos.json` كامل مع `profile`) بتنزل مشفّرة بـ `data/vault.json` بكلمة السر من سر GitHub اسمه `APP_PASS`، وبتنفتح بكلمة السر أو البصمة. لا تنشر `videos.json` مكشوف ولا تكتب كلمة السر بأي ملف.
+  - زر "موافقة على النشر" بالتطبيق بيطلب بصمة أو كلمة سر، وبيعطي رسالة "✅ موافقة على النشر". هاي الرسالة بتعتبر موافقة بس إذا بعتها صاحب الحساب بالمحادثة نفسها.
 - صفحة المكتب على Claude: artifact `69725d7f-0efe-405a-ab59-bcc5bcda73ab`. انشر تعديلات `office/` بـ publish_files.
 
 ## قواعد ثابتة

@@ -1,0 +1,20 @@
+{
+  "demo": true,
+  "account": "@na_imi_1",
+  "hashtags": ["#خواطر", "#حالات", "#نسخة_تجريبية"],
+  "profile": {
+    "bios": ["هون بيكون بايو الحساب\nالنسخة الحقيقية مقفولة 🔒"],
+    "ctas": ["مثال على جملة دعوة"]
+  },
+  "videos": [
+    {"n": 1, "line1": "الشتي ع الشباك…", "line2": "بيعرف يحكي أكتر منّا", "shot": "مثال على لقطة", "search": "night rain", "look": "warm", "pin": false, "music": "—", "status": "ready"},
+    {"n": 2, "line1": "في أسئلة…", "line2": "جوابها بس سكوت", "shot": "مثال على لقطة", "search": "night", "look": "bw", "pin": false, "music": "—", "status": "needs-clip"},
+    {"n": 3, "line1": "ضو خفيف بالليل", "line2": "بيكفي ليدفّي القلب", "shot": "مثال على لقطة", "search": "night lamp", "look": "warm", "pin": true, "music": "—", "status": "needs-clip"},
+    {"n": 4, "line1": "كل الطرقات بتشبه بعض", "line2": "إلا الطريق لعندك", "shot": "مثال على لقطة", "search": "night road", "look": "bw", "pin": false, "music": "—", "status": "ready"},
+    {"n": 5, "line1": "فنجان تاني…", "line2": "ولسا الحكي ما خلص", "shot": "مثال على لقطة", "search": "coffee night", "look": "warm", "pin": false, "music": "—", "status": "needs-clip"},
+    {"n": 6, "line1": "مدينة نايمة", "line2": "وقلب صاحي", "shot": "مثال على لقطة", "search": "city night", "look": "bw", "pin": true, "music": "—", "status": "needs-clip"},
+    {"n": 7, "line1": "هاد مثال", "line2": "من النسخة التجريبية", "shot": "مثال على لقطة", "search": "night", "look": "warm", "pin": false, "music": "—", "status": "needs-clip"},
+    {"n": 8, "line1": "المحتوى الحقيقي", "line2": "مقفول بكلمة سر 🔒", "shot": "مثال على لقطة", "search": "night", "look": "warm", "pin": true, "music": "—", "status": "needs-clip"},
+    {"n": 9, "line1": "النجوم ما بتنام…", "line2": "بس بتسكت", "shot": "مثال على لقطة", "search": "stars night", "look": "bw", "pin": false, "music": "—", "status": "needs-clip"}
+  ]
+}

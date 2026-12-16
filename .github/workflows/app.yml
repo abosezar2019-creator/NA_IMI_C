@@ -14,6 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build
+        # APP_PASS: سر بإعدادات المستودع. بيقفل المعلومات الحقيقية؛ إذا ما كان موجود بتنزل النسخة التجريبية بس.
+        env:
+          APP_PASS: ${{ secrets.APP_PASS }}
         run: bash app/build.sh _site "${GITHUB_SHA::7}"
       - name: Publish to gh-pages
         run: |

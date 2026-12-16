@@ -56,7 +56,17 @@ else echo "· تخطّي فحص المتصفح (playwright غير موجود)"; 
 
 # 6ب) تطبيق الموبايل
 python3 -c "import json;m=json.load(open('app/manifest.webmanifest'));assert m['display']=='standalone' and any(i.get('purpose')=='maskable' for i in m['icons'])" && ok "manifest التطبيق سليم" || bad "manifest التطبيق"
-t=$(mktemp -d); bash app/build.sh "$t/site" check >/dev/null && [[ -s "$t/site/data/videos.json" && -s "$t/site/fonts/ArefRuqaa-Bold.ttf" ]] && grep -q 'na-imi-check' "$t/site/sw.js" && ok "بناء التطبيق" || bad "بناء التطبيق"; rm -rf "$t"
+t=$(mktemp -d); APP_PASS= bash app/build.sh "$t/site" check >/dev/null && [[ -s "$t/site/data/demo.json" && ! -e "$t/site/data/vault.json" && ! -e "$t/site/data/videos.json" && -s "$t/site/fonts/ArefRuqaa-Bold.ttf" ]] && grep -q 'na-imi-check' "$t/site/sw.js" && ok "بناء التطبيق (نسخة الزوار)" || bad "بناء التطبيق"; rm -rf "$t"
+# القفل: البيانات الحقيقية لازم تنزل مشفّرة بس، وتنفك بكلمة السر الصح وما تنفك بالغلط.
+t=$(mktemp -d); line=$(python3 -c "import json;print(json.load(open('content/accounts/na_imi_1/videos.json'))['videos'][0]['line1'])")
+if APP_PASS=check-pass-1 bash app/build.sh "$t/site" check >/dev/null && [[ -s "$t/site/data/vault.json" ]] && ! grep -rqF "$line" "$t/site" \
+  && node -e '
+const {webcrypto:c}=require("crypto"),v=JSON.parse(require("fs").readFileSync(process.argv[1]));const d=s=>Buffer.from(s,"base64");
+const open=async p=>{const b=await c.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);
+ const k=await c.subtle.importKey("raw",await c.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:d(v.salt),iterations:v.iter},b,256),"AES-GCM",false,["decrypt"]);
+ return JSON.parse(new TextDecoder().decode(await c.subtle.decrypt({name:"AES-GCM",iv:d(v.iv)},k,d(v.ct))))};
+(async()=>{const x=await open("check-pass-1");if(!x.videos?.length)process.exit(1);if(await open("wrong-pass-1").then(()=>1,()=>0))process.exit(1)})().catch(()=>process.exit(1))' "$t/site/data/vault.json"
+then ok "قفل المعلومات الحقيقية (تشفير وفك)"; else bad "قفل المعلومات الحقيقية"; fi; rm -rf "$t"
 
 # 7) رسم تجريبي
 if [[ "${1:-}" == "--render" ]]; then

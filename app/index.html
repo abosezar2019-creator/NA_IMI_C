@@ -140,6 +140,17 @@ nav.tabs a.on svg{color:var(--a);filter:drop-shadow(0 0 6px var(--a))}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .install{display:none}.install.on{display:grid}
 a.lnk{color:var(--a);text-decoration:none}
+.demo{grid-template-columns:auto 1fr;align-items:center;gap:12px;border-style:dashed;border-color:var(--a)}
+.demo .lk{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:var(--glow)}
+.demo button{grid-column:1/-1}
+#lockBtn.open{color:var(--a);border-color:var(--a);box-shadow:var(--glow)}
+.vault{display:grid;gap:12px;text-align:center;justify-items:center;padding-top:8px}
+.vault .big{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:var(--glow);border:0;padding:0}
+.vault .big svg{width:44px;height:44px}
+.vault form{display:grid;gap:10px;width:100%}
+.err{color:#ff6b7d;min-height:1.4em}[data-t=dawn] .err{color:#c0182f}
+.okline{color:#3ee0a0}[data-t=dawn] .okline{color:#08865a}
+.or{display:flex;align-items:center;gap:10px;width:100%;color:var(--mute);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -152,11 +163,13 @@ a.lnk{color:var(--a);text-decoration:none}
   <img src="icons/icon-192.png" alt="">
   <div><b>NA_IMI</b><small>@na_imi_1</small></div>
   <span class="sp"></span>
+  <button type="button" id="lockBtn" aria-label="القفل"></button>
   <button type="button" id="themeBtn" aria-label="الثيمات"><svg class="i" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg></button>
 </header>
 
 <main>
   <section id="home">
+    <div class="card demo" id="demoCard" hidden><span class="lk" id="demoIco"></span><div><b>نسخة تجريبية</b><p class="mute small">يلي هون أمثلة بس. المعلومات الحقيقية مقفولة بكلمة سر وبصمة.</p></div><button type="button" class="pri" data-unlock="1">افتح النسخة الحقيقية</button></div>
     <div class="hello"><span class="cal" id="greet"></span><h1 id="headline">خاطرة الليلة</h1></div>
     <div class="card hero" id="tonight"></div>
     <div class="card"><h2>العدّ للنشر <small id="slotLbl"></small></h2><div class="count" id="count">--:--:--</div><p class="mute small" id="slotNote"></p></div>
@@ -228,18 +241,17 @@ const THEMES=[
  {k:"rain",n:"مطر",p:"linear-gradient(170deg,#1b3a66,#050a13)",a:"#8fd0ff",tc:"#050a13"},
  {k:"dawn",n:"فجر",p:"linear-gradient(160deg,#ffffff,#d9defa)",a:"#2f6bff",tc:"#eef0fb"}
 ];
-const BIOS=["كلام ما قدرنا نقوله بصوت عالي\nحالات وخواطر بالليل\nسوريا · لبنان · وكل اللي بيحسّ\nابعتها للي على بالك","لقطة، وسطر، وأغنية على البال\nخواطر بلهجتنا الشامية\nحالات للستوري والواتساب","مش كل شي بينحكى…\nبس في شي بينكتب\nخواطر وحالات من الشام لبيروت"];
-const CTAS=["ابعتها للي على بالك","منشن حدا لازم يشوفها","احفظها لليلة بتحتاجها","كمّلها بالتعليقات"];
+const BIOS=()=>DATA.profile?.bios||[],CTAS=()=>DATA.profile?.ctas||[""];
 const DAYS=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const POSTDAYS=[0,2,4,5,6]; // الأحد، الثلاثاء، الخميس، الجمعة، السبت
 const POST_H=22;
-let DATA={videos:[],hashtags:[]},posted=new Set(LS("posted")||[]),vf="all";
+let DEMO={demo:true,videos:[],hashtags:[]},DATA=DEMO,posted=new Set(LS("posted")||[]),vf="all";
 
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._);t._=setTimeout(()=>t.classList.remove("on"),1900)};
 async function copy(txt,msg){try{await navigator.clipboard.writeText(txt)}catch{const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}toast(msg||"تم النسخ");navigator.vibrate?.(12)}
 const tags=()=>(DATA.hashtags||[]).join(" ");
-const caption=v=>`${v.line1} ${v.line2}\n\n${CTAS[0]}\n\n${tags()}`;
-const stOf=v=>posted.has(v.n)||v.status==="posted"?"posted":v.status;
+const caption=v=>`${v.line1} ${v.line2}\n\n${CTAS()[0]}\n\n${tags()}`;
+const stOf=v=>!DATA.demo&&posted.has(v.n)||v.status==="posted"?"posted":v.status;
 const ST={ready:["ok","جاهز"],"needs-clip":["wait","بدو لقطة"],posted:["done","انتشر"]};
 const badge=v=>{const [c,l]=ST[stOf(v)]||ST["needs-clip"];return `<span class="badge ${c}"><i></i>${l}</span>`};
 const reel=(v,fs,am)=>`<div class="reel ${v.look==="bw"?"bw":"warm"}"><span class="h">@na_imi_1</span><span class="t${am?" am":""}" style="--fs:${fs}px">${esc(v.line1)}<br>${esc(v.line2)}</span></div>`;
@@ -269,7 +281,7 @@ document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!
 
 /* ---------- sheet ---------- */
 function openSheet(html){$("sheet").innerHTML='<div class="grab"></div><button type="button" class="x" data-close="1" aria-label="إغلاق">'+ICON('<path d="M6 6l12 12M18 6L6 18"/>')+'</button>'+html;$("sheet").classList.add("on");$("scrim").classList.add("on")}
-function closeSheet(){$("sheet").classList.remove("on");$("scrim").classList.remove("on")}
+function closeSheet(){$("sheet").classList.remove("on");$("scrim").classList.remove("on");if(authDone){const f=authDone;authDone=null;f(null)}}
 $("scrim").onclick=closeSheet;
 let sy=0;$("sheet").addEventListener("touchstart",e=>sy=e.touches[0].clientY,{passive:true});
 $("sheet").addEventListener("touchend",e=>{if(e.changedTouches[0].clientY-sy>90&&$("sheet").scrollTop<=0)closeSheet()});
@@ -280,11 +292,18 @@ function openVideo(n){const v=DATA.videos.find(x=>x.n===n);if(!v)return;const s=
   <div class="copyrow"><span>${esc(caption(v))}</span><button type="button" data-cp="cap" data-n="${v.n}">نسخ</button></div>
   ${s==="needs-clip"?`<div class="row"><a href="https://www.pexels.com/search/videos/${q}/?orientation=portrait" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" class="pri" style="width:100%">دوّر على لقطة: ${esc(v.search)}</button></a></div><p class="mute small">نزّل لقطة عمودية وابعتها للفريق مع رابطها.</p>`:""}
   ${v.source?`<p class="small mute">مصدر اللقطة: <a class="lnk" href="${esc(/^https:\/\//.test(v.source)?v.source:"#")}" target="_blank" rel="noopener">Pexels</a></p>`:""}
-  ${s!=="needs-clip"?`<button type="button" data-post="${v.n}">${s==="posted"?"رجّعها لغير منشورة":"علّمها إنها انتشرت"}</button>`:""}`)}
+  ${DATA.demo?`<p class="mute small">هاد مثال من النسخة التجريبية.</p><button type="button" data-unlock="1">افتح النسخة الحقيقية</button>`:approveBlock(v,s)}
+  ${!DATA.demo&&s!=="needs-clip"?`<button type="button" data-post="${v.n}">${s==="posted"?"رجّعها لغير منشورة":"علّمها إنها انتشرت"}</button>`:""}`)}
+function approveBlock(v,s){if(s!=="ready")return"";const a=(LS("naimi-approved")||{})[v.n];
+  return a?`<p class="okline small">✅ وافقت على نشره ${esc(new Date(a).toLocaleString("ar"))}</p><button type="button" data-share="${v.n}">ابعت الموافقة مرة تانية</button>`
+   :`<button type="button" class="pri" data-approve="${v.n}">${ICON(FP)} موافقة على النشر</button><p class="mute small">بتتأكّد ببصمتك أو بكلمة السر، وبعدها بتبعت الموافقة للفريق. ما بينتشر شي إلا بموافقتك.</p>`}
 $("sheet").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.close){closeSheet();return}
   if(b.dataset.theme){setTheme(b.dataset.theme);$("sheet").querySelectorAll("[data-theme]").forEach(x=>x.setAttribute("aria-pressed",x===b));navigator.vibrate?.(8)}
   else if(b.dataset.cp==="cap"){const v=DATA.videos.find(x=>x.n===+b.dataset.n);copy(caption(v),"نُسخ الكابشن")}
+  else if(b.dataset.unlock)openLock();
+  else if(b.dataset.approve)approve(+b.dataset.approve);
+  else if(b.dataset.share)shareApproval(+b.dataset.share);
   else if(b.dataset.post){const n=+b.dataset.post;posted.has(n)?posted.delete(n):posted.add(n);LS("posted",[...posted]);renderAll();openVideo(n)}
 });
 
@@ -319,8 +338,8 @@ function renderWeek(){const today=new Date().getDay(),order=[6,0,1,2,3,4,5];
   $("planN").textContent=q.length?`${q.length} باقي`:"";
   $("plan").innerHTML=rows.map(([s,v])=>`<li><span class="d">${DAYS[s.getDay()].replace("ال","")}<b>${s.getDate()}</b></span><span><span class="l">${esc(v.line1)}</span><br><span class="mute small">فيديو ${v.n}</span></span>${badge(v)}</li>`).join("")||'<li><span></span><span class="mute">ما في شي بالخطة.</span><span></span></li>';}
 function renderStudio(){
-  $("bios").innerHTML=BIOS.map((b,i)=>`<div class="copyrow"><span>${esc(b)}</span><button type="button" data-bio="${i}">نسخ</button></div>`).join("");
-  $("ctas").innerHTML=CTAS.map((c,i)=>`<div class="copyrow"><span>${esc(c)}</span><button type="button" data-cta="${i}">نسخ</button></div>`).join("");
+  $("bios").innerHTML=BIOS().map((b,i)=>`<div class="copyrow"><span>${esc(b)}</span><button type="button" data-bio="${i}">نسخ</button></div>`).join("");
+  $("ctas").innerHTML=CTAS().map((c,i)=>`<div class="copyrow"><span>${esc(c)}</span><button type="button" data-cta="${i}">نسخ</button></div>`).join("");
   $("tags").innerHTML=(DATA.hashtags||[]).map(t=>`<span>${esc(t)}</span>`).join("");preview()}
 function preview(){const f=$("sFont").querySelector("[aria-pressed=true]").dataset.v,l=$("sLook").querySelector("[aria-pressed=true]").dataset.v;
   $("pv").className="reel "+l;$("pvT").className="t"+(f==="amiri"?" am":"");$("pvT").innerHTML=esc($("s1").value)+"<br>"+esc($("s2").value)}
@@ -329,14 +348,106 @@ function renderAll(){renderHome();renderVideos();renderWeek();renderStudio();tic
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("#sheet"))return;
   if(b.dataset.open)openVideo(+b.dataset.open);
   else if(b.dataset.f){vf=b.dataset.f;renderVideos()}
-  else if(b.dataset.q==="bio")copy(BIOS[0],"نُسخ البايو");
+  else if(b.dataset.unlock)openLock();
+  else if(b.dataset.q==="bio")copy(BIOS()[0],"نُسخ البايو");
   else if(b.dataset.q==="tags")copy(tags(),"نُسخت الهاشتاغات");
-  else if(b.dataset.bio)copy(BIOS[+b.dataset.bio],"نُسخ البايو");
-  else if(b.dataset.cta)copy(CTAS[+b.dataset.cta]);
+  else if(b.dataset.bio)copy(BIOS()[+b.dataset.bio],"نُسخ البايو");
+  else if(b.dataset.cta)copy(CTAS()[+b.dataset.cta]);
   else if(b.dataset.v&&b.closest(".seg")){b.closest(".seg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));preview()}
 });
 ["s1","s2"].forEach(i=>$(i).addEventListener("input",preview));
-$("cpCap").onclick=()=>copy(`${$("s1").value} ${$("s2").value}\n\n${CTAS[0]}\n\n${tags()}`,"نُسخ الكابشن");
+$("cpCap").onclick=()=>copy(`${$("s1").value} ${$("s2").value}\n\n${CTAS()[0]}\n\n${tags()}`,"نُسخ الكابشن");
+
+/* ---------- القفل: كلمة سر + بصمة ---------- */
+// الزوار بيشوفوا data/demo.json. البيانات الحقيقية بـ data/vault.json مقفولة (AES-GCM)، ومفتاحها بيطلع من كلمة السر.
+// البصمة (WebAuthn): إذا الجهاز بيدعم PRF، البصمة نفسها بتفك المفتاح؛ وإلا المفتاح بينحفظ بالجهاز (غير قابل للتصدير) وما بينستعمل إلا بعد البصمة.
+const LOCKED='<rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',
+ OPENED='<rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7"/>',
+ FP='<path d="M6.5 6.8A7.5 7.5 0 0 1 19.5 12v1"/><path d="M4.5 10a7.6 7.6 0 0 0-.3 2v1.5"/><path d="M8.5 20a14 14 0 0 0 1-5.5V12a2.5 2.5 0 0 1 5 0v1.5"/><path d="M12 12v2.5A15 15 0 0 1 10.8 21"/><path d="M15.5 17.5a19 19 0 0 1-.8 3.2"/><path d="M7 16.5c.2-1 .3-2 .3-3V12a4.7 4.7 0 0 1 9.4 0v2"/><path d="M19.4 16.5c.1-.6.1-1.2.1-1.8"/>';
+const enc=new TextEncoder(),b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64e=u=>btoa(String.fromCharCode(...new Uint8Array(u))),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const PRF_SALT=enc.encode("na-imi-prf-v1");
+let VAULT=null,KEYBITS=null,hiddenAt=0,authDone=null;
+const canBio=async()=>{try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch{return false}};
+async function getVault(){if(VAULT)return VAULT;try{const r=await fetch("data/vault.json",{cache:"no-cache"});if(r.ok)VAULT=await r.json()}catch{}return VAULT}
+const aesKey=(raw,use)=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,use);
+async function decryptWith(key){const v=await getVault();const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(v.iv)},key,b64d(v.ct));return JSON.parse(new TextDecoder().decode(pt))}
+async function passUnlock(p){const v=await getVault();const base=await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,["deriveBits"]);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64d(v.salt),iterations:v.iter},base,256));
+  const d=await decryptWith(await aesKey(bits,["decrypt"]));KEYBITS=bits;return d}
+const idb=(mode,fn)=>new Promise((ok,no)=>{const q=indexedDB.open("naimi",1);q.onupgradeneeded=()=>q.result.createObjectStore("k");q.onerror=()=>no(q.error);
+  q.onsuccess=()=>{const t=q.result.transaction("k",mode),r=fn(t.objectStore("k"));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)}});
+async function assertBio(rec,prf){const a=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:b64d(rec.id),transports:["internal","hybrid"]}],userVerification:"required",timeout:60000,...(prf?{extensions:{prf:{eval:{first:PRF_SALT}}}}:{})}});
+  return a.getClientExtensionResults?.()?.prf?.results?.first||null}
+async function enrollBio(){
+  const cred=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"NA_IMI"},user:{id:rnd(16),name:"na_imi_1",displayName:"NA_IMI"},
+    pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},
+    timeout:60000,extensions:{prf:{eval:{first:PRF_SALT}}}}});
+  const rec={id:b64e(cred.rawId)},ext=cred.getClientExtensionResults?.()||{};
+  let prf=ext.prf?.results?.first||null;
+  if(!prf&&ext.prf?.enabled)prf=await assertBio(rec,true).catch(()=>null);
+  if(prf){const iv=rnd(12);rec.mode="prf";rec.iv=b64e(iv);rec.w=b64e(await crypto.subtle.encrypt({name:"AES-GCM",iv},await aesKey(prf,["encrypt"]),KEYBITS))}
+  else{const k=await aesKey(KEYBITS,["decrypt"]);await idb("readwrite",s=>s.put(k,"vault"));rec.mode="local"}
+  LS("naimi-bio",rec);return rec}
+async function bioUnlock(){const rec=LS("naimi-bio");const prf=await assertBio(rec,rec.mode==="prf");
+  if(rec.mode==="prf"){if(!prf)throw new Error("noprf");
+    KEYBITS=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(rec.iv)},await aesKey(prf,["decrypt"]),b64d(rec.w)));
+    return decryptWith(await aesKey(KEYBITS,["decrypt"]))}
+  const k=await idb("readonly",s=>s.get("vault"));if(!k)throw new Error("nokey");return decryptWith(k)}
+function forgetBio(){LS("naimi-bio",null);return idb("readwrite",s=>s.delete("vault")).catch(()=>{})}
+
+function lockUI(){const open=!DATA.demo;$("lockBtn").innerHTML=ICON(open?OPENED:LOCKED);$("lockBtn").classList.toggle("open",open);
+  $("lockBtn").setAttribute("aria-label",open?"مفتوح، اضغط لتقفل":"مقفول، اضغط لتفتح");$("demoCard").hidden=open;$("demoIco").innerHTML=ICON(LOCKED)}
+function setData(d){DATA=d;renderAll();lockUI()}
+function lockNow(msg){KEYBITS=null;setData(DEMO);closeSheet();if(msg)toast(msg)}
+
+// يفتح شاشة التحقق ويرجّع البيانات الحقيقية، أو null إذا انسكّرت.
+function auth(title,why){return new Promise(async res=>{
+  const v=await getVault(),rec=LS("naimi-bio");
+  if(!v){openSheet(`<div class="vault"><span class="big">${ICON(LOCKED)}</span><h2>النسخة الحقيقية لسا مش منزّلة</h2><p class="mute small">لازم تنحط كلمة السر بإعدادات GitHub (سر اسمه APP_PASS)، وبعدها بتنزل المعلومات هون مقفولة.</p></div>`);authDone=res;return}
+  openSheet(`<div class="vault">${rec?`<button type="button" class="big" id="bioGo" aria-label="افتح بالبصمة">${ICON(FP)}</button>`:`<span class="big">${ICON(LOCKED)}</span>`}
+    <h2>${esc(title)}</h2><p class="mute small">${esc(why)}</p>${rec?'<div class="or">أو بكلمة السر</div>':""}
+    <form id="pwf"><input type="password" id="pw" placeholder="كلمة السر" autocomplete="current-password" aria-label="كلمة السر" required><button type="submit" class="pri" id="pwb">افتح</button></form>
+    <p class="err small" id="aerr" role="alert"></p></div>`);
+  authDone=res;const fin=d=>{authDone=null;res(d)};
+  $("pwf").onsubmit=async e=>{e.preventDefault();const b=$("pwb");$("aerr").textContent="";b.disabled=true;b.textContent="عم يفتح…";
+    try{fin(await passUnlock($("pw").value))}catch{$("aerr").textContent="كلمة السر غلط";$("pw").select();navigator.vibrate?.([30,40,30])}finally{b.disabled=false;b.textContent="افتح"}};
+  if(rec)$("bioGo").onclick=async()=>{$("aerr").textContent="";
+    try{fin(await bioUnlock())}catch(e){
+      if(e.name==="NotAllowedError")$("aerr").textContent="انلغت البصمة. جرّب كمان مرة أو استعمل كلمة السر.";
+      else{await forgetBio();$("aerr").textContent="البصمة ما عادت تفتح (يمكن تغيّرت كلمة السر). افتح بكلمة السر وفعّلها من جديد.";$("bioGo").disabled=true}}};
+})}
+async function setupBio(){if(!KEYBITS){toast("افتح بكلمة السر أول");return}
+  try{await enrollBio();navigator.vibrate?.(15);toast("تفعّلت البصمة ✅");closeSheet()}catch(e){toast(e.name==="NotAllowedError"?"انلغى التفعيل":"ما زبط تفعيل البصمة")}}
+async function openLock(){
+  if(!DATA.demo){const rec=LS("naimi-bio"),bio=await canBio();
+    openSheet(`<div class="vault"><span class="big">${ICON(OPENED)}</span><h2>النسخة الحقيقية مفتوحة</h2><p class="mute small">بتنقفل لحالها إذا سكّرت التطبيق أو تركته بالخلفية أكتر من دقيقتين.</p></div>
+      ${bio?(rec?`<button type="button" id="bioOff">إلغاء البصمة على هالجهاز</button>`:`<button type="button" class="pri" id="bioOn">${ICON(FP)} فعّل البصمة</button>`):`<p class="mute small">هالجهاز ما بيدعم البصمة من المتصفح، فبتضل كلمة السر.</p>`}
+      <button type="button" id="lockNow">${ICON(LOCKED)} اقفل هلّق</button>`);
+    $("lockNow").onclick=()=>lockNow("انقفلت");
+    if($("bioOff"))$("bioOff").onclick=async()=>{await forgetBio();toast("انلغت البصمة");openLock()};
+    if($("bioOn"))$("bioOn").onclick=setupBio;
+    return}
+  const d=await auth("افتح النسخة الحقيقية","ببصمة إصبعك أو بكلمة السر.");
+  if(!d)return;
+  setData(d);navigator.vibrate?.(15);toast("انفتحت ✅");
+  if(!LS("naimi-bio")&&KEYBITS&&await canBio()){
+    openSheet(`<div class="vault"><span class="big">${ICON(FP)}</span><h2>بدك تفتح بالبصمة؟</h2><p class="mute small">المرة الجاية بتفتح ببصمة إصبعك بدل كلمة السر، على هالجهاز بس.</p></div><button type="button" class="pri" id="bioOn">فعّل البصمة</button><button type="button" data-close="1">مش هلّق</button>`);
+    $("bioOn").onclick=setupBio}
+  else closeSheet()}
+
+// الموافقة على النشر: تحقق ببصمة أو كلمة سر، بعدين رسالة موافقة بتنبعت للفريق.
+const approvalText=n=>{const v=DATA.videos.find(x=>x.n===n),a=(LS("naimi-approved")||{})[n];
+  return `✅ موافقة على النشر\nفيديو ${n}: «${v.line1} ${v.line2}»\nالحساب: @na_imi_1\n${new Date(a||Date.now()).toLocaleString("ar")}\n(تأكّدت من تطبيق NA_IMI)`};
+async function shareApproval(n){const t=approvalText(n);
+  if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}
+  copy(t,"نُسخت الموافقة، الصقها للفريق")}
+async function approve(n){const v=DATA.videos.find(x=>x.n===n);if(!v)return;
+  const d=await auth("موافقة على النشر",`فيديو ${n}: ${v.line1} ${v.line2}`);if(!d)return;
+  setData(d);const a=LS("naimi-approved")||{};a[n]=Date.now();LS("naimi-approved",a);navigator.vibrate?.([15,60,15]);
+  openVideo(n);shareApproval(n)}
+
+$("lockBtn").onclick=openLock;
+document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&!DATA.demo&&Date.now()-hiddenAt>120e3)lockNow("انقفلت لحالها");});
 
 /* ---------- routing ---------- */
 const VIEWS=["home","videos","studio","week"];
@@ -353,7 +464,8 @@ if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("l
 
 /* ---------- boot ---------- */
 size();setTheme(LS("theme")||"neon");route();
-fetch("data/videos.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{DATA=d;renderAll()}).catch(()=>{renderAll();toast("ما قدرت حمّل الفيديوهات")});
+lockUI();
+fetch("data/demo.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{DEMO=d;if(DATA.demo)DATA=d;renderAll()}).catch(()=>{renderAll();toast("ما قدرت حمّل الفيديوهات")});
 setInterval(tick,1000);
 }
 </script>
