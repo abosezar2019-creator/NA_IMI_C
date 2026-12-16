@@ -37,8 +37,13 @@ social-media-mgr  → 06-publish.md    (نسخة كل منصة + موعد + مت
 النسخة المستضافة على Claude تحفظ الطلبات في قاعدة بيانات يقرأها الفريق؛ انسخ الأمر من البطاقة (`/viral-video order:<id>`) والصقه في Claude Code.
 
 ## قالب الحالات والخواطر (@na_imi_1)
-الخطة في `content/accounts/na_imi_1/launch-kit.md`. لتحويل لقطة خام لفيديو جاهز:
+الفيديوهات المطلوبة وحالتها في `content/accounts/na_imi_1/videos.json`، والأسلوب في `launch-kit.md`، ومصادر اللقطات في `sources.md`.
+
+أسهل طريقة: ابعت اللقطة مع رابطها، أو اكتب `/status-video` لتعرف شو الباقي. يدوياً:
 ```
 bash .claude/scripts/make-status.sh media/raw/coffee.mp4 "في ناس بيجوا متل القهوة…" "مُرّة، بس ما منقدر نستغنى عنهم" --look warm
 ```
 الخيارات: `--look warm|bw` · `--font ruqaa|amiri` · `--len 12` · `--out ملف.mp4`. الصوت يُحذف والأغنية تُضاف من مكتبة إنستغرام وقت النشر. الخطوط (OFL) في `.claude/fonts/`.
+
+## الفحص
+`bash .claude/scripts/check.sh --render` يفحص السكربتات والوكلاء وقائمة الفيديوهات والمصادر والخطوط والأسرار والصفحة، ويرسم فيديو تجريبي.
