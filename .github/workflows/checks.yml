@@ -1,0 +1,17 @@
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  basic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Block committed env and key files
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)|\.(pem|key)$' | grep -v '\.env\.example$'; then
+            echo "Secret-like file committed"; exit 1
+          fi
