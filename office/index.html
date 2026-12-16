@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتب NA_IMI</title>
-<meta name="claude:search" content="مكتب إلكتروني لوكالة سوشل ميديا NA_IMI بشعارها الأزرق المتوهج: نموذج بريف مقسّم لاستقبال طلبات فيديو جديد أو تحليل صفحة العميل واقتراح محتوى لها على تيك توك وإكس وإنستغرام ويوتيوب وفيسبوك، ولوحة عمل بمراحل الإنتاج من البحث حتى النشر مع بحث وفلترة وحالة مزامنة. كل طلب يفتح ملفاً فيه خط زمني للمراحل ومخرجات كل وكيل وسجل وأمر تشغيل الفريق. يعرض مكاتب فريق الوكلاء وحمل العمل ومواصفات المنصات، ويشبه لوحة كانبان ونظام تذاكر لوكالة تسويق.">
+<meta name="claude:search" content="مكتب إلكتروني لوكالة سوشل ميديا NA_IMI بشعارها الأزرق المتوهج: نموذج بريف مقسّم لاستقبال طلبات فيديو جديد أو تحليل صفحة العميل واقتراح محتوى لها على تيك توك وإكس وإنستغرام ويوتيوب وفيسبوك، ولوحة عمل بمراحل الإنتاج من البحث حتى النشر مع بحث وفلترة وحالة مزامنة. كل طلب يفتح ملفاً فيه خط زمني للمراحل ومخرجات كل وكيل وسجل وأمر تشغيل الفريق. يعرض مكاتب فريق الوكلاء وحمل العمل ومواصفات المنصات، وقسماً لإطلاق حساب إنستغرام فيه معاينة بروفايل وبايو وأول 9 منشورات وخطة نشر، ويشبه لوحة كانبان ونظام تذاكر لوكالة تسويق.">
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -202,13 +202,60 @@ dialog::backdrop{background:#03040acc}
 footer{background:var(--deep);color:#9ca1ad;font-size:14px}
 footer .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 footer code{color:var(--cy);direction:ltr;display:inline-block}
+
+.acct{background:linear-gradient(180deg,var(--deep) 0,var(--deep) 62%,var(--bg) 62%);color:var(--ink)}
+.acct>.wrap>h2,.acct>.wrap>.lead{color:#fff}.acct>.wrap>.lead{color:#b4b9c4}
+.ag{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.ag{grid-template-columns:minmax(0,1fr)}}
+.phone{background:#fff;color:#101218;border-radius:34px;padding:18px 14px 14px;border:8px solid #1b1f33;box-shadow:0 30px 70px #0009;max-width:380px;width:100%;margin-inline:auto}
+.phone .u{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;padding:0 4px 12px}
+.phone .u small{color:#3a8a3a;font-weight:500;font-size:12px}
+.pr{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:0 4px}
+.pr img{width:84px;height:84px;border-radius:50%;border:3px solid #fff;outline:2px solid #d0d4e4;background:#07080d}
+.pr .st{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:12px;color:#555b66}.pr .st b{display:block;font-size:16px;color:#101218}
+.pb{padding:10px 4px 0;font-size:13.5px;line-height:1.55}
+.pb b{display:block}.pb .cat{color:#6b7080}.pb p{white-space:pre-line}
+.pbtn{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 4px 6px}.pbtn span{background:#eef0f4;border-radius:8px;text-align:center;font-size:13px;font-weight:700;padding:6px}
+.hl{display:flex;gap:10px;overflow-x:auto;padding:10px 4px;scrollbar-width:none}
+.hl div{flex:none;width:58px;text-align:center;font-size:11px;color:#333}
+.hl i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#07080d;border:2px solid #d0d4e4;margin-bottom:4px}
+.hl svg{width:24px;height:24px;stroke:#00e5ff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:6px}
+.grid9 button{aspect-ratio:4/5;border:0;border-radius:0;min-height:0;padding:6px;color:#fff;font-size:11px;font-weight:700;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:start;background:var(--g)}
+.grid9 button em{font-style:normal;font-weight:400;opacity:.8;font-size:10px}
+.grid9 button[aria-pressed=true]{outline:3px solid var(--cy);outline-offset:-3px}
+.kit{display:grid;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,22px);display:grid;gap:12px;align-content:start}
+.box h3{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.box h3 small{font-size:13px;font-weight:400;color:var(--mute)}
+.bios{display:grid;gap:8px}
+.bios label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font-weight:400;background:var(--bg)}
+.bios label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.bios input{width:18px;height:18px;min-height:0;margin-top:4px;accent-color:var(--acc)}
+.bios p{white-space:pre-line;font-size:15px}.bios small{color:var(--mute);font-size:13px;display:block;margin-top:4px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.row2{grid-template-columns:minmax(0,1fr)}}
+.copy{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:10px;padding:6px 6px 6px 12px}
+.copy span{flex:1;font-size:15px}.copy button{min-height:36px;font-size:14px}
+.pil{display:grid;gap:10px}
+.pil div{display:grid;gap:4px}.pil div p{display:flex;justify-content:space-between;font-size:15px}.pil div p span{color:var(--mute);font-size:14px}
+.pil .load span{background:var(--c)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:12px}
+.wk div{background:var(--bg);border-radius:8px;padding:8px 2px;color:var(--mute)}
+.wk div.on{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink);font-weight:700}
+.wk div b{display:block;font-size:11px;font-weight:400;margin-top:2px}
+.pdet{background:var(--bg);border-radius:12px;padding:12px;display:grid;gap:6px;font-size:15px}
+.pdet small{color:var(--mute)}
+.comp{border:1px dashed var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.comp ol{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px}
+.htags{display:flex;gap:6px;flex-wrap:wrap}.htags span{background:var(--bg);border-radius:20px;padding:2px 10px;font-size:14px;direction:rtl}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="logo"><img class="ic" src="assets/icon.png" alt=""><img class="wm" src="assets/wordmark.png" alt="NA_IMI" width="96" height="20"></div>
-  <nav id="nav"><a href="#board">لوحة العمل</a><a href="#intake">طلب جديد</a><a href="#team">الفريق</a><a href="#platforms">المنصات</a></nav>
+  <nav id="nav"><a href="#board">لوحة العمل</a><a href="#intake">طلب جديد</a><a href="#account">حسابنا</a><a href="#team">الفريق</a><a href="#platforms">المنصات</a></nav>
   <button class="sync" id="sync" data-s="wait" type="button"><i></i><span id="syncT">جارٍ الاتصال…</span></button>
 </div></header>
 
@@ -272,6 +319,34 @@ footer code{color:var(--cy);direction:ltr;display:inline-block}
       <div class="pv" id="pv"></div>
       <div class="steps" id="steps"></div>
     </aside>
+  </div>
+</div></section>
+
+<section class="band acct" id="account"><div class="wrap">
+  <h2>إطلاق حساب ‎@na_imi_1‎</h2>
+  <p class="lead">الشكل العام الجاهز للحساب الجديد، موجّه لجمهور سوريا ولبنان والشرق الأوسط. اختر البايو وشوف كيف بيطلع، واضغط أي مربع لتشوف فكرة المنشور.</p>
+  <div class="ag">
+    <div class="phone" aria-label="معاينة البروفايل">
+      <div class="u"><span dir="ltr">na_imi_1</span><small>● مربوط بـ vidIQ</small></div>
+      <div class="pr"><img src="assets/icon.png" alt="صورة البروفايل"><div class="st"><div><b>9</b>منشورات</div><div><b>0</b>متابعين</div><div><b>0</b>متابَعين</div></div></div>
+      <div class="pb"><b id="pvName"></b><span class="cat">وكالة تسويق</span><p id="pvBio"></p></div>
+      <div class="pbtn"><span>راسلنا</span><span>واتساب</span></div>
+      <div class="hl" id="hl"></div>
+      <div class="grid9" id="g9"></div>
+    </div>
+    <div class="kit">
+      <div class="box"><h3>البايو <small>أقل من 150 حرف</small></h3><div class="bios" id="bios"></div><button type="button" class="pri" id="cpBio">نسخ البايو المختار</button></div>
+      <div class="row2">
+        <div class="box"><h3>الاسم الظاهر</h3><p class="note">بيدخل بالبحث، فحطينا فيه الكلمات اللي بيدوّر عليها الناس.</p><div class="copy"><span id="nm"></span><button type="button" data-cp="nm">نسخ</button></div><p class="note">التصنيف: <b>وكالة تسويق</b> · الأزرار: <b>رسالة + واتساب</b> لأنه الأكثر استخداماً بالمنطقة.</p></div>
+        <div class="box"><h3>صورة البروفايل والهايلايت</h3><p>شعار N لحاله على خلفية كحلي غامق، بدون الكلمة لأنها ما بتنقرا بحجم صغير. أغلفة الهايلايت أيقونات سماوية على نفس الخلفية.</p><p class="note">الهايلايت يتعبّى بعد أول أعمال حقيقية، وما منحط آراء عملاء قبل ما تجي فعلاً.</p></div>
+      </div>
+      <div class="box" id="postBox"></div>
+      <div class="row2">
+        <div class="box"><h3>محاور المحتوى</h3><div class="pil" id="pil"></div></div>
+        <div class="box"><h3>جدول النشر <small>4 بالأسبوع</small></h3><div class="wk" id="wk"></div><p class="note">ابدأ بالمسا بين 7 و10 بتوقيت دمشق وبيروت. بعد أسبوعين منسحب أرقامك الحقيقية من الحساب المربوط ومنعدّل الأوقات. اللهجة شامية بيضا مفهومة للخليج، والكابشن فيه كلمات فصحى للبحث.</p><div class="htags" id="ht"></div></div>
+      </div>
+      <div class="box comp"><h3>دراسة المنافسين <small>بانتظار موافقتك</small></h3><p>المحلل بيلاقي حسابات وكالات وصنّاع محتوى تسويقي ناجحين بسوريا ولبنان والخليج، وبيطلع منهم:</p><ol><li>شو الهوكات والصيغ والأطوال اللي بتجيب مشاهدات عندهم</li><li>كم مرة بينشروا وشو نسبة الريلز للكاروسيل</li><li>كيف كاتبين البايو وشو بيعرضوا بالهايلايت</li><li>الفراغ اللي ما حدا مغطيه ومنقدر نفوت منه</li></ol><p class="note">التكلفة التقريبية من vidIQ: بحث الحسابات 10 كريديت + 5 كريديت لكل حساب منفحصه. لـ 5 حسابات حوالي 35 كريديت، من رصيد 150.</p></div>
+    </div>
   </div>
 </div></section>
 
@@ -511,7 +586,7 @@ $("retry").onclick=()=>{if(db)flush();else connect()};
 $("sync").onclick=()=>{if(db&&(pend.size||dels.size))flush();else if(!db)toast(mode==="local"?"الصفحة تعمل بدون قاعدة بيانات هنا":"جارٍ الاتصال…");else toast("كل شيء محفوظ ومتزامن")};
 const navL=[...document.querySelectorAll("nav a")];
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)navL.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
-["board","intake","team","platforms"].forEach(i=>io.observe($(i)));
+["board","intake","account","team","platforms"].forEach(i=>io.observe($(i)));
 
 /* ---------- connect ---------- */
 let unsub=null;
@@ -535,6 +610,49 @@ async function connect(){
   },e=>{clearTimeout(slow);lastErr=errMsg(e);setMode("err");toast(lastErr,1)});
 }
 
+
+/* ---------- account launch kit ---------- */
+const NAME="NA_IMI | محتوى وتسويق سوشل ميديا";
+const BIOS=[
+ {t:"منحوّل فكرتك لفيديو بينتشر\nسكربت · تصوير · مونتاج · خطة نشر\nسوريا · لبنان · الشرق الأوسط\nابعتلنا «فيديو» بالرسائل ومنبلّش",w:"مباشر وبيقول شو منعمل"},
+ {t:"فريق محتوى مدعوم بالذكاء الاصطناعي\nريلز وشورتس من البحث للنشر\nلعلامات سوريا ولبنان والخليج\nاطلب بريفك المجاني بالرسائل",w:"بيبرز الذكاء الاصطناعي كميزة"},
+ {t:"عندك مشروع وما حدا شايفه؟\nنحنا منكتب ومنمنتج ومننشر عنك\nسوريا · لبنان · الشرق الأوسط\nراسلنا وخلّينا نبلّش",w:"قريب وبلهجة الناس"}
+];
+const HL=[["أعمالنا",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>'],["كيف منشتغل",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],["قبل وبعد",'<path d="M4 12h16M14 6l6 6-6 6"/>'],["نصايح",'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/>'],["الباقات",'<path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7"/>']];
+const G=["linear-gradient(150deg,#6a3cff,#1b1f63)","linear-gradient(150deg,#00b8d4,#0b2b5a)","linear-gradient(150deg,#4a6cff,#0b0d24)"];
+const POSTS=[
+ {f:"ريل",h:"ليش فيديوهاتك ما عم تنشاف؟ 3 أسباب",p:0,d:"تعليمي سريع 30 ثانية: هوك بأول ثانيتين، 3 أسباب بنص على الشاشة، وCTA «احفظ الفيديو». بيثبت إنه منفهم بالخوارزمية."},
+ {f:"كاروسيل",h:"مقاسات كل منصة بصفحة وحدة",p:0,d:"8 شرايح: تيك توك، ريلز، شورتس، فيسبوك، إكس. محتوى بينحفظ ويرجعوله، والحفظ إشارة قوية لإنستغرام."},
+ {f:"ريل",h:"فريق ذكاء اصطناعي عمل فيديو لمقهى من الصفر",p:1,d:"كواليس: من البريف للبحث للسكربت للمونتاج بـ45 ثانية. بيعرّف بطريقة شغلنا بدون ما يكون إعلان مباشر. يتثبّت."},
+ {f:"كاروسيل",h:"5 هوكات جرّبها بأول ثانيتين",p:0,d:"كل شريحة هوك مع مثال بالعامية الشامية، والأخيرة «أي واحد رح تجرّب؟ قلنا بالتعليقات»."},
+ {f:"ريل",h:"نفس الفيديو، مونتاجين مختلفين",p:2,d:"قبل وبعد: لقطات خام ثم بعد القص والترجمة والموسيقى. بيبيّن الفرق اللي منعمله بعينك."},
+ {f:"منشور",h:"مين نحنا وشو منعمل",p:1,d:"منشور تعريفي ثابت: الخدمات، المنطقة اللي منخدمها، وكيف تبعتلنا طلب. يتثبّت أول الحساب."},
+ {f:"ريل",h:"كيف تعرف أفضل وقت تنشر فيه لجمهورك",p:0,d:"شرح من شاشة الإحصاءات بإنستغرام خطوة بخطوة. بدون أرقام عامة مخترعة، كل واحد بيطلّع وقته من حسابه."},
+ {f:"كاروسيل",h:"غلطات بالبايو بتخسّرك متابعين",p:2,d:"تحليل بايو حسابات وهمية مقابل نسخة مصلّحة. بيفتح باب «ابعتلنا حسابك منحلله»."},
+ {f:"ريل",h:"خلّينا الذكاء الاصطناعي يكتب سكربت… وهي النتيجة",p:1,d:"تجربة حقيقية مع تقييم صريح: شو زبط وشو لازم إيد بشرية. بيبني ثقة وبيجيب تعليقات."}
+];
+const PIL=[["نصايح سوشل ميديا قصيرة","تعليمي، بيجيب حفظ ومشاركة",40,"#6a3cff"],["كواليس الفريق والذكاء الاصطناعي","بيعرّف بطريقة شغلنا",30,"#00b8d4"],["قبل وبعد وتحليل حسابات","بيوري النتيجة وبيجيب طلبات",30,"#4a6cff"]];
+const WK=[["السبت","ريل"],["الأحد",""],["الإثنين","كاروسيل"],["الثلاثاء","ريل"],["الأربعاء",""],["الخميس","ريل"],["الجمعة",""]];
+const TAGS=["#صناعة_محتوى","#تسويق_الكتروني","#سوشال_ميديا","#ريلز","#سوريا","#لبنان"];
+let pSel=2;
+$("bios").innerHTML=BIOS.map((b,i)=>`<label><input type="radio" name="bio" id="bio-${i}" ${i?"":"checked"}><span><p>${esc(b.t)}</p><small>${b.t.length} حرف · ${b.w}</small></span></label>`).join("");
+$("nm").textContent=NAME;$("pvName").textContent=NAME;
+$("hl").innerHTML=HL.map(([n,ic])=>`<div><i><svg viewBox="0 0 24 24">${ic}</svg></i>${n}</div>`).join("");
+$("pil").innerHTML=PIL.map(([n,d,v,c])=>`<div style="--c:${c}"><p><b>${n}</b><span>${v}%</span></p><div class="load"><span style="width:${v}%"></span></div><span class="note">${d}</span></div>`).join("");
+$("wk").innerHTML=WK.map(([d,t])=>`<div class="${t?"on":""}">${d}<b>${t||"راحة"}</b></div>`).join("");
+$("ht").innerHTML=TAGS.map(t=>`<span>${t}</span>`).join("");
+function bio(){const i=BIOS.findIndex((_,k)=>$("bio-"+k).checked);$("pvBio").textContent=BIOS[Math.max(0,i)].t}
+function posts(){
+  $("g9").innerHTML=POSTS.map((x,i)=>`<button type="button" data-p="${i}" style="--g:${G[x.p]}" aria-pressed="${i===pSel}"><em>${x.f}</em>${esc(x.h)}</button>`).join("");
+  const x=POSTS[pSel];
+  $("postBox").innerHTML=`<h3>أول 9 منشورات <small>المربع ${pSel+1} من 9</small></h3><div class="pdet"><small>${x.f} · ${PIL[x.p][0]}</small><b>${esc(x.h)}</b><p>${esc(x.d)}</p></div><p class="note">ننشرها من 9 لـ 1 لتطلع بهالترتيب. منثبّت «مين نحنا» و«فريق ذكاء اصطناعي» و«ليش فيديوهاتك ما عم تنشاف».</p>`;
+}
+$("bios").addEventListener("change",bio);
+$("g9").addEventListener("click",e=>{const b=e.target.closest("button");if(b){pSel=+b.dataset.p;posts()}});
+const cp=async t=>{try{await navigator.clipboard.writeText(t);toast("تم النسخ")}catch{toast("لم يسمح المتصفح بالنسخ، حدّد النص يدوياً",1)}};
+$("cpBio").onclick=()=>cp($("pvBio").textContent);
+document.querySelector('[data-cp="nm"]').onclick=()=>cp(NAME);
+bio();posts();
 typeUI();render();connect();
 }
 </script>
