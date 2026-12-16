@@ -54,6 +54,10 @@ await b.close();if(e.length){console.error(e);process.exit(1)}})().catch(x=>{con
 EOF
 else echo "· تخطّي فحص المتصفح (playwright غير موجود)"; fi
 
+# 6ب) تطبيق الموبايل
+python3 -c "import json;m=json.load(open('app/manifest.webmanifest'));assert m['display']=='standalone' and any(i.get('purpose')=='maskable' for i in m['icons'])" && ok "manifest التطبيق سليم" || bad "manifest التطبيق"
+t=$(mktemp -d); bash app/build.sh "$t/site" check >/dev/null && [[ -s "$t/site/data/videos.json" && -s "$t/site/fonts/ArefRuqaa-Bold.ttf" ]] && grep -q 'na-imi-check' "$t/site/sw.js" && ok "بناء التطبيق" || bad "بناء التطبيق"; rm -rf "$t"
+
 # 7) رسم تجريبي
 if [[ "${1:-}" == "--render" ]]; then
   t=$(mktemp -d); ffmpeg -v error -f lavfi -i color=c=0x1a1208:s=1080x1920:d=3 -frames:v 1 "$t/bg.png" &&
