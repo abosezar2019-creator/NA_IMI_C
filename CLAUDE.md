@@ -10,6 +10,7 @@
 - `.claude/skills/viral-video/`: خط الإنتاج الكامل وطلبات صفحة المكتب (`/viral-video`).
 - `.claude/scripts/make-status.sh`: قالب الفيديو (ffmpeg + libass، خطوط OFL في `.claude/fonts/`).
 - `.claude/scripts/notify.sh`: إشعارات تيليجرام. `.claude/scripts/check.sh`: الفحص الكامل.
+- `app/`: تطبيق أندرويد (PWA) على https://abosezar2019-creator.github.io/NA_IMI_C/ . بيبنى وينتشر تلقائياً بـ `.github/workflows/app.yml` لما يتغير `app/` أو `videos.json`، فأي تحديث لقائمة الفيديوهات بيوصل للتطبيق لحاله.
 - صفحة المكتب على Claude: artifact `69725d7f-0efe-405a-ab59-bcc5bcda73ab`. انشر تعديلات `office/` بـ publish_files.
 
 ## قواعد ثابتة
@@ -18,4 +19,5 @@
 - **الكريديت:** أي أداة vidIQ أو توليد مدفوع: قل السعر وانتظر الموافقة.
 - لا تخترع أرقاماً أو آراء عملاء أو نتائج.
 - `media/raw/` و`media/output/` خارج git عمداً (ملفات كبيرة). الإعدادات (`render` في `videos.json`) تكفي لإعادة أي فيديو.
+- **المستودع عام:** أي شي فيه بينشاف. لا أسرار ولا معلومات شخصية.
 - قبل أي commit مهم شغّل `bash .claude/scripts/check.sh`.

@@ -1,0 +1,24 @@
+name: Deploy NA_IMI app
+# يبني تطبيق NA_IMI وينشره على GitHub Pages (فرع gh-pages) كل ما تتغير ملفاته أو قائمة الفيديوهات.
+on:
+  push:
+    branches: [claude/optimistic-newton-n30q8w, claude/dreamy-volta-5ig6wt]
+    paths: [app/**, content/accounts/**, .claude/fonts/**, .github/workflows/app.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: bash app/build.sh _site "${GITHUB_SHA::7}"
+      - name: Publish to gh-pages
+        run: |
+          cd _site
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Deploy ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
