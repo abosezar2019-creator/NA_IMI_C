@@ -1,0 +1,16 @@
+{
+  "account": "@na_imi_1",
+  "note": "قائمة الفيديوهات المطلوبة. status: needs-clip → ready → posted. ينشر من رقم 9 إلى 1 ليظهر الترتيب صح في الشبكة. حدّث هذا الملف بعد كل فيديو.",
+  "hashtags": ["#خواطر", "#حالات", "#عبارات", "#اشتياق", "#سوريا", "#لبنان"],
+  "videos": [
+    {"n": 1, "line1": "في ناس بيجوا متل القهوة…", "line2": "مُرّة، بس ما منقدر نستغنى عنهم", "shot": "فنجان قهوة وبخار جنب شباك بالليل", "search": "coffee steam window night", "look": "warm", "pin": false, "music": "عود هادي", "status": "needs-clip", "clip": null, "source": null, "output": null},
+    {"n": 2, "line1": "مش كل غياب بُعد…", "line2": "في غياب بيقرّبك أكتر", "shot": "مطر على زجاج سيارة وضو إشارة مغبّش", "search": "rain car window night", "look": "bw", "pin": false, "music": "أغنية حنين", "status": "needs-clip", "clip": null, "source": null, "output": null},
+    {"n": 3, "line1": "بعض الطرقات ما منمشيها لحالنا…", "line2": "حتى لو كنا لحالنا", "shot": "حارة قديمة بالليل وفانوس، مشي بطيء", "search": "old alley night lantern", "look": "warm", "pin": false, "music": "هادية", "status": "needs-clip", "clip": null, "source": null, "output": null},
+    {"n": 4, "line1": "كتبتلك كتير…", "line2": "وما بعتت ولا مرة", "shot": "إيد عم تكتب بدفتر تحت أباجورة", "search": "writing notebook lamp", "look": "bw", "pin": true, "music": "بيانو هادي", "status": "needs-clip", "clip": null, "source": null, "output": null},
+    {"n": 5, "line1": "البحر بيعرف أسراري", "line2": "أكتر منك", "shot": "كورنيش بالليل والأضواء على المي", "search": "sea night city lights", "look": "warm", "pin": false, "music": "أغنية لبنانية هادية", "status": "needs-clip", "clip": null, "source": null, "output": null},
+    {"n": 6, "line1": "الكرسي اللي جنبي…", "line2": "لسا محجوزلك", "shot": "كرسيين فاضيين بقهوة", "search": "empty chairs cafe", "look": "bw", "pin": true, "music": "حنين", "status": "needs-clip", "clip": null, "source": null, "output": null},
+    {"n": 7, "line1": "اشتقتلك…", "line2": "أقصر جملة وأطول شعور", "shot": "شارع بالليل تحت المطر", "search": "rain night street", "look": "warm", "pin": false, "music": "اشتياق", "status": "ready", "clip": "media/raw/rain-street-pexels-35153704.mp4", "source": "https://www.pexels.com/video/moody-nighttime-city-street-with-rain-35153704/", "output": "media/output/07-ishta2tlak.mp4", "render": "--look warm --len 9 --y 14"},
+    {"n": 8, "line1": "أكتر شي بيوجع… ــــــ", "line2": "كمّلها بالتعليقات", "shot": "شاشة غامقة وضو خفيف", "search": "dark candle light", "look": "warm", "pin": true, "music": "هادية", "status": "needs-clip", "clip": null, "source": null, "output": null},
+    {"n": 9, "line1": "وإذا ما رجعت…", "line2": "بيكفي إنك كنت", "shot": "الفجر من شباك وستارة عم تتحرك", "search": "window curtain morning", "look": "bw", "pin": false, "music": "ختام هادي", "status": "needs-clip", "clip": null, "source": null, "output": null}
+  ]
+}
