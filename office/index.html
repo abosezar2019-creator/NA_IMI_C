@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتب وكالة المحتوى</title>
+<meta name="claude:search" content="مكتب إلكتروني لوكالة سوشل ميديا: نموذج لاستقبال طلبات الفيديو والمحتوى لتيك توك وإكس وإنستغرام ويوتيوب وفيسبوك، ولوحة عمل بمراحل الإنتاج من البحث حتى النشر. يعرض مكاتب فريق الوكلاء (المحلل، المدير، الكاتب، المونتير) وحمل العمل على كل منهم ومواصفات كل منصة. يشبه لوحة كانبان ونظام تذاكر لوكالة تسويق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#ecedef);--mute:light-dark(#5b6068,#9ba0a8);--line:light-dark(#d3d5d9,#2c2f33);--acc:#ff4f00;--deep:light-dark(#111214,#0b0c0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}h3{font-size:18px}
+p{margin:0}.mute{color:var(--mute)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--acc);display:grid;place-items:center;font-style:normal}
+nav{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}
+nav a{color:#c9ccd1;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover,nav a.on{color:#fff;background:#ffffff14}
+.hero{background:var(--deep);color:#fff;padding-top:8px}
+.hero .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.hero p{color:#b8bcc3;max-width:60ch;margin-top:8px}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stats b{display:block;font-size:34px;line-height:1}.stats span{color:#9ba0a8;font-size:14px}
+.stats .hot b{color:var(--acc)}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.col{background:#1d1f22;border-radius:14px;padding:10px;min-height:260px;scroll-snap-align:start}
+.col h3{font-size:15px;display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px;color:#e6e7e9}
+.col h3 small{color:#8d929a;font-weight:400;font-size:13px;display:block}
+.col h3 em{font-style:normal;background:#ffffff1a;border-radius:20px;padding:0 9px;font-size:13px}
+.tk{background:#fff;color:#111214;border-radius:10px;padding:12px;margin-bottom:8px;border:0;width:100%;text-align:start;min-height:0;display:block}
+.tk:hover{box-shadow:0 0 0 2px var(--acc)}
+.tk b{display:block;font-size:15px;line-height:1.35}
+.tk .meta{display:flex;justify-content:space-between;gap:6px;margin-top:8px;font-size:13px;color:#5b6068;flex-wrap:wrap}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:13px;border-radius:20px;padding:1px 8px;background:#eef0f2;color:#111214;display:inline-flex;align-items:center;gap:5px}
+.chip:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.empty{color:#6f747c;font-size:14px;padding:8px 4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border-radius:16px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.full{grid-column:1/-1}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:500;font-size:15px;margin-bottom:6px}
+.pf{display:flex;gap:8px;flex-wrap:wrap}
+.pf label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;cursor:pointer;font-weight:400}
+.pf input{width:18px;height:18px;min-height:0;accent-color:var(--acc)}
+.pf label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.note{font-size:14px;color:var(--mute)}
+.steps{display:grid;gap:0;counter-reset:s}
+.steps div{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps i{counter-increment:s;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:700}
+.steps i:before{content:counter(s)}
+.steps .gate i{background:var(--acc);color:#fff}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.desk{background:var(--card);border-radius:16px;padding:20px;display:grid;gap:10px;align-content:start}
+.desk .hd{display:flex;align-items:center;gap:12px}
+.av{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--deep);flex:none}
+.av svg{width:30px;height:30px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.desk code{font-size:13px;color:var(--mute);direction:ltr;display:block;text-align:start}
+.load{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.load span{display:block;height:100%;background:var(--acc)}
+.desk ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:15px}
+.plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.plat{background:var(--card);border-radius:16px;padding:18px;border-top:6px solid var(--c)}
+.plat dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.plat dt{color:var(--mute)}.plat dd{margin:0}
+dialog{border:0;border-radius:18px;padding:0;width:min(760px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.dh{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:start}
+.db{padding:18px 22px;display:grid;gap:16px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kv div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.kv small{display:block;color:var(--mute);font-size:13px}
+.out{border:1px solid var(--line);border-radius:12px;padding:12px}
+.out h3{font-size:15px;display:flex;justify-content:space-between}
+.out pre{white-space:pre-wrap;font:inherit;font-size:15px;margin:8px 0 0;max-height:240px;overflow:auto}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.cmd{display:flex;gap:8px;align-items:center;background:var(--deep);color:#fff;border-radius:10px;padding:6px 6px 6px 12px;direction:ltr}
+.cmd code{flex:1;overflow-wrap:anywhere;font-size:14px}
+.cmd button{background:#ffffff1a;border:0;color:#fff;min-height:36px}
+.toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{background:var(--deep);color:#9ba0a8;font-size:14px}
+.banner{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-radius:10px;padding:10px 14px;font-size:14px;margin-top:14px;display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><i>▶</i> وكالة المحتوى</div>
+  <nav class="scroll" id="nav">
+    <a href="#board">لوحة العمل</a><a href="#intake">طلب جديد</a><a href="#team">الفريق</a><a href="#platforms">المنصات</a>
+  </nav>
+</div></header>
+
+<section class="hero band" id="board"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>لوحة عمل الفريق</h1>
+      <p>كل طلب يدخل من هنا ويمر على المحلل ثم المدير ثم الكاتب ثم المونتير حتى النشر. افتح أي بطاقة لرؤية ما سلّمه كل وكيل.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="board" id="cols"></div>
+  <div class="banner" id="offline">هذه النسخة محفوظة في متصفحك فقط، والوكلاء لن يروها. افتح الصفحة وأنت مسجّل الدخول في Claude ليستلم الفريق الطلبات.</div>
+</div></section>
+
+<section class="band" id="intake"><div class="wrap grid2">
+  <div>
+    <h2>طلب عمل جديد</h2>
+    <p class="mute" style="margin-bottom:16px">املأ البريف، وسيظهر الطلب في عمود «وارد» ليبدأ المحلل عليه.</p>
+    <form id="f">
+      <label>العميل أو العلامة<input id="client" required placeholder="مثال: مقهى البن"></label>
+      <label>الموعد النهائي<input id="deadline" type="date"></label>
+      <label class="full">موضوع الفيديو أو الحملة<input id="topic" required placeholder="مثال: 3 أخطاء تفسد قهوتك في البيت"></label>
+      <fieldset class="full"><legend>المنصات</legend><div class="pf" id="pf"></div></fieldset>
+      <label>الهدف<select id="goal"><option>مشاهدات ووصول</option><option>متابعين جدد</option><option>تفاعل وتعليقات</option><option>مبيعات أو زيارات</option><option>توعية بالعلامة</option></select></label>
+      <label>الصيغة<select id="format"><option>فيديو قصير 9:16</option><option>فيديو طويل 16:9</option><option>كاروسيل صور</option><option>ثريد نصي</option><option>حملة متعددة الصيغ</option></select></label>
+      <label>المدة<select id="duration"><option>15–30 ثانية</option><option selected>30–45 ثانية</option><option>60–90 ثانية</option><option>3–10 دقائق</option><option>أكثر من 10 دقائق</option></select></label>
+      <label>اللغة أو اللهجة<select id="dialect"><option>شامية</option><option>خليجية</option><option>مصرية</option><option>عربية فصحى مبسطة</option><option>مغاربية</option><option>إنجليزية</option></select></label>
+      <label>الجمهور المستهدف<input id="audience" placeholder="مثال: شباب 18–30 مهتمون بالقهوة"></label>
+      <label>المادة الخام<select id="material"><option>عندي تصوير جاهز</option><option>توليد بالذكاء الاصطناعي</option><option>صور ومقاطع مخزنة مرخّصة</option><option>غير محدد بعد</option></select></label>
+      <label class="full">ملاحظات وروابط<textarea id="notes" placeholder="حسابات منافسين، ستايل تحبه، روابط المادة الخام…"></textarea></label>
+      <div class="full acts"><button class="pri" type="submit">إرسال للفريق</button><button type="reset">مسح</button></div>
+    </form>
+  </div>
+  <div>
+    <h2>مسار الطلب</h2>
+    <p class="mute" style="margin-bottom:8px">يتواصل الوكلاء عبر مجلد مشترك، ويتوقف العمل عند النقاط البرتقالية لأخذ موافقتك.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</div></section>
+
+<section class="band" id="team" style="background:var(--card)"><div class="wrap">
+  <h2>مكاتب الفريق</h2>
+  <p class="mute" style="margin-bottom:18px">حمل العمل الحالي لكل وكيل من الطلبات المفتوحة.</p>
+  <div class="team" id="desks"></div>
+</div></section>
+
+<section class="band" id="platforms"><div class="wrap">
+  <h2>المنصات التي نخدمها</h2>
+  <p class="mute" style="margin-bottom:18px">مواصفات تقريبية يعتمدها المونتير والكاتب، وقد تغيّرها المنصات.</p>
+  <div class="plats" id="plats"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">لتشغيل الفريق على طلب: افتح البطاقة وانسخ الأمر، ثم الصقه في Claude Code داخل مستودع NA_IMI_C.</div></footer>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const P=[
+ {k:"tiktok",n:"تيك توك",c:"#25F4EE",spec:[["المقاس","9:16"],["الأنسب","21–60 ثانية"],["الهوك","أول ثانيتين"],["الكابشن","قصير + 3–5 هاشتاغ"]]},
+ {k:"instagram",n:"إنستغرام",c:"#E1306C",spec:[["المقاس","Reels 9:16، منشور 4:5"],["الأنسب","15–90 ثانية"],["الكاروسيل","حتى 20 شريحة"],["الكابشن","سطر هوك + CTA"]]},
+ {k:"youtube",n:"يوتيوب",c:"#FF0000",spec:[["Shorts","9:16 حتى 3 دقائق"],["الطويل","16:9، 8–15 دقيقة شائع"],["العنوان","أقل من 60 حرفاً"],["الأهم","الصورة المصغّرة"]]},
+ {k:"facebook",n:"فيسبوك",c:"#1877F2",spec:[["المقاس","Reels 9:16، فيديو 1:1"],["الأنسب","30–90 ثانية"],["الترجمة","ضرورية، المشاهدة صامتة"],["الجمهور","أكبر عمراً غالباً"]]},
+ {k:"x",n:"إكس",c:"#8a8f98",spec:[["الفيديو","16:9 أو 1:1"],["المدة","حتى 2:20 للحساب العادي"],["النص","ثريد بهوك في أول تغريدة"],["الأنسب","آراء وأخبار سريعة"]]}
+];
+const S=[
+ {k:"inbox",n:"وارد",who:"بانتظار البدء"},
+ {k:"research",n:"بحث وتحليل",who:"social-analytics",out:"01-research"},
+ {k:"brief",n:"الفكرة والخطة",who:"social-media-manager",out:"02-brief",gate:1},
+ {k:"script",n:"الكتابة",who:"content-writer",out:"03-script"},
+ {k:"review",n:"مراجعة الانتشار",who:"social-analytics",out:"04-review"},
+ {k:"edit",n:"المونتاج",who:"video-editor",out:"05-edit-plan",gate:1},
+ {k:"ready",n:"جاهز للنشر",who:"social-media-manager",out:"06-publish"},
+ {k:"live",n:"منشور",who:"متابعة الأداء"}
+];
+const A=[
+ {k:"social-analytics",n:"المحلل",r:"يحلل المنصات والمنافسين والترندات والتعليقات",t:["ما الذي ينجح الآن ولماذا","5 زوايا مدعومة بالأرقام","تقييم السكربت من 10"],ic:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
+ {k:"social-media-manager",n:"المدير",r:"يختار الفكرة ويضع خطة النشر وينسّق الفريق",t:["البريف ووعد الفيديو","المنصات وأوقات النشر","نسخة كل منصة"],ic:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'},
+ {k:"content-writer",n:"الكاتب",r:"يكتب الهوكات والسكربت والكابشن",t:["5 هوكات بديلة","سكربت مشهد بمشهد","عناوين وهاشتاغات"],ic:'<path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/>'},
+ {k:"video-editor",n:"المونتير",r:"يحوّل السكربت إلى فيديو جاهز للمنصات",t:["خطة لقطات بالتوقيت","ترجمة وموسيقى","قص للمقاسات"],ic:'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/>'}
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const pOf=k=>P.find(p=>p.k===k);
+let orders=[],db=null,live=false,cur=null;
+
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._);t._=setTimeout(()=>t.classList.remove("on"),2200)};
+
+$("pf").innerHTML=P.map(p=>`<label><input type="checkbox" id="p-${p.k}" value="${p.k}" ${p.k!=="x"?"checked":""}><span class="chip" style="--c:${p.c};background:none;padding:0">${p.n}</span></label>`).join("");
+$("steps").innerHTML=S.slice(1).map(s=>`<div class="${s.gate?"gate":""}"><i></i><span><b>${s.n}</b><br><span class="mute">${s.who}${s.out?' ← <bdi dir="ltr">'+s.out+".md</bdi>":""}${s.gate?" · موافقتك قبل المتابعة":""}</span></span></div>`).join("");
+$("plats").innerHTML=P.map(p=>`<div class="plat" style="--c:${p.c}"><h3>${p.n}</h3><dl>${p.spec.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></div>`).join("");
+
+const chips=o=>`<div class="chips">${(o.platforms||[]).map(k=>{const p=pOf(k);return p?`<span class="chip" style="--c:${p.c}">${p.n}</span>`:""}).join("")}</div>`;
+const late=o=>o.deadline&&o.deadline<today()&&o.stage!=="live";
+
+function render(){
+  $("cols").innerHTML=S.map(s=>{const list=orders.filter(o=>o.stage===s.k);
+    return `<div class="col"><h3><span>${s.n}<small>${esc(s.who)}</small></span><em>${list.length}</em></h3>${list.length?list.map(o=>`<button class="tk" data-id="${esc(o.id)}"><b>${esc(o.topic)}</b>${chips(o)}<div class="meta"><span>${esc(o.client)}</span><span ${late(o)?'style="color:#d4380d;font-weight:700"':""}>${o.deadline?esc(o.deadline):"بدون موعد"}</span></div></button>`).join(""):'<div class="empty">لا طلبات</div>'}</div>`}).join("");
+  const open=orders.filter(o=>o.stage!=="live");
+  $("stats").innerHTML=[["طلبات مفتوحة",open.length,1],["بانتظار موافقتك",orders.filter(o=>S.find(s=>s.k===o.stage)?.gate).length],["متأخرة",orders.filter(late).length],["منشورة",orders.filter(o=>o.stage==="live").length]].map(([l,v,h])=>`<div class="${h?"hot":""}"><b>${v}</b><span>${l}</span></div>`).join("");
+  const max=Math.max(1,...A.map(a=>open.filter(o=>S.find(s=>s.k===o.stage)?.who===a.k).length));
+  $("desks").innerHTML=A.map(a=>{const n=open.filter(o=>S.find(s=>s.k===o.stage)?.who===a.k).length;
+    return `<div class="desk"><div class="hd"><div class="av"><svg viewBox="0 0 24 24">${a.ic}</svg></div><div><h3>${a.n}</h3><code>${a.k}</code></div></div><p>${a.r}</p><ul>${a.t.map(x=>`<li>${x}</li>`).join("")}</ul><div><div class="load"><span style="width:${n/max*100}%"></span></div><p class="note" style="margin-top:6px">${n?n+" طلب على مكتبه الآن":"متفرغ"}</p></div></div>`}).join("");
+}
+
+function openOrder(id){
+  const o=orders.find(x=>x.id===id);if(!o){if($("dlg").open)$("dlg").close();return}cur=id;
+  const si=S.findIndex(s=>s.k===o.stage),st=S[si];
+  const cmd=`/viral-video order:${o.id}`;
+  $("dlg").innerHTML=`<div class="dh"><div><p class="mute" style="font-size:14px">${esc(o.client)} · ${st.n}</p><h2 style="font-size:24px">${esc(o.topic)}</h2>${chips(o)}</div><button id="x" aria-label="إغلاق">✕</button></div>
+  <div class="db">
+   <div class="kv">${[["الهدف",o.goal],["الصيغة",o.format],["المدة",o.duration],["اللهجة",o.dialect],["الجمهور",o.audience||"—"],["المادة الخام",o.material],["الموعد",o.deadline||"—"],["المسؤول الآن",st.who]].map(([a,b])=>`<div><small>${a}</small>${esc(b)}</div>`).join("")}</div>
+   ${o.notes?`<div><b>ملاحظات</b><p class="mute" style="white-space:pre-wrap">${esc(o.notes)}</p></div>`:""}
+   <div><b>شغّل الفريق على هذا الطلب</b><p class="note" style="margin:4px 0 8px">انسخ الأمر والصقه في Claude Code داخل المستودع.</p><div class="cmd"><code>${esc(cmd)}</code><button id="cp">نسخ</button></div></div>
+   ${S.filter(s=>s.out).map(s=>{const v=o.outputs?.[s.out];return `<div class="out"><h3><span>${s.n}</span><span class="mute" style="font-weight:400" dir="ltr">${s.out}.md</span></h3>${v?`<pre>${esc(v)}</pre>`:`<p class="note">لم يُسلَّم بعد</p>`}</div>`}).join("")}
+   <div class="acts">
+    ${si>0?`<button id="bk">→ إرجاع إلى ${S[si-1].n}</button>`:""}
+    ${si<S.length-1?`<button class="pri" id="fw">${st.gate?"موافق، ":""}نقل إلى ${S[si+1].n}</button>`:""}
+    <button id="del" style="margin-inline-start:auto">حذف</button>
+   </div>
+  </div>`;
+  $("x").onclick=()=>$("dlg").close();
+  $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(cmd);toast("تم النسخ")}catch{toast("انسخ الأمر يدوياً")}};
+  if($("bk"))$("bk").onclick=()=>move(o,-1);
+  if($("fw"))$("fw").onclick=()=>move(o,1);
+  $("del").onclick=()=>{if($("del").dataset.c){remove(o.id);$("dlg").close()}else{$("del").dataset.c=1;$("del").textContent="اضغط مجدداً للتأكيد"}};
+  if(!$("dlg").open)$("dlg").showModal();
+}
+
+async function save(o){
+  if(live){try{await db.doc("orders/"+o.id).set(o)}catch(e){toast("تعذّر الحفظ")}}
+  else{const i=orders.findIndex(x=>x.id===o.id);i<0?orders.push(o):orders[i]=o;local();render()}
+}
+async function remove(id){
+  if(live){try{await db.doc("orders/"+id).delete()}catch{toast("تعذّر الحذف")}}
+  else{orders=orders.filter(o=>o.id!==id);local();render()}
+}
+function move(o,d){
+  const i=S.findIndex(s=>s.k===o.stage)+d;if(i<0||i>=S.length)return;
+  const n={...o,stage:S[i].k,waiting:false,updated:new Date().toISOString(),log:[...(o.log||[]),{at:new Date().toISOString(),to:S[i].k}]};
+  save(n).then(()=>{toast("نُقل إلى "+S[i].n);if(!live)openOrder(n.id)});
+}
+function local(){try{localStorage.setItem("agency-orders",JSON.stringify(orders))}catch{}}
+
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const platforms=P.map(p=>p.k).filter(k=>$("p-"+k).checked);
+  if(!platforms.length){toast("اختر منصة واحدة على الأقل");return}
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const o={id,stage:"inbox",platforms,outputs:{},log:[],created:new Date().toISOString()};
+  for(const k of["client","topic","goal","format","duration","dialect","audience","material","notes","deadline"])o[k]=$(k).value.trim();
+  save(o).then(()=>{toast("وصل الطلب للفريق");$("f").reset();location.hash="board"});
+});
+
+$("cols").addEventListener("click",e=>{const b=e.target.closest(".tk");if(b)openOrder(b.dataset.id)});
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+
+try{orders=JSON.parse(localStorage.getItem("agency-orders")||"[]")}catch{orders=[]}
+render();
+const fallback=setTimeout(()=>{if(!live)$("offline").style.display="block"},10000);
+
+(async()=>{
+  db=await window.claude?.use?.("db").catch(()=>null);
+  if(!db){clearTimeout(fallback);$("offline").style.display="block";return}
+  db.collection("orders").onSnapshot(snap=>{
+    clearTimeout(fallback);live=true;$("offline").style.display="none";
+    orders=snap.docs.map(d=>d.data()).sort((a,b)=>(a.created<b.created?1:-1));
+    render();
+    if($("dlg").open&&cur)openOrder(cur);
+  },()=>{clearTimeout(fallback);$("offline").style.display="block"});
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
