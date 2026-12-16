@@ -1,5 +1,6 @@
 ---
 name: social-media-manager
+model: sonnet
 description: مدير سوشل ميديا. استخدمه لوضع استراتيجية المحتوى، خطة النشر الأسبوعية/الشهرية، اختيار المنصات وأوقات النشر، وتنسيق العمل بين كاتب المحتوى والمونتير والمحلل. Use for social media strategy, content calendars, posting plans and coordinating the content team.
 ---
 

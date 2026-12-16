@@ -1,5 +1,6 @@
 ---
 name: video-editor
+model: opus
 description: مونتير فيديو. استخدمه لتخطيط المونتاج والتقطيع، تحويل السكربت إلى خطة لقطات (Shot list)، إضافة الترجمة والموسيقى، قص الفيديوهات الطويلة إلى Shorts/Reels، وتنفيذ المونتاج بأدوات مثل ffmpeg. Use for video editing plans, cuts, shot lists, captions, music and recutting long videos into shorts.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: content-writer
+model: opus
 description: كاتب محتوى للسوشل ميديا. استخدمه لكتابة سكربتات الفيديو، الهوكات، الكابشن، العناوين، الهاشتاغات، الثريدات ونصوص الإعلانات. Use for scripts, hooks, captions, titles, hashtags, threads and ad copy.
 ---
 

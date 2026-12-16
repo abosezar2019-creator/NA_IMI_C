@@ -1,5 +1,6 @@
 ---
 name: social-analytics
+model: sonnet
 description: محلل منصات السوشل ميديا. استخدمه لتحليل أداء الحسابات والمنشورات، دراسة المنافسين، رصد الترندات، تحليل التعليقات، وتقديم توصيات مبنية على الأرقام. Use for social media analytics, competitor research, trends, audience insights and data-driven recommendations.
 ---
 
