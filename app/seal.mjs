@@ -5,7 +5,7 @@ import { webcrypto as c } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 const pass = process.env.APP_PASS || "";
-if (pass.length < 8) { console.error("APP_PASS لازم يكون 8 أحرف أو أكتر"); process.exit(2); }
+if (!/^[A-Za-z0-9]{6,}$/.test(pass)) { console.error("APP_PASS لازم يكون 6 أرقام أو أحرف إنكليزي أو أكتر"); process.exit(2); }
 const plain = new TextEncoder().encode(JSON.stringify(JSON.parse(readFileSync(process.argv[2], "utf8"))));
 
 // الملح ثابت حتى يضل المفتاح نفسه بين النسخ (والبصمة المفعّلة تضل شغّالة)؛ ما لازم يكون سري.
