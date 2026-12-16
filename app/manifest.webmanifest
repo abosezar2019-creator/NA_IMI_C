@@ -8,20 +8,115 @@
   "start_url": "./#home",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
   "orientation": "portrait",
   "background_color": "#07060d",
   "theme_color": "#07060d",
-  "categories": ["social", "productivity", "photo"],
+  "categories": [
+    "social",
+    "productivity",
+    "photo"
+  ],
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
-    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/monochrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "monochrome"
+    }
   ],
   "shortcuts": [
-    {"name": "الفيديوهات", "url": "./#videos", "icons": [{"src": "icons/mark-96.png", "sizes": "96x96"}]},
-    {"name": "الاستوديو", "url": "./#studio", "icons": [{"src": "icons/mark-96.png", "sizes": "96x96"}]},
-    {"name": "جدول النشر", "url": "./#week", "icons": [{"src": "icons/mark-96.png", "sizes": "96x96"}]}
-  ]
+    {
+      "name": "الفيديو الجاي",
+      "short_name": "الجاي",
+      "description": "الخاطرة الجاية والكابشن",
+      "url": "./#next",
+      "icons": [
+        {
+          "src": "icons/sc-next.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "افتح بالبصمة",
+      "short_name": "بصمة",
+      "description": "افتح النسخة الحقيقية",
+      "url": "./#unlock",
+      "icons": [
+        {
+          "src": "icons/sc-lock.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "الفيديوهات",
+      "short_name": "الفيديوهات",
+      "description": "شبكة أول 9 فيديوهات",
+      "url": "./#videos",
+      "icons": [
+        {
+          "src": "icons/sc-grid.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "جدول النشر",
+      "short_name": "الجدول",
+      "description": "مواعيد النشر",
+      "url": "./#week",
+      "icons": [
+        {
+          "src": "icons/sc-week.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
 }

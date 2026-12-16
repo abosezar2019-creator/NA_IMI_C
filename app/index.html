@@ -140,6 +140,18 @@ nav.tabs a.on svg{color:var(--a);filter:drop-shadow(0 0 6px var(--a))}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .install{display:none}.install.on{display:grid}
 a.lnk{color:var(--a);text-decoration:none}
+/* One UI: منطقة عرض كبيرة فوق، والأزرار تحت قريبة من الإبهام، وعنوان صغير بيبيّن لما تنزل */
+html{overscroll-behavior-y:none}
+header{position:sticky;top:0;z-index:6;transition:background .25s,box-shadow .25s}
+header.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+header .who,header .ttl{grid-area:1/1;transition:opacity .25s,transform .25s}
+header .stack{display:grid}
+header .ttl{font-size:19px;font-weight:700;opacity:0;transform:translateY(6px);align-self:center}
+header.scrolled .who{opacity:0;transform:translateY(-6px)}header.scrolled .ttl{opacity:1;transform:none}
+section>h1,.hello{padding-top:clamp(24px,8vh,90px)}
+section>h1{font-size:34px}
+.demo+.hello{padding-top:6px}
+.share .src{direction:ltr;text-align:start;word-break:break-all;font-size:13px}
 .demo{grid-template-columns:auto 1fr;align-items:center;gap:12px;border-style:dashed;border-color:var(--a)}
 .demo .lk{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:var(--glow)}
 .demo button{grid-column:1/-1}
@@ -159,9 +171,9 @@ a.lnk{color:var(--a);text-decoration:none}
 <img class="N" src="icons/icon-512.png" alt="" aria-hidden="true">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--b)"/><stop offset="1" stop-color="var(--a)"/></linearGradient></defs></svg>
 
-<header>
+<header id="hdr">
   <img src="icons/icon-192.png" alt="">
-  <div><b>NA_IMI</b><small>@na_imi_1</small></div>
+  <div class="stack"><div class="who"><b>NA_IMI</b><small>@na_imi_1</small></div><span class="ttl" id="ttl" aria-hidden="true"></span></div>
   <span class="sp"></span>
   <button type="button" id="lockBtn" aria-label="القفل"></button>
   <button type="button" id="themeBtn" aria-label="الثيمات"><svg class="i" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg></button>
@@ -450,10 +462,30 @@ $("lockBtn").onclick=openLock;
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&!DATA.demo&&Date.now()-hiddenAt>120e3)lockNow("انقفلت لحالها");});
 
 /* ---------- routing ---------- */
-const VIEWS=["home","videos","studio","week"];
-function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"home";
+let pendingNext=false;
+const VIEWS=["home","videos","studio","week"],VN={home:"الرئيسية",videos:"الفيديوهات",studio:"الاستوديو",week:"جدول النشر"};
+// اختصارات الأيقونة (ضغطة مطوّلة): #next و #unlock
+function route(){const h=location.hash.slice(1);
+  if(h==="next"||h==="unlock"){history.replaceState(null,"","#home");route();
+    if(h==="unlock")openLock();else if(!DATA.videos.length)pendingNext=true;else{const v=nextVideo();v?openVideo(v.n):toast("ما في فيديو جاي")}return}
+  const v=VIEWS.includes(h)?h:"home";$("ttl").textContent=VN[v];
   VIEWS.forEach(x=>$(x).classList.toggle("on",x===v));document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v));closeSheet();scrollTo(0,0)}
 addEventListener("hashchange",route);
+addEventListener("scroll",()=>$("hdr").classList.toggle("scrolled",scrollY>24),{passive:true});
+
+/* ---------- مشاركة لـ NA_IMI (من Samsung Internet أو Chrome أو أي تطبيق) ---------- */
+const OK_SRC=/^https:\/\/(www\.)?(pexels\.com|pixabay\.com|mixkit\.co)\//i;
+function handleShare(){const q=new URLSearchParams(location.search);if(!q.has("url")&&!q.has("text")&&!q.has("title"))return;
+  const raw=[q.get("url"),q.get("text"),q.get("title")].filter(Boolean).join(" "),link=(raw.match(/https?:\/\/\S+/)||[""])[0];
+  history.replaceState(null,"",location.pathname+location.hash);
+  const ok=OK_SRC.test(link),need=DATA.demo?[]:DATA.videos.filter(v=>stOf(v)==="needs-clip");
+  openSheet(`<div class="share"><h2>وصلت لقطة 🎬</h2>${link?`<p class="src">${esc(link)}</p>`:`<p class="mute small">${esc(raw)}</p>`}
+    <p class="small ${ok?"okline":"err"}">${ok?"✅ المصدر مسموح، بس سجّل رابطها مع الفيديو.":"⚠️ مسموح بس Pexels وPixabay وMixkit أو تصويرك. لا تستعمل لقطات من حسابات تانية."}</p></div>
+    ${need.length?`<label>لأي فيديو؟<select id="shV">${need.map(v=>`<option value="${v.n}">${v.n}: ${esc(v.line1)}</option>`).join("")}</select></label>`:""}
+    <button type="button" class="pri" id="shGo">ابعتها للفريق</button>`);
+  $("shGo").onclick=async()=>{const n=$("shV")?.value,v=n&&DATA.videos.find(x=>x.n===+n);
+    const t=`🎬 لقطة ${v?`لفيديو ${v.n} («${v.line1} ${v.line2}»)`:"جديدة"}\n${link||raw}`;
+    if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}copy(t,"نُسخت، الصقها للفريق")}}
 
 /* ---------- install ---------- */
 let deferred=null;
@@ -463,9 +495,9 @@ $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await de
 if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
 /* ---------- boot ---------- */
-size();setTheme(LS("theme")||"neon");route();
+size();setTheme(LS("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"dawn":"neon"));route();
 lockUI();
-fetch("data/demo.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{DEMO=d;if(DATA.demo)DATA=d;renderAll()}).catch(()=>{renderAll();toast("ما قدرت حمّل الفيديوهات")});
+fetch("data/demo.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{DEMO=d;if(DATA.demo)DATA=d;renderAll();handleShare();if(pendingNext){pendingNext=false;const v=nextVideo();if(v)openVideo(v.n)}}).catch(()=>{renderAll();toast("ما قدرت حمّل الفيديوهات")});
 setInterval(tick,1000);
 }
 </script>
