@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مكتب وكالة المحتوى</title>
-<meta name="claude:search" content="مكتب إلكتروني لوكالة سوشل ميديا: نموذج لاستقبال طلبات الفيديو والمحتوى لتيك توك وإكس وإنستغرام ويوتيوب وفيسبوك، ولوحة عمل بمراحل الإنتاج من البحث حتى النشر. يعرض مكاتب فريق الوكلاء (المحلل، المدير، الكاتب، المونتير) وحمل العمل على كل منهم ومواصفات كل منصة. يشبه لوحة كانبان ونظام تذاكر لوكالة تسويق.">
+<title>مكتب NA_IMI</title>
+<link rel="icon" href="assets/icon.png">
+<meta name="claude:search" content="مكتب إلكتروني لوكالة سوشل ميديا NA_IMI بشعارها الأزرق المتوهج: نموذج لاستقبال طلبات الفيديو والمحتوى لتيك توك وإكس وإنستغرام ويوتيوب وفيسبوك، ولوحة عمل بمراحل الإنتاج من البحث حتى النشر. يعرض مكاتب فريق الوكلاء (المحلل، المدير، الكاتب، المونتير) وحمل العمل على كل منهم ومواصفات كل منصة. يشبه لوحة كانبان ونظام تذاكر لوكالة تسويق.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#ecedef);--mute:light-dark(#5b6068,#9ba0a8);--line:light-dark(#d3d5d9,#2c2f33);--acc:#ff4f00;--deep:light-dark(#111214,#0b0c0d)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f6,#0d0f16);--card:light-dark(#fff,#151826);--ink:light-dark(#111214,#ecedef);--mute:light-dark(#5b6068,#9ba0a8);--line:light-dark(#d9dbe3,#262a3d);--acc:#4a6cff;--cy:#00e5ff;--vi:#6a3cff;--deep:#07080d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -21,22 +22,24 @@ p{margin:0}.mute{color:var(--mute)}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.pri{background:linear-gradient(90deg,var(--vi),var(--acc) 55%,#1fb8ff);border:0;color:#fff;font-weight:700}
 header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
 header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px 0}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
-.logo i{width:30px;height:30px;border-radius:8px;background:var(--acc);display:grid;place-items:center;font-style:normal}
+.logo img{display:block}.logo .ic{width:36px;height:36px;border-radius:9px}.logo .wm{height:20px;width:auto}
 nav{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}
 nav a{color:#c9ccd1;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap}
 nav a:hover,nav a.on{color:#fff;background:#ffffff14}
-.hero{background:var(--deep);color:#fff;padding-top:8px}
+.hero{background:radial-gradient(60% 90% at 12% 10%,#1a2366 0,transparent 70%),var(--deep);color:#fff;padding-top:8px;position:relative;overflow:hidden}
+.hero .mk{position:absolute;inset-inline-end:-40px;top:-30px;width:min(340px,40vw);opacity:.22;pointer-events:none;mix-blend-mode:screen}
+.hero .wrap{position:relative}
 .hero .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
 .hero p{color:#b8bcc3;max-width:60ch;margin-top:8px}
 .stats{display:flex;gap:28px;flex-wrap:wrap}
 .stats b{display:block;font-size:34px;line-height:1}.stats span{color:#9ba0a8;font-size:14px}
-.stats .hot b{color:var(--acc)}
+.stats .hot b{color:var(--cy)}
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
-.col{background:#1d1f22;border-radius:14px;padding:10px;min-height:260px;scroll-snap-align:start}
+.col{background:#121528;border:1px solid #20254a;border-radius:14px;padding:10px;min-height:260px;scroll-snap-align:start}
 .col h3{font-size:15px;display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px;color:#e6e7e9}
 .col h3 small{color:#8d929a;font-weight:400;font-size:13px;display:block}
 .col h3 em{font-style:normal;background:#ffffff1a;border-radius:20px;padding:0 9px;font-size:13px}
@@ -72,10 +75,10 @@ legend{font-weight:500;font-size:15px;margin-bottom:6px}
 .desk{background:var(--card);border-radius:16px;padding:20px;display:grid;gap:10px;align-content:start}
 .desk .hd{display:flex;align-items:center;gap:12px}
 .av{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--deep);flex:none}
-.av svg{width:30px;height:30px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.av svg{width:30px;height:30px;stroke:var(--cy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .desk code{font-size:13px;color:var(--mute);direction:ltr;display:block;text-align:start}
 .load{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
-.load span{display:block;height:100%;background:var(--acc)}
+.load span{display:block;height:100%;background:linear-gradient(90deg,var(--vi),var(--cy))}
 .desk ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:15px}
 .plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .plat{background:var(--card);border-radius:16px;padding:18px;border-top:6px solid var(--c)}
@@ -98,19 +101,19 @@ dialog::backdrop{background:#000a}
 .toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 footer{background:var(--deep);color:#9ba0a8;font-size:14px}
-.banner{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-radius:10px;padding:10px 14px;font-size:14px;margin-top:14px;display:none}
+.banner{background:#1a2050;color:#dfe4ff;border:1px solid #2f3a8a;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:14px;display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="logo"><i>▶</i> وكالة المحتوى</div>
+  <div class="logo" aria-label="NA_IMI"><img class="ic" src="assets/icon.png" alt=""><img class="wm" src="assets/wordmark.png" alt="NA_IMI" width="96" height="20"></div>
   <nav class="scroll" id="nav">
     <a href="#board">لوحة العمل</a><a href="#intake">طلب جديد</a><a href="#team">الفريق</a><a href="#platforms">المنصات</a>
   </nav>
 </div></header>
 
-<section class="hero band" id="board"><div class="wrap">
+<section class="hero band" id="board"><img class="mk" src="assets/mark.webp" alt=""><div class="wrap">
   <div class="top">
     <div>
       <h1>لوحة عمل الفريق</h1>
@@ -143,7 +146,7 @@ footer{background:var(--deep);color:#9ba0a8;font-size:14px}
   </div>
   <div>
     <h2>مسار الطلب</h2>
-    <p class="mute" style="margin-bottom:8px">يتواصل الوكلاء عبر مجلد مشترك، ويتوقف العمل عند النقاط البرتقالية لأخذ موافقتك.</p>
+    <p class="mute" style="margin-bottom:8px">يتواصل الوكلاء عبر مجلد مشترك، ويتوقف العمل عند النقاط الزرقاء لأخذ موافقتك.</p>
     <div class="steps" id="steps"></div>
   </div>
 </div></section>
@@ -160,7 +163,7 @@ footer{background:var(--deep);color:#9ba0a8;font-size:14px}
   <div class="plats" id="plats"></div>
 </div></section>
 
-<footer class="band"><div class="wrap">لتشغيل الفريق على طلب: افتح البطاقة وانسخ الأمر، ثم الصقه في Claude Code داخل مستودع NA_IMI_C.</div></footer>
+<footer class="band"><div class="wrap" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img src="assets/wordmark.png" alt="NA_IMI" style="height:28px;width:auto"><span>لتشغيل الفريق على طلب: افتح البطاقة وانسخ الأمر، ثم الصقه في Claude Code داخل مستودع NA_IMI_C.</span></div></footer>
 
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status"></div>
