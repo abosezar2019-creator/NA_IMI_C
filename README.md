@@ -53,4 +53,4 @@ bash .claude/scripts/make-status.sh media/raw/coffee.mp4 "في ناس بيجوا
 
 القفل جاهز بس مش مفعّل: بدون سر `APP_PASS` المعلومات بتنزل مفتوحة (`data/open.json`)، والبصمة شغّالة للموافقة على النشر. لما ينفعّل، الزوار بيشوفوا نسخة تجريبية (`app/demo.json`) والنسخة الحقيقية مشفّرة (AES-GCM، مفتاح من كلمة السر بـ PBKDF2) وبتنفتح بكلمة السر أو ببصمة الإصبع (WebAuthn)، وبتنقفل لحالها بعد دقيقتين بالخلفية. كلمة السر (6 أرقام أو أحرف إنكليزي أو أكتر) بتنحط كسر بالمستودع: Settings ← Secrets and variables ← Actions ← `APP_PASS`.
 
-اللقطات بتنجاب تلقائياً من Pexels (`.github/workflows/clips.yml`، بدها سر `PEXELS_KEY` المجاني) وبتتركّب وبتنرفع على Release اسمه `videos`، وبتبين بالتطبيق للمشاهدة والتنزيل والموافقة. خطة النمو بـ `content/accounts/na_imi_1/growth.md`، وتطوير المحتوى بأمرك بـ `/grow`.
+اللقطات بتنجاب تلقائياً من Pixabay أو Pexels (`.github/workflows/clips.yml`، بدها سر `PIXABAY_KEY` و/أو `PEXELS_KEY` المجاني) وبتتركّب وبتنرفع على Release اسمه `videos`، وبتبين بالتطبيق للمشاهدة والتنزيل والموافقة. خطة النمو بـ `content/accounts/na_imi_1/growth.md`، وتطوير المحتوى بأمرك بـ `/grow`.

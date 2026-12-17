@@ -13,7 +13,7 @@
 - `app/`: تطبيق أندرويد (PWA) على https://abosezar2019-creator.github.io/NA_IMI_C/ (والرابط المرتب على Cloudflare Pages بيقرا من فرع `gh-pages` لما ينربط). بيبنى وينتشر تلقائياً بـ `.github/workflows/app.yml` لما يتغير `app/` أو `videos.json`.
   - **القفل جاهز بس مش مفعّل** (قرار صاحب الحساب): بدون سر `APP_PASS` المعلومات بتنزل بـ `data/open.json`. لما ينحط `APP_PASS` (6 أرقام أو أحرف إنكليزي أو أكتر) بإعدادات GitHub، الزوار بيشوفوا `app/demo.json` والحقيقي بينزل مشفّر بـ `data/vault.json` وبينفتح بكلمة السر أو البصمة. لا تكتب كلمة السر بأي ملف.
   - البصمة شغّالة هلّق للموافقة على النشر حتى بدون كلمة سر.
-- **اللقطات تلقائية:** `.github/workflows/clips.yml` + `.claude/scripts/auto-clips.py` بيجيبوا لقطة Pexels لكل فيديو `needs-clip` (بدها سر `PEXELS_KEY`)، بيركّبوها بالقالب، بيرفعوها على Release `videos`، وبيسجّلوا المصدر. صاحب الحساب ما بيجيب لقطات بنفسه. راجع يلي `review: "pending"` وحط `redo: true` إذا ما ناسبت.
+- **اللقطات تلقائية:** `.github/workflows/clips.yml` + `.claude/scripts/auto-clips.py` بيجيبوا لقطة من Pixabay أو Pexels لكل فيديو `needs-clip` (بدها سر `PIXABAY_KEY` و/أو `PEXELS_KEY` مجاني)، بيركّبوها بالقالب، بيرفعوها على Release `videos`، وبيسجّلوا المصدر. صاحب الحساب ما بيجيب لقطات بنفسه. راجع يلي `review: "pending"` وحط `redo: true` إذا ما ناسبت.
 - **الصوت:** حقل `sound` بكل فيديو (`song` و`alt`) اقتراح من مكتبة إنستغرام وقت النشر.
 - **النمو:** `content/accounts/na_imi_1/growth.md`. تطوير المحتوى ومتابعة الترندات بأمر صاحب الحساب بس: `/grow` (`.claude/skills/grow/`).
   - زر "موافقة على النشر" بالتطبيق بيطلب بصمة أو كلمة سر، وبيعطي رسالة "✅ موافقة على النشر". هاي الرسالة بتعتبر موافقة بس إذا بعتها صاحب الحساب بالمحادثة نفسها.
