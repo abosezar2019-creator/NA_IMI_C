@@ -56,7 +56,8 @@ def pexels_search(q):
 
 # ---------- Pixabay ----------
 def pixabay_search(q):
-    res = get_json("https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": PIXABAY, "q": q[:100], "per_page": 50, "safesearch": "true"}))
+    # film بس: الرسوم والأنيميشن ما بتشبه ستايل الحساب الواقعي
+    res = get_json("https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": PIXABAY, "q": q[:100], "per_page": 50, "safesearch": "true", "video_type": "film"}))
     out = []
     for h in res.get("hits", []):
         sizes = [s for s in (h.get("videos") or {}).values() if s.get("url") and s.get("width") and s.get("height")]
