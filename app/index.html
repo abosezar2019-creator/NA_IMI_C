@@ -267,7 +267,8 @@ let DEMO={demo:true,videos:[],hashtags:[]},DATA=DEMO,posted=new Set(LS("posted")
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._);t._=setTimeout(()=>t.classList.remove("on"),1900)};
 async function copy(txt,msg){try{await navigator.clipboard.writeText(txt)}catch{const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}toast(msg||"تم النسخ");navigator.vibrate?.(12)}
 const tags=()=>(DATA.hashtags||[]).join(" ");
-const caption=v=>`${v.line1} ${v.line2}\n\n${CTAS()[0]}\n\n${tags()}`;
+const words=v=>v.lyrics?.length?v.lyrics:[v.line1,v.line2];
+const caption=v=>`${words(v).join(v.lyrics?.length?"\n":" ")}\n\n${CTAS()[0]}\n\n${tags()}`;
 const stOf=v=>!DATA.demo&&posted.has(v.n)||v.status==="posted"?"posted":v.status;
 const ST={ready:["ok","جاهز"],"needs-clip":["wait","بدو لقطة"],posted:["done","انتشر"]};
 const badge=v=>{const [c,l]=ST[stOf(v)]||ST["needs-clip"];return `<span class="badge ${c}"><i></i>${l}</span>`};
@@ -305,7 +306,7 @@ $("sheet").addEventListener("touchend",e=>{if(e.changedTouches[0].clientY-sy>90&
 $("themeBtn").onclick=()=>{const cur=document.documentElement.dataset.t;
   openSheet(`<h2>الثيمات <small>بتتغيّر الخلفية والحركة والألوان</small></h2><div class="themes">${THEMES.map(t=>`<button type="button" data-theme="${t.k}" aria-pressed="${t.k===cur}"><span class="sw" style="--p:${t.p};--pa:${t.a}"></span>${t.n}</button>`).join("")}</div>`)};
 function openVideo(n){const v=DATA.videos.find(x=>x.n===n);if(!v)return;const s=stOf(v),q=encodeURIComponent(v.search||"night");
-  openSheet(`<div class="sv">${reel(v,15,v.look==="bw")}<div class="kv"><div>${badge(v)}${v.pin?` <span class="badge done">${ICON(PIN).replace('class="i"','class="i" style="width:12px;height:12px"')} يتثبّت</span>`:""}</div><div><small>فيديو ${v.n}</small><b style="font-family:var(--cal);font-size:19px;line-height:1.5">${esc(v.line1)}<br>${esc(v.line2)}</b></div><div><small>اللقطة</small>${esc(v.shot)}</div>${v.credit?`<div><small>اللقطة من</small>${esc(v.credit)} · ${esc(v.provider||'Pexels')}</div>`:""}</div></div>
+  openSheet(`<div class="sv">${reel(v,15,v.look==="bw")}<div class="kv"><div>${badge(v)}${v.pin?` <span class="badge done">${ICON(PIN).replace('class="i"','class="i" style="width:12px;height:12px"')} يتثبّت</span>`:""}</div><div><small>فيديو ${v.n}</small><b style="font-family:var(--cal);font-size:19px;line-height:1.5">${words(v).map(esc).join("<br>")}</b>${v.tag?`<span class="mute small">وتحت: ${esc(v.tag)} ♡</span>`:""}</div><div><small>اللقطة</small>${esc(v.shot)}</div>${v.credit?`<div><small>اللقطة من</small>${esc(v.credit)} · ${esc(v.provider||'Pexels')}</div>`:""}</div></div>
   ${/^https:\/\//.test(v.output||"")?`<video src="${esc(v.output)}" controls playsinline preload="metadata" style="width:100%;max-height:62vh;border-radius:18px;background:#000"></video>
     <div class="row"><a href="${esc(v.output)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><button type="button" style="width:100%">${ICON('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')} نزّل الفيديو</button></a></div>
     ${v.review==="pending"?`<p class="small mute">جاب الفريق هاللقطة تلقائياً. إذا ما عجبتك قول "بدّل لقطة فيديو ${v.n}".</p>`:""}`:""}

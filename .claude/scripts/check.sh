@@ -23,6 +23,11 @@ for v in d["videos"]:
     for k in ("n","line1","line2","shot","look","status"):
         if k not in v: print(f"✗ فيديو {v.get('n')}: ينقصه {k}"); err=1
     if v.get("look") not in ("warm","bw"): print(f"✗ فيديو {v['n']}: look غير معروف"); err=1
+    ly=v.get("lyrics")
+    if ly is not None and not (isinstance(ly,list) and 2<=len(ly)<=6 and all(isinstance(x,str) and x.strip() and len(x)<=40 for x in ly)):
+        print(f"✗ فيديو {v['n']}: lyrics لازم تكون من 2 لـ6 سطور قصيرة"); err=1
+    if v.get("tag") is not None and not (isinstance(v["tag"],str) and 0<len(v["tag"].split())<=4):
+        print(f"✗ فيديو {v['n']}: tag لازم يكون من كلمة لـ4 كلمات"); err=1
     if v.get("status") in ("ready","posted"):
         if not v.get("source") or v["source"] not in src: print(f"✗ فيديو {v['n']} جاهز بس مصدره مش مسجّل في sources.md"); err=1
 ns=sorted(v["n"] for v in d["videos"])

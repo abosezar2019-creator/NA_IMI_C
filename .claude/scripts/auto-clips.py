@@ -8,6 +8,10 @@
   "reject": [id]   لقطات مرفوضة (ما تنعاد)
   "y": 29          مكان النص من فوق بالمئة
   "redo": true     أعد اختيار اللقطة لفيديو جاهز (بيتشال تلقائياً بعد الشغل)
+  "rerender": true أعد تركيب نفس اللقطة بالكلام الحالي (بعد ما يتغيّر النص أو اللون)، وبيتشال بعد الشغل
+  "lyrics": [..]   سطور بتطلع وحدة ورا التانية متل كلمات الغنية (بدل line1 وline2 عالشاشة)
+  "tag": "إلك وبس" كلمتين أو تلاتة ثابتين تحت الشاشة مع قلب صغير
+  "len": 12        مدة الفيديو بالثواني (افتراضياً من مدة اللقطة، ومع lyrics حوالي 3 ثواني لكل سطر)
 """
 import json, os, re, subprocess, sys, urllib.parse, urllib.request
 from pathlib import Path
@@ -55,27 +59,42 @@ def pexels_search(q):
 
 
 # ---------- Pixabay ----------
+def pixabay_clip(h, strict=True):
+    sizes = [s for s in (h.get("videos") or {}).values() if s.get("url") and s.get("width") and s.get("height")]
+    if not sizes:
+        return None
+    portrait = [s for s in sizes if s["height"] > s["width"]]
+    if portrait:
+        hd = [s for s in portrait if s["height"] >= 1920]
+        s = min(hd, key=lambda s: s["height"]) if hd else max(portrait, key=lambda s: s["height"])
+        if strict and s["height"] < 1280:
+            return None
+    else:
+        s = max(sizes, key=lambda s: s["height"])  # أفقي: القالب بيقصّ النص، فبدنا دقة عالية
+        if strict and s["height"] < 1080:
+            return None
+    return clip("Pixabay", h["id"], h["pageURL"], h.get("user"), h.get("duration"), s["url"], s["width"], s["height"])
+
+
 def pixabay_search(q):
     # film بس: الرسوم والأنيميشن ما بتشبه ستايل الحساب الواقعي
     res = get_json("https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": PIXABAY, "q": q[:100], "per_page": 50, "safesearch": "true", "video_type": "film"}))
-    out = []
-    for h in res.get("hits", []):
-        sizes = [s for s in (h.get("videos") or {}).values() if s.get("url") and s.get("width") and s.get("height")]
-        if not sizes:
-            continue
-        portrait = [s for s in sizes if s["height"] > s["width"]]
-        if portrait:
-            hd = [s for s in portrait if s["height"] >= 1920]
-            s = min(hd, key=lambda s: s["height"]) if hd else max(portrait, key=lambda s: s["height"])
-            if s["height"] < 1280:
-                continue
-        else:
-            s = max(sizes, key=lambda s: s["height"])  # أفقي: القالب بيقصّ النص، فبدنا دقة عالية
-            if s["height"] < 1080:
-                continue
-        out.append(clip("Pixabay", h["id"], h["pageURL"], h.get("user"), h.get("duration"), s["url"], s["width"], s["height"]))
+    out = [c for c in map(pixabay_clip, res.get("hits", [])) if c]
     # عمودي أول، بعدين أفقي 4K، بعدين الباقي
     return sorted(out, key=lambda c: (0 if c["h"] > c["w"] else 1 if c["h"] >= 2160 else 2))
+
+
+def same_clip(v):
+    """نفس اللقطة يلي مسجّلة بالفيديو (لإعادة التركيب بكلام جديد)."""
+    src = str(v.get("source") or "")
+    if m := re.search(r"pixabay\.com/videos/id-(\d+)/?$", src):
+        if not PIXABAY:
+            return None
+        hits = get_json("https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": PIXABAY, "id": m.group(1)})).get("hits", [])
+        return pixabay_clip(hits[0], strict=False) if hits else None
+    if m := re.search(r"pexels\.com/video/.*-(\d+)/?$", src):
+        return clip("Pexels", m.group(1), src, v.get("credit"), 99, f"https://www.pexels.com/download/video/{m.group(1)}/", 0, 0)
+    return None
 
 
 def candidates(q, reject, used):
@@ -124,10 +143,15 @@ def main():
             if not c:
                 print(f"فيديو {v['n']}: ما لقيت لقطة مناسبة لـ «{v.get('search')}». جرّب كلمات بحث تانية."); continue
             pv = c[min(int(v.get("pick", 0)), len(c) - 1)]
-        elif v["status"] == "ready" and not has_url and (m := re.search(r"pexels\.com/video/.*-(\d+)/?$", src)):
-            # فيديو جاهز بس ما إله رابط: منجيب نفس اللقطة ومنعيد تطليعه بنفس الإعدادات
-            pv = clip("Pexels", m.group(1), src, v.get("credit"), 99, f"https://www.pexels.com/download/video/{m.group(1)}/", 0, 0)
-            keep_render = True
+        elif v.get("rerender") or (v["status"] == "ready" and not has_url and "pexels.com/video/" in src):
+            # نفس اللقطة: إما الكلام تغيّر، أو فيديو جاهز ما إله رابط فمنعيد تطليعه بنفس الإعدادات
+            try:
+                pv = same_clip(v)
+            except Exception as e:
+                pv = None; print(f"فيديو {v['n']}: ما قدرت لاقي اللقطة ({e})")
+            if not pv:
+                print(f"فيديو {v['n']}: ما في مصدر بعرف رجّع منه نفس اللقطة."); continue
+            keep_render = not v.get("rerender")
         else:
             continue
         tag = f"{pv['provider'].lower()}-{pv['id']}"
@@ -139,17 +163,24 @@ def main():
                 raw.write_bytes(r.read())
         except Exception as e:
             print(f"فيديو {v['n']}: ما قدرت نزّل اللقطة ({e})"); continue
+        lyrics = [l for l in v.get("lyrics") or [] if l.strip()]
+        if lyrics:
+            v["line1"], v["line2"] = lyrics[0], (lyrics[1] if len(lyrics) > 1 else "")
+        n_len = v.get("len") or (min(15, max(10, 3 * len(lyrics))) if lyrics else max(8, min(12, int(pv["duration"]))))
         flags = v["render"] if keep_render and v.get("render") else \
-            f"--look {v.get('look', 'warm')} --len {max(8, min(12, int(pv['duration'])))} --y {int(v.get('y', 29))}"
-        sh("bash", ".claude/scripts/make-status.sh", str(raw), v["line1"], v["line2"], *flags.split(), "--out", str(out))
+            f"--look {v.get('look', 'warm')} --len {int(n_len)} --y {int(v.get('y', 29))}"
+        text = [*lyrics, "--lyrics"] if lyrics else [v["line1"], v["line2"]]
+        if v.get("tag"):
+            text += ["--tag", v["tag"]]
+        sh("bash", ".claude/scripts/make-status.sh", str(raw), *text, *flags.split(), "--out", str(out))
         sh("gh", "release", "upload", TAG, str(out), "--clobber")
-        if src and src != pv["url"]:
-            dropped.add(src)  # اللقطة القديمة ما عاد رح تنزل، فبتنشال من المصادر
+        if src:
+            dropped.add(src)  # سطر المصدر القديم بينشال وبينكتب من جديد باللقطة والكلام الحاليين
         v.update(status="ready", clip=str(raw.relative_to(ROOT)), source=pv["url"], provider=pv["provider"],
                  output=f"https://github.com/{REPO}/releases/download/{TAG}/{out.name}", render=flags, review="pending")
         if pv["user"]:
             v["credit"] = pv["user"]
-        v.pop("redo", None)
+        v.pop("redo", None); v.pop("rerender", None)
         used.add(pv["id"])
         done.append((v, pv))
         print(f"فيديو {v['n']}: جاهز من {pv['provider']} {pv['id']} ({pv['user']})")
@@ -159,7 +190,8 @@ def main():
     s = "".join(l for l in SRC.read_text().splitlines(keepends=True) if not any(u in l for u in dropped))
     for v, pv in done:
         if pv["url"] not in s:
-            s = s.rstrip("\n") + f"\n| {v['n']:02d} — {v['line1']} {v['line2']} | {v.get('shot', '')} | {pv['user']} على {pv['provider']}: {pv['url']} | {LICENSE[pv['provider']]} |\n"
+            words = " / ".join(v.get("lyrics") or []) or f"{v['line1']} {v['line2']}"
+            s = s.rstrip("\n") + f"\n| {v['n']:02d} — {words} | {v.get('shot', '')} | {pv['user'] or v.get('credit', '')} على {pv['provider']}: {pv['url']} | {LICENSE[pv['provider']]} |\n"
     SRC.write_text(s)
     return 0
 

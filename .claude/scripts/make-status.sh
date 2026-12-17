@@ -5,20 +5,25 @@
 #
 # الاستخدام:
 #   make-status.sh <input> "السطر الأول" ["السطر الثاني"] [--look warm|bw] [--len 12] [--font ruqaa|amiri] [--y 29] [--out out.mp4]
+#   make-status.sh <input> "سطر 1" "سطر 2" "سطر 3" ... --lyrics [--tag "إلك وبس"] [باقي الخيارات]
 #   --y: بُعد النص عن أعلى الشاشة بالمئة (افتراضي 29). خفّضه إذا كانت الأضواء أو التفاصيل في الثلث الأعلى.
+#   --lyrics: السطور بتطلع وحدة ورا التانية متل كلمات الغنية (كل سطر بوقت متساوي، والأخير بيضل لآخر الفيديو).
+#   --tag: كلمتين أو تلاتة ثابتين تحت الشاشة طول الفيديو، مع قلب صغير.
 # أمثلة:
 #   make-status.sh media/raw/coffee.mp4 "في ناس بيجوا متل القهوة…" "مُرّة، بس ما منقدر نستغنى عنهم" --look warm
 #   make-status.sh media/raw/chairs.jpg "الكرسي اللي جنبي…" "لسا محجوزلك" --look bw --len 10
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
 in="${1:?اكتب مسار اللقطة}"; shift
-l1="${1:?اكتب السطر الأول}"; shift
-l2=""; [[ $# -gt 0 && "$1" != --* ]] && { l2="$1"; shift; }
-look=warm len=12 font=ruqaa out="" handle="@na_imi_1" ypct=29
+lines=(); while [[ $# -gt 0 && "$1" != --* ]]; do [[ -n "$1" ]] && lines+=("$1"); shift; done
+(( ${#lines[@]} )) || { echo "اكتب السطر الأول" >&2; exit 1; }
+look=warm len=12 font=ruqaa out="" handle="@na_imi_1" ypct=29 lyrics=0 tag=""
 while [[ $# -gt 0 ]]; do case "$1" in
   --look) look="$2"; shift 2;; --len) len="$2"; shift 2;; --font) font="$2"; shift 2;;
   --out) out="$2"; shift 2;; --y) ypct="$2"; shift 2;; --handle) handle="$2"; shift 2;;
+  --lyrics) lyrics=1; shift;; --tag) tag="$2"; shift 2;;
   *) echo "خيار غير معروف: $1" >&2; exit 1;; esac; done
+(( lyrics || ${#lines[@]} <= 2 )) || { echo "أكتر من سطرين بدها --lyrics" >&2; exit 1; }
 [[ -f "$in" ]] || { echo "الملف غير موجود: $in" >&2; exit 1; }
 # أميري مقاييسه الرأسية كبيرة فيحتاج رقم حجم أكبر ليطلع بنفس حجم رقعة
 case "$font" in ruqaa) fname="Aref Ruqaa"; fs=84;; amiri) fname="Amiri"; fs=150;; *) echo "الخط: ruqaa أو amiri" >&2; exit 1;; esac
@@ -27,23 +32,46 @@ mkdir -p "$(dirname "$out")"
 
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 # النص يُرسم بـ libass (يشبك الحروف العربية صح بكل الخطوط)
-line="$l1"; [[ -n "$l2" ]] && line="$l1\\N$l2"
+ty=$((1920*ypct/100)) tfs=$((fs*7/8))
+# وقت ASS من أجزاء الثانية: H:MM:SS.cc
+ts(){ printf '%d:%02d:%02d.%02d' $(($1/360000)) $(($1/6000%60)) $(($1/100%60)) $(($1%100)); }
+total=$(awk -v l="$len" 'BEGIN{printf "%d", l*100}')
+if (( lyrics )); then
+  # كل سطر بيطلع بهدوء من تحت لفوق شوي، وبيختفي قبل ما يجي يلي بعده. الأخير بيضل.
+  n=${#lines[@]} lead=40; slot=$(( (total-lead)/n ))
+  events=""
+  for i in "${!lines[@]}"; do
+    a=$((lead+i*slot)) b=$((lead+(i+1)*slot)); out_fade=250
+    (( i == n-1 )) && { b=$((total+100)); out_fade=0; }
+    events+="Dialogue: 0,$(ts $a),$(ts $b),L,,0,0,0,,{\\an8\\move(540,$((ty+22)),540,$ty,0,450)\\fad(380,$out_fade)\\blur0.6}${lines[$i]}"$'\n'
+  done
+  wrap=0 fs=$((fs*6/5))  # سطر واحد عالشاشة، فمنكبّره شوي
+else
+  line="${lines[0]}"; (( ${#lines[@]} > 1 )) && line="${lines[0]}\\N${lines[1]}"
+  events="Dialogue: 0,0:00:00.00,9:00:00.00,L,,0,0,0,,{\\fad(700,0)\\blur0.6}$line"$'\n'
+  wrap=2
+fi
+if [[ -n "$tag" ]]; then
+  # فوق منطقة الكابشن والأزرار تبع إنستغرام (آخر ربع الشاشة)
+  events+="Dialogue: 0,$(ts 60),9:00:00.00,T,,0,0,0,,{\\fad(900,0)}$tag"$'\n'
+  events+="Dialogue: 0,$(ts 60),9:00:00.00,T,,0,0,0,,{\\an5\\pos(540,1372)\\fad(900,0)\\bord0\\shad0\\p1}m 0 10 b -5 -2 -20 -2 -20 10 b -20 20 -8 26 0 34 b 8 26 20 20 20 10 b 20 -2 5 -2 0 10{\\p0}"$'\n'
+fi
 cat > "$tmp/t.ass" <<ASS
 [Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
-WrapStyle: 2
+WrapStyle: $wrap
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: L,$fname,$fs,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,0,3,8,90,90,$((1920*ypct/100)),1
+Style: L,$fname,$fs,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,0,3,8,90,90,$ty,1
 Style: H,Amiri,56,&H70FFFFFF,&H70FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,54,54,150,1
+Style: T,$fname,$tfs,&H18FFFFFF,&H18FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,0,2,2,90,90,440,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,9:00:00.00,L,,0,0,0,,{\\fad(700,0)\\blur0.6}$line
-Dialogue: 0,0:00:00.00,9:00:00.00,H,,0,0,0,,$handle
+${events}Dialogue: 0,0:00:00.00,9:00:00.00,H,,0,0,0,,$handle
 ASS
 
 case "$look" in
