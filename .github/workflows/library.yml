@@ -1,0 +1,39 @@
+name: Library scout
+# كشّاف اللقطات: بيجيب لقطات وصور مرخّصة لمكتبة التطبيق (Pixabay و/أو Pexels)، بيرفع معايناتها على Release "library"،
+# وبيعمل لوحة مراجعة. بيشتغل لما تتغيّر المحاور أو طلبات اللقطات (من التطبيق أو من الفريق)، أو يدوياً.
+on:
+  push:
+    branches: [claude/optimistic-newton-n30q8w, claude/dreamy-volta-5ig6wt]
+    paths: [content/library/themes.json, content/library/wishes.json, .claude/scripts/library.py, .github/workflows/library.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: library, cancel-in-progress: false }
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - name: Scout clips
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          PEXELS_KEY: ${{ secrets.PEXELS_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .claude/scripts/library.py
+      - name: Save library and redeploy app
+        env:
+          APP_PASS: ${{ secrets.APP_PASS }}
+          GH_TOKEN: ${{ github.token }}
+          SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
+          VIDEOS: "1"
+        run: |
+          git diff --quiet content/ && { echo "ما تغيّر شي"; exit 0; }
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qam "Library: new clips to review (auto)"
+          git pull -q --rebase origin "${GITHUB_REF_NAME}"
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"
+          bash app/build.sh _site "${GITHUB_SHA::7}"
+          bash app/deploy.sh _site "Deploy library"

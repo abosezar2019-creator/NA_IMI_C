@@ -1,0 +1,17 @@
+{
+  "note": "محاور مكتبة اللقطات. كشّاف اللقطات (.claude/scripts/library.py) بيدوّر بكلمات q (إنكليزي) على Pixabay وPexels. per: كم لقطة جديدة بكل مرة. كلها مشاهد بلا ناس بالقصد، مناسبة من عمر 12 وطالع.",
+  "themes": [
+    {"k": "rain", "ar": "مطر", "en": "Rain", "q": ["rain window night", "rainy street lights night"], "per": 3, "photos": 1},
+    {"k": "coffee", "ar": "قهوة", "en": "Coffee", "q": ["coffee cup steam", "coffee window rain"], "per": 2, "photos": 1},
+    {"k": "city", "ar": "مدينة بالليل", "en": "City at night", "q": ["city lights night", "night street bokeh"], "per": 2, "photos": 1},
+    {"k": "sea", "ar": "بحر", "en": "Sea", "q": ["sea night moon", "waves sunset"], "per": 2, "photos": 1},
+    {"k": "snow", "ar": "تلج", "en": "Snow", "q": ["snow falling night", "snow window"], "per": 2, "photos": 0},
+    {"k": "sky", "ar": "قمر ونجوم", "en": "Moon & stars", "q": ["moon night sky", "starry night sky"], "per": 2, "photos": 1},
+    {"k": "candles", "ar": "شموع وأضواء", "en": "Candles & lights", "q": ["candle flame dark", "fairy lights bokeh"], "per": 2, "photos": 1},
+    {"k": "alley", "ar": "حارات قديمة", "en": "Old streets", "q": ["old alley night", "stone street lantern"], "per": 2, "photos": 1},
+    {"k": "flowers", "ar": "ورد", "en": "Flowers", "q": ["rose petals", "flowers wind"], "per": 2, "photos": 1},
+    {"k": "road", "ar": "طريق", "en": "Road", "q": ["night drive road", "car window rain lights"], "per": 2, "photos": 0},
+    {"k": "sunset", "ar": "غروب", "en": "Sunset", "q": ["sunset sky clouds", "golden hour sky"], "per": 2, "photos": 1},
+    {"k": "letters", "ar": "كتب ورسايل", "en": "Books & letters", "q": ["writing letter candle", "book pages"], "per": 2, "photos": 1}
+  ]
+}

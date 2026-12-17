@@ -13,6 +13,9 @@
   "tag": "إلك وبس" كلمتين أو تلاتة ثابتين تحت الشاشة مع قلب صغير
   "tag_y": 75      مكان الكلمتين من فوق بالمئة (إذا وقعوا على شي مضوي باللقطة)
   "len": 12        مدة الفيديو بالثواني (افتراضياً من مدة اللقطة، ومع lyrics حوالي 3 ثواني لكل سطر)
+  "clip_id": "pixabay-v-140897"  لقطة بعينها من مكتبة التطبيق (pixabay|pexels)-(v فيديو|p صورة)-رقم، أو رابط صفحتها.
+                   بتنستعمل بدل البحث (مع needs-clip أو redo)، وبتنشال بعد الشغل لأنو المصدر بينسجّل بـ source.
+  "font": "amiri"  خط الكلام (ruqaa افتراضياً)
 """
 import json, os, re, subprocess, sys, urllib.parse, urllib.request
 from pathlib import Path
@@ -95,7 +98,50 @@ def same_clip(v):
         return pixabay_clip(hits[0], strict=False) if hits else None
     if m := re.search(r"pexels\.com/video/.*-(\d+)/?$", src):
         return clip("Pexels", m.group(1), src, v.get("credit"), 99, f"https://www.pexels.com/download/video/{m.group(1)}/", 0, 0)
+    return by_key(src)  # صورة من المكتبة
+
+
+def clip_key(s):
+    """مفتاح لقطة من المكتبة (pixabay-v-123) أو من رابط صفحتها على Pixabay أو Pexels."""
+    s = str(s or "").strip()
+    if m := re.match(r"^(pixabay|pexels)-(v|p)-(\d+)$", s):
+        return m.groups()
+    if m := re.search(r"pixabay\.com/(?:[a-z]{2}/)?(videos|photos)/(?:[^/]*-)?(?:id-)?(\d+)/?", s):
+        return "pixabay", "v" if m.group(1) == "videos" else "p", m.group(2)
+    if m := re.search(r"pexels\.com/(?:[a-z-]+/)?(video|photo)/(?:[^/]*-)?(\d+)/?", s):
+        return "pexels", "v" if m.group(1) == "video" else "p", m.group(2)
     return None
+
+
+def by_key(s):
+    """نفس اللقطة يلي اختارها صاحب الحساب من المكتبة."""
+    k = clip_key(s)
+    if not k:
+        return None
+    prov, kind, id_ = k
+    if prov == "pixabay":
+        if not PIXABAY:
+            return None
+        if kind == "v":
+            hits = get_json("https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": PIXABAY, "id": id_})).get("hits", [])
+            return pixabay_clip(hits[0], strict=False) if hits else None
+        hits = get_json("https://pixabay.com/api/?" + urllib.parse.urlencode({"key": PIXABAY, "id": id_})).get("hits", [])
+        if not hits:
+            return None
+        h = hits[0]
+        return {**clip("Pixabay", id_, h["pageURL"], h.get("user"), 99, h.get("largeImageURL") or h["webformatURL"],
+                       h.get("imageWidth", 0), h.get("imageHeight", 0)), "photo": True}
+    if kind == "v":
+        if PEXELS:
+            v = get_json(f"https://api.pexels.com/videos/videos/{id_}", {"Authorization": PEXELS})
+            f = pexels_file(v)
+            if f:
+                return clip("Pexels", id_, v["url"], (v.get("user") or {}).get("name"), v.get("duration"), f["link"], f["width"], f["height"])
+        return clip("Pexels", id_, f"https://www.pexels.com/video/{id_}/", None, 99, f"https://www.pexels.com/download/video/{id_}/", 0, 0)
+    if not PEXELS:
+        return None
+    p = get_json(f"https://api.pexels.com/v1/photos/{id_}", {"Authorization": PEXELS})
+    return {**clip("Pexels", id_, p["url"], p.get("photographer"), 99, p["src"]["original"], p.get("width", 0), p.get("height", 0)), "photo": True}
 
 
 def candidates(q, reject, used):
@@ -140,10 +186,18 @@ def main():
             if v.get("redo") and (m := re.search(r"-(\d+)/?$", src)):
                 v.setdefault("reject", []).append(int(m.group(1)))
                 used.discard(int(m.group(1)))
-            c = candidates(v.get("search") or "night", set(v.get("reject", [])), used)
-            if not c:
-                print(f"فيديو {v['n']}: ما لقيت لقطة مناسبة لـ «{v.get('search')}». جرّب كلمات بحث تانية."); continue
-            pv = c[min(int(v.get("pick", 0)), len(c) - 1)]
+            if v.get("clip_id"):
+                try:
+                    pv = by_key(v["clip_id"])
+                except Exception as e:
+                    pv = None; print(f"فيديو {v['n']}: ما قدرت جيب اللقطة {v['clip_id']} ({e})")
+                if not pv:
+                    print(f"فيديو {v['n']}: اللقطة {v['clip_id']} مش متاحة (أو مفتاحها ناقص)."); continue
+            else:
+                c = candidates(v.get("search") or "night", set(v.get("reject", [])), used)
+                if not c:
+                    print(f"فيديو {v['n']}: ما لقيت لقطة مناسبة لـ «{v.get('search')}». جرّب كلمات بحث تانية."); continue
+                pv = c[min(int(v.get("pick", 0)), len(c) - 1)]
         elif v.get("rerender") or (v["status"] == "ready" and not has_url and "pexels.com/video/" in src):
             # نفس اللقطة: إما الكلام تغيّر، أو فيديو جاهز ما إله رابط فمنعيد تطليعه بنفس الإعدادات
             try:
@@ -155,8 +209,8 @@ def main():
             keep_render = not v.get("rerender")
         else:
             continue
-        tag = f"{pv['provider'].lower()}-{pv['id']}"
-        raw = ROOT / f"media/raw/{tag}.mp4"
+        tag = f"{pv['provider'].lower()}-{'photo-' if pv.get('photo') else ''}{pv['id']}"
+        raw = ROOT / f"media/raw/{tag}.{'jpg' if pv.get('photo') else 'mp4'}"
         out = ROOT / f"media/output/{v['n']:02d}-{tag}.mp4"
         raw.parent.mkdir(parents=True, exist_ok=True); out.parent.mkdir(parents=True, exist_ok=True)
         try:
@@ -169,7 +223,8 @@ def main():
             v["line1"], v["line2"] = lyrics[0], (lyrics[1] if len(lyrics) > 1 else "")
         n_len = v.get("len") or (min(15, max(10, 3 * len(lyrics))) if lyrics else max(8, min(12, int(pv["duration"]))))
         flags = v["render"] if keep_render and v.get("render") else \
-            f"--look {v.get('look', 'warm')} --len {int(n_len)} --y {int(v.get('y', 29))}"
+            f"--look {v.get('look', 'warm')} --len {int(n_len)} --y {int(v.get('y', 29))}" + \
+            (f" --font {v['font']}" if v.get("font") in ("amiri",) else "")
         text = [*lyrics, "--lyrics"] if lyrics else [v["line1"], v["line2"]]
         if v.get("tag"):
             text += ["--tag", v["tag"], "--tagy", str(int(v.get("tag_y", 75)))]
@@ -181,7 +236,7 @@ def main():
                  output=f"https://github.com/{REPO}/releases/download/{TAG}/{out.name}", render=flags, review="pending")
         if pv["user"]:
             v["credit"] = pv["user"]
-        v.pop("redo", None); v.pop("rerender", None)
+        v.pop("redo", None); v.pop("rerender", None); v.pop("clip_id", None)
         used.add(pv["id"])
         done.append((v, pv))
         print(f"فيديو {v['n']}: جاهز من {pv['provider']} {pv['id']} ({pv['user']})")

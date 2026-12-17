@@ -6,7 +6,31 @@ fail=0; ok(){ echo "✓ $1"; }; bad(){ echo "✗ $1"; fail=1; }
 
 # 1) السكربتات
 for f in .claude/scripts/*.sh; do bash -n "$f" && ok "صياغة $f" || bad "صياغة $f"; done
-python3 -c "import ast,sys;ast.parse(open(sys.argv[1]).read())" .claude/scripts/auto-clips.py && ok "صياغة .claude/scripts/auto-clips.py" || bad "صياغة auto-clips.py"
+for f in .claude/scripts/*.py app/*.py; do python3 -c "import ast,sys;ast.parse(open(sys.argv[1]).read())" "$f" && ok "صياغة $f" || bad "صياغة $f"; done
+
+# مكتبة اللقطات: كل لقطة إلها مصدر ومصوّر ورخصة، والمحاور والطلبات سليمة
+python3 - <<'EOF' || fail=1
+import json,re,sys
+L=json.load(open("content/library/library.json"));T=json.load(open("content/library/themes.json"));W=json.load(open("content/library/wishes.json"))
+err=0;keys=set();nos=set()
+for it in L["items"]:
+    for k in ("no","key","kind","provider","id","page","license","theme","review"):
+        if k not in it: print(f"✗ لقطة {it.get('key')}: ينقصها {k}");err=1
+    if not re.match(r"^(pixabay|pexels)-(v|p)-\d+$",it.get("key","")): print(f"✗ مفتاح غلط: {it.get('key')}");err=1
+    if it.get("review") not in ("pending","ok"): print(f"✗ لقطة {it.get('key')}: review لازم pending أو ok");err=1
+    if not str(it.get("page","")).startswith(("https://pixabay.com/","https://www.pexels.com/")): print(f"✗ لقطة {it.get('key')}: المصدر مش من Pixabay أو Pexels");err=1
+    if it.get("key") in keys or it.get("no") in nos: print(f"✗ لقطة مكررة: {it.get('key')}");err=1
+    keys.add(it.get("key"));nos.add(it.get("no"))
+    if it.get("key") in L.get("rejected",[]): print(f"✗ لقطة مرفوضة ورجعت: {it['key']}");err=1
+if any(n>=L.get("next",1) for n in nos): print("✗ next أصغر من أرقام اللقطات");err=1
+for t in T["themes"]:
+    if not (t.get("k") and t.get("ar") and t.get("en") and t.get("q")): print(f"✗ محور ناقص: {t}");err=1
+for w in W["wishes"]:
+    if not (w.get("q") and w.get("status") in ("open","done")): print(f"✗ طلب لقطات ناقص: {w}");err=1
+ok=sum(it["review"]=="ok" for it in L["items"])
+print(("✗" if err else "✓")+f" مكتبة اللقطات: {len(L['items'])} لقطة، {ok} مراجَعة، {len(T['themes'])} محور")
+sys.exit(err)
+EOF
 
 # 2) الوكلاء والمهارات: لكل ملف name و description
 for f in .claude/agents/*.md .claude/skills/*/SKILL.md; do
