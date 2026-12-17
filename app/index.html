@@ -536,7 +536,13 @@ let deferred=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installCard").classList.add("on")});
 addEventListener("appinstalled",()=>{$("installCard").classList.remove("on");toast("انضاف NA_IMI لتطبيقاتك")});
 $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$("installCard").classList.remove("on")};
-if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker" in navigator&&location.protocol!=="file:"){
+  // نسخة جديدة من التطبيق: منفحص كل ما ينفتح، ومنحدّث أول ما يطلع منه صاحب الحساب (حتى ما نقاطع شي عم يعمله)
+  const had=!!navigator.serviceWorker.controller;let stale=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)stale=true});
+  addEventListener("visibilitychange",()=>{if(stale&&document.visibilityState==="hidden")location.reload()});
+  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})).catch(()=>{}));
+}
 
 /* ---------- boot ---------- */
 size();setTheme(LS("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"dawn":"neon"));route();
