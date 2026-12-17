@@ -27,12 +27,12 @@ jobs:
       - name: Save list and redeploy app
         env:
           APP_PASS: ${{ secrets.APP_PASS }}
+          GH_TOKEN: ${{ github.token }}
+          VIDEOS: "1"
         run: |
           git diff --quiet content/ && { echo "ما تغيّر شي"; exit 0; }
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qam "Clips ready (auto)"
           git pull -q --rebase origin "${GITHUB_REF_NAME}"
           git push -q origin "HEAD:${GITHUB_REF_NAME}"
           bash app/build.sh _site "${GITHUB_SHA::7}"
-          cd _site && git init -q -b gh-pages && git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Deploy clips"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          bash app/deploy.sh _site "Deploy clips"

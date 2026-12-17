@@ -65,6 +65,15 @@ else echo "· تخطّي فحص المتصفح (playwright غير موجود)"; 
 # 6ب) تطبيق الموبايل
 python3 -c "import json;m=json.load(open('app/manifest.webmanifest'));assert m['display']=='standalone' and any(i.get('purpose')=='maskable' for i in m['icons'])" && ok "manifest التطبيق سليم" || bad "manifest التطبيق"
 t=$(mktemp -d); APP_PASS= bash app/build.sh "$t/site" check >/dev/null && [[ -s "$t/site/data/demo.json" && -s "$t/site/data/open.json" && ! -e "$t/site/data/vault.json" && -s "$t/site/fonts/ArefRuqaa-Bold.ttf" ]] && grep -q 'na-imi-check' "$t/site/sw.js" && ok "بناء التطبيق (القفل مش مفعّل)" || bad "بناء التطبيق"; rm -rf "$t"
+# الفيديوهات جوّا الصفحة (VIDEOS=1)، بـ gh وهمي بيكتب ملف صغير بدل كل فيديو
+t=$(mktemp -d); mkdir -p "$t/bin"
+printf '%s\n' '#!/usr/bin/env bash' 'd=""; ps=(); while [[ $# -gt 0 ]]; do case "$1" in -D) d="$2"; shift 2;; -p) ps+=("$2"); shift 2;; *) shift;; esac; done' 'for p in "${ps[@]}"; do echo "$p" > "$d/$p"; done' > "$t/bin/gh"; chmod +x "$t/bin/gh"
+PATH="$t/bin:$PATH" VIDEOS=1 APP_PASS= bash app/build.sh "$t/site" check >/dev/null 2>&1 && python3 - "$t/site" <<'EOF2' && ok "الفيديوهات بتنزل جوّا الصفحة" || bad "تجميع الفيديوهات جوّا الصفحة"
+import json,os,sys
+d=json.load(open(sys.argv[1]+"/data/open.json")); o=[v["output"] for v in d["videos"] if v.get("output")]
+assert o and all(x.startswith("v/") and os.path.isfile(sys.argv[1]+"/"+x) for x in o), o
+EOF2
+rm -rf "$t"
 # القفل: البيانات الحقيقية لازم تنزل مشفّرة بس، وتنفك بكلمة السر الصح وما تنفك بالغلط.
 t=$(mktemp -d); line=$(python3 -c "import json;print(json.load(open('content/accounts/na_imi_1/videos.json'))['videos'][0]['line1'])")
 if APP_PASS=check1 bash app/build.sh "$t/site" check >/dev/null && [[ -s "$t/site/data/vault.json" && ! -e "$t/site/data/open.json" ]] && ! grep -rqF "$line" "$t/site" \

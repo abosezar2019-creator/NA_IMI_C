@@ -12,7 +12,8 @@
 - `.claude/skills/viral-video/`: خط الإنتاج الكامل وطلبات صفحة المكتب (`/viral-video`).
 - `.claude/scripts/make-status.sh`: قالب الفيديو (ffmpeg + libass، خطوط OFL في `.claude/fonts/`).
 - `.claude/scripts/notify.sh`: إشعارات تيليجرام. `.claude/scripts/check.sh`: الفحص الكامل.
-- `app/`: تطبيق أندرويد (PWA) على https://abosezar2019-creator.github.io/NA_IMI_C/ (والرابط المرتب على Cloudflare Pages بيقرا من فرع `gh-pages` لما ينربط). بيبنى وينتشر تلقائياً بـ `.github/workflows/app.yml` لما يتغير `app/` أو `videos.json`.
+- `app/`: تطبيق أندرويد (PWA). بيبنى وينتشر تلقائياً على فرع `gh-pages` (`app/build.sh` ثم `app/deploy.sh`) لما يتغير `app/` أو `videos.json`، والفيديوهات بتنزل جوّا الصفحة نفسها (`v/`، `app/bundle-videos.py`).
+  - **الانتقال (قرار صاحب الحساب، 17 كانون الأول 2026):** Cloudflare Pages بيقرا من `gh-pages` ومسكّر على إيميل صاحب الحساب (Cloudflare Access)، والمستودع بيصير خاص. المستودع بيتسكّر **بعد** ما الرابط الجديد يشتغل، لأنو GitHub Pages بيوقف بالمستودع الخاص بالخطة المجانية. لحد هداك الوقت: https://abosezar2019-creator.github.io/NA_IMI_C/
   - **القفل جاهز بس مش مفعّل** (قرار صاحب الحساب): بدون سر `APP_PASS` المعلومات بتنزل بـ `data/open.json`. لما ينحط `APP_PASS` (6 أرقام أو أحرف إنكليزي أو أكتر) بإعدادات GitHub، الزوار بيشوفوا `app/demo.json` والحقيقي بينزل مشفّر بـ `data/vault.json` وبينفتح بكلمة السر أو البصمة. لا تكتب كلمة السر بأي ملف.
   - البصمة شغّالة هلّق للموافقة على النشر حتى بدون كلمة سر.
 - **اللقطات تلقائية:** `.github/workflows/clips.yml` + `.claude/scripts/auto-clips.py` بيجيبوا لقطة من Pixabay أو Pexels لكل فيديو `needs-clip` (بدها سر `PIXABAY_KEY` و/أو `PEXELS_KEY` مجاني)، بيركّبوها بالقالب، بيرفعوها على Release `videos`، وبيسجّلوا المصدر. صاحب الحساب ما بيجيب لقطات بنفسه. راجع يلي `review: "pending"` وحط `redo: true` إذا ما ناسبت.
