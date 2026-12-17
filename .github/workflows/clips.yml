@@ -28,6 +28,7 @@ jobs:
         env:
           APP_PASS: ${{ secrets.APP_PASS }}
           GH_TOKEN: ${{ github.token }}
+          SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
           VIDEOS: "1"
         run: |
           git diff --quiet content/ && { echo "ما تغيّر شي"; exit 0; }

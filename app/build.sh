@@ -16,7 +16,7 @@ if [[ "${VIDEOS:-}" == 1 ]]; then
   python3 "$root/app/bundle-videos.py" "$src" "$out/v" > "$tmpj"; src="$tmpj"
 fi
 if [[ -n "${APP_PASS:-}" ]]; then
-  node "$root/app/seal.mjs" "$src" > "$out/data/vault.json"
+  node "$root/app/seal.mjs" "$src" "$out" > "$out/data/vault.json"
   lock="مقفولة"
 else
   cp "$src" "$out/data/open.json"

@@ -73,6 +73,14 @@ import json,os,sys
 d=json.load(open(sys.argv[1]+"/data/open.json")); o=[v["output"] for v in d["videos"] if v.get("output")]
 assert o and all(x.startswith("v/") and os.path.isfile(sys.argv[1]+"/"+x) for x in o), o
 EOF2
+# ومع القفل: الفيديوهات لازم تنزل مشفّرة بس (v/*.bin)، ومفتاح كل واحد جوّا البيانات المقفولة
+PATH="$t/bin:$PATH" VIDEOS=1 APP_PASS=check1 bash app/build.sh "$t/lk" check >/dev/null 2>&1 && ! ls "$t/lk/v/" | grep -q '\.mp4$' && node -e '
+const {webcrypto:c}=require("crypto"),fs=require("fs"),s=process.argv[1],v=JSON.parse(fs.readFileSync(s+"/data/vault.json"));const d=x=>Buffer.from(x,"base64");
+(async()=>{const b=await c.subtle.importKey("raw",new TextEncoder().encode("check1"),"PBKDF2",false,["deriveBits"]);
+ const k=await c.subtle.importKey("raw",await c.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:d(v.salt),iterations:v.iter},b,256),"AES-GCM",false,["decrypt"]);
+ const x=JSON.parse(new TextDecoder().decode(await c.subtle.decrypt({name:"AES-GCM",iv:d(v.iv)},k,d(v.ct)))),w=x.videos.find(y=>y.vk);
+ const pt=await c.subtle.decrypt({name:"AES-GCM",iv:d(w.vi)},await c.subtle.importKey("raw",d(w.vk),"AES-GCM",false,["decrypt"]),fs.readFileSync(s+"/"+w.output));
+ if(!/\.mp4\n$/.test(new TextDecoder().decode(pt)))process.exit(1)})().catch(()=>process.exit(1))' "$t/lk" && ok "الفيديوهات بتتشفّر مع القفل" || bad "تشفير الفيديوهات مع القفل"
 rm -rf "$t"
 # القفل: البيانات الحقيقية لازم تنزل مشفّرة بس، وتنفك بكلمة السر الصح وما تنفك بالغلط.
 t=$(mktemp -d); line=$(python3 -c "import json;print(json.load(open('content/accounts/na_imi_1/videos.json'))['videos'][0]['line1'])")

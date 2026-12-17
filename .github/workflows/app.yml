@@ -21,6 +21,8 @@ jobs:
           VIDEOS: "1"
         run: bash app/build.sh _site "${GITHUB_SHA::7}"
       - name: Publish to gh-pages
+        # SITE_TOKEN (اختياري): مفتاح للمستودع العام naimi، فالصفحة بتنزل كمان على github.io/naimi
         env:
           GH_TOKEN: ${{ github.token }}
+          SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
         run: bash app/deploy.sh _site "Deploy ${GITHUB_SHA::7}"

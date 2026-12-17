@@ -307,15 +307,23 @@ $("themeBtn").onclick=()=>{const cur=document.documentElement.dataset.t;
   openSheet(`<h2>الثيمات <small>بتتغيّر الخلفية والحركة والألوان</small></h2><div class="themes">${THEMES.map(t=>`<button type="button" data-theme="${t.k}" aria-pressed="${t.k===cur}"><span class="sw" style="--p:${t.p};--pa:${t.a}"></span>${t.n}</button>`).join("")}</div>`)};
 function openVideo(n){const v=DATA.videos.find(x=>x.n===n);if(!v)return;const s=stOf(v),q=encodeURIComponent(v.search||"night");
   openSheet(`<div class="sv">${reel(v,15,v.look==="bw")}<div class="kv"><div>${badge(v)}${v.pin?` <span class="badge done">${ICON(PIN).replace('class="i"','class="i" style="width:12px;height:12px"')} يتثبّت</span>`:""}</div><div><small>فيديو ${v.n}</small><b style="font-family:var(--cal);font-size:19px;line-height:1.5">${words(v).map(esc).join("<br>")}</b>${v.tag?`<span class="mute small">وتحت: ${esc(v.tag)} ♡</span>`:""}</div><div><small>اللقطة</small>${esc(v.shot)}</div>${v.credit?`<div><small>اللقطة من</small>${esc(v.credit)} · ${esc(v.provider||'Pexels')}</div>`:""}</div></div>
-  ${/^(https:\/\/|v\/)/.test(v.output||"")?`<video src="${esc(v.output)}" controls playsinline preload="metadata" style="width:100%;max-height:62vh;border-radius:18px;background:#000"></video>
-    <div class="row"><a href="${esc(v.output)}" download="na_imi-${v.n}.mp4" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><button type="button" style="width:100%">${ICON('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')} نزّل الفيديو</button></a></div>
+  ${/^(https:\/\/|v\/)/.test(v.output||"")?`<video ${v.vk?`data-enc="${v.n}"`:`src="${esc(v.output)}"`} controls playsinline preload="metadata" style="width:100%;max-height:62vh;border-radius:18px;background:#000"></video>
+    <div class="row"><a ${v.vk?`data-encdl="${v.n}"`:`href="${esc(v.output)}"`} download="na_imi-${v.n}.mp4" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><button type="button" style="width:100%">${ICON('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')} نزّل الفيديو</button></a></div>
     ${v.review==="pending"?`<p class="small mute">جاب الفريق هاللقطة تلقائياً. إذا ما عجبتك قول "بدّل لقطة فيديو ${v.n}".</p>`:""}`:""}
   ${v.sound?`<div class="copyrow"><span>🎵 ${esc(v.sound.song)}<br><small class="mute">بمكتبة إنستغرام وقت النشر. إذا مش موجودة: ${esc(v.sound.alt)}</small></span><button type="button" data-song="${v.n}">نسخ</button></div>`:""}
   <div class="copyrow"><span>${esc(caption(v))}</span><button type="button" data-cp="cap" data-n="${v.n}">نسخ</button></div>
   ${s==="needs-clip"?`<div class="row"><a href="https://pixabay.com/videos/search/${q}/?orientation=vertical" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" class="pri" style="width:100%">دوّر على لقطة: ${esc(v.search)}</button></a></div><p class="mute small">الفريق بيجيب اللقطة تلقائياً من Pixabay أو Pexels. إذا بتحب تختار بنفسك، دوّر من هون.</p>`:""}
   ${v.source?`<p class="small mute">مصدر اللقطة: <a class="lnk" href="${esc(/^https:\/\//.test(v.source)?v.source:"#")}" target="_blank" rel="noopener">${esc(v.provider||'Pexels')}</a></p>`:""}
   ${DATA.demo?`<p class="mute small">هاد مثال من النسخة التجريبية.</p><button type="button" data-unlock="1">افتح النسخة الحقيقية</button>`:approveBlock(v,s)}
-  ${!DATA.demo&&s!=="needs-clip"?`<button type="button" data-post="${v.n}">${s==="posted"?"رجّعها لغير منشورة":"علّمها إنها انتشرت"}</button>`:""}`)}
+  ${!DATA.demo&&s!=="needs-clip"?`<button type="button" data-post="${v.n}">${s==="posted"?"رجّعها لغير منشورة":"علّمها إنها انتشرت"}</button>`:""}`);
+  if(v.vk)openEnc(v)}
+// مع القفل الفيديوهات بتنزل مشفّرة (v/*.bin) ومفتاح كل واحد جوّا البيانات المقفولة: منفكّها هون ومنشغّلها من الذاكرة
+const BLOBS={};
+async function openEnc(v){const vid=document.querySelector(`video[data-enc="${v.n}"]`),a=document.querySelector(`a[data-encdl="${v.n}"]`);
+  try{if(!BLOBS[v.output]){toast("عم يفتح الفيديو…");const r=await fetch(v.output);if(!r.ok)throw 0;
+      const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(v.vi)},await aesKey(b64d(v.vk),["decrypt"]),await r.arrayBuffer());
+      BLOBS[v.output]=URL.createObjectURL(new Blob([pt],{type:"video/mp4"}))}
+    if(vid)vid.src=BLOBS[v.output];if(a)a.href=BLOBS[v.output]}catch{toast("ما قدرت افتح الفيديو")}}
 function approveBlock(v,s){if(s!=="ready")return"";const a=(LS("naimi-approved")||{})[v.n];
   return a?`<p class="okline small">✅ وافقت على نشره ${esc(new Date(a).toLocaleString("ar"))}</p><button type="button" data-share="${v.n}">ابعت الموافقة مرة تانية</button>`
    :`<button type="button" class="pri" data-approve="${v.n}">${ICON(FP)} موافقة على النشر</button><p class="mute small">بتتأكّد ببصمتك أو بكلمة السر، وبعدها بتبعت الموافقة للفريق. ما بينتشر شي إلا بموافقتك.</p>`}
