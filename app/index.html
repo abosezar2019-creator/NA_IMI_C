@@ -455,11 +455,15 @@ function auth(title,why){return new Promise(async res=>{
   if(!v){openSheet(`<div class="vault"><span class="big">${ICON(LOCKED)}</span><h2>النسخة الحقيقية لسا مش منزّلة</h2><p class="mute small">لازم تنحط كلمة السر بإعدادات GitHub (سر اسمه APP_PASS)، وبعدها بتنزل المعلومات هون مقفولة.</p></div>`);authDone=res;return}
   openSheet(`<div class="vault">${rec?`<button type="button" class="big" id="bioGo" aria-label="افتح بالبصمة">${ICON(FP)}</button>`:`<span class="big">${ICON(LOCKED)}</span>`}
     <h2>${esc(title)}</h2><p class="mute small">${esc(why)}</p>${rec?'<div class="or">أو بكلمة السر</div>':""}
-    <form id="pwf"><input type="password" id="pw" placeholder="كلمة السر" autocomplete="current-password" aria-label="كلمة السر" required><button type="submit" class="pri" id="pwb">افتح</button></form>
+    <form id="pwf"><div style="display:flex;gap:8px"><input type="password" id="pw" placeholder="كلمة السر" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" aria-label="كلمة السر" required style="flex:1;min-width:0"><button type="button" id="pwShow" aria-pressed="false">أظهر</button></div><button type="submit" class="pri" id="pwb">افتح</button></form>
     <p class="err small" id="aerr" role="alert"></p></div>`);
   authDone=res;const fin=d=>{authDone=null;res(d)};
   $("pwf").onsubmit=async e=>{e.preventDefault();const b=$("pwb");$("aerr").textContent="";b.disabled=true;b.textContent="عم يفتح…";
-    try{fin(await passUnlock($("pw").value))}catch{$("aerr").textContent="كلمة السر غلط";$("pw").select();navigator.vibrate?.([30,40,30])}finally{b.disabled=false;b.textContent="افتح"}};
+    // كلمة السر أحرف وأرقام بس: الفراغ والسطر الجديد من النسخ واللصق بينشالوا
+    try{fin(await passUnlock($("pw").value.replace(/\s+/g,"")))}catch(err){
+      $("aerr").textContent=err?.name==="OperationError"?"كلمة السر غلط. اكبس «أظهر» وتأكد من الأحرف الكبيرة والصغيرة.":"ما قدرت جيب المعلومات المقفولة. تأكد من النت وجرّب كمان مرة.";
+      $("pw").select();navigator.vibrate?.([30,40,30])}finally{b.disabled=false;b.textContent="افتح"}};
+  $("pwShow").onclick=()=>{const i=$("pw"),on=i.type==="password";i.type=on?"text":"password";$("pwShow").textContent=on?"خبّي":"أظهر";$("pwShow").setAttribute("aria-pressed",on)};
   if(rec)$("bioGo").onclick=async()=>{$("aerr").textContent="";
     try{fin(await bioUnlock())}catch(e){
       if(e.name==="NotAllowedError")$("aerr").textContent="انلغت البصمة. جرّب كمان مرة أو استعمل كلمة السر.";
