@@ -109,7 +109,7 @@ def main():
         return 0
     data = json.loads(VJ.read_text())
     used = {int(m) for m in re.findall(r"-(\d+)/?$", " ".join(str(v.get("source") or "") for v in data["videos"]))}
-    done = []
+    done, dropped = [], set()
     if subprocess.run(["gh", "release", "view", TAG], cwd=ROOT, capture_output=True).returncode:
         sh("gh", "release", "create", TAG, "--title", "فيديوهات NA_IMI", "--notes", "فيديوهات جاهزة للنشر على @na_imi_1. مصدر كل لقطة بـ content/accounts/na_imi_1/sources.md.")
     for v in sorted(data["videos"], key=lambda x: -x["n"]):
@@ -143,6 +143,8 @@ def main():
             f"--look {v.get('look', 'warm')} --len {max(8, min(12, int(pv['duration'])))} --y {int(v.get('y', 29))}"
         sh("bash", ".claude/scripts/make-status.sh", str(raw), v["line1"], v["line2"], *flags.split(), "--out", str(out))
         sh("gh", "release", "upload", TAG, str(out), "--clobber")
+        if src and src != pv["url"]:
+            dropped.add(src)  # اللقطة القديمة ما عاد رح تنزل، فبتنشال من المصادر
         v.update(status="ready", clip=str(raw.relative_to(ROOT)), source=pv["url"], provider=pv["provider"],
                  output=f"https://github.com/{REPO}/releases/download/{TAG}/{out.name}", render=flags, review="pending")
         if pv["user"]:
@@ -154,7 +156,7 @@ def main():
     if not done:
         print("ما في فيديوهات بدها شغل."); return 0
     VJ.write_text(dump(data))
-    s = SRC.read_text()
+    s = "".join(l for l in SRC.read_text().splitlines(keepends=True) if not any(u in l for u in dropped))
     for v, pv in done:
         if pv["url"] not in s:
             s = s.rstrip("\n") + f"\n| {v['n']:02d} — {v['line1']} {v['line2']} | {v.get('shot', '')} | {pv['user']} على {pv['provider']}: {pv['url']} | {LICENSE[pv['provider']]} |\n"
