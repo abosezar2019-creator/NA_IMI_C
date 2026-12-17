@@ -88,13 +88,15 @@ else echo "· تخطّي فحص المتصفح (playwright غير موجود)"; 
 
 # 6ب) تطبيق الموبايل
 python3 -c "import json;m=json.load(open('app/manifest.webmanifest'));assert m['display']=='standalone' and any(i.get('purpose')=='maskable' for i in m['icons'])" && ok "manifest التطبيق سليم" || bad "manifest التطبيق"
-t=$(mktemp -d); APP_PASS= bash app/build.sh "$t/site" check >/dev/null && [[ -s "$t/site/data/demo.json" && -s "$t/site/data/open.json" && ! -e "$t/site/data/vault.json" && -s "$t/site/fonts/ArefRuqaa-Bold.ttf" ]] && grep -q 'na-imi-check' "$t/site/sw.js" && ok "بناء التطبيق (القفل مش مفعّل)" || bad "بناء التطبيق"; rm -rf "$t"
+t=$(mktemp -d); APP_PASS= bash app/build.sh "$t/site" check >/dev/null && [[ -s "$t/site/data/demo.json" && -s "$t/site/data/open.json" && ! -e "$t/site/data/vault.json" && -s "$t/site/fonts/ArefRuqaa-Bold.ttf" && -s "$t/site/js/main.js" && -s "$t/site/css/app.css" ]] && grep -q 'na-imi-check' "$t/site/sw.js" \
+  && python3 -c "import json,sys;d=json.load(open(sys.argv[1]));assert d['v']==2 and d['accounts'][0]['videos'] and 'library' in d and all(i['review']=='ok' for i in d['library']['items'])" "$t/site/data/open.json" \
+  && ( for f in "$t"/site/js/*.js; do node --check "$f" || exit 1; done ) && ok "بناء التطبيق (القفل مش مفعّل)" || bad "بناء التطبيق"; rm -rf "$t"
 # الفيديوهات جوّا الصفحة (VIDEOS=1)، بـ gh وهمي بيكتب ملف صغير بدل كل فيديو
 t=$(mktemp -d); mkdir -p "$t/bin"
 printf '%s\n' '#!/usr/bin/env bash' 'd=""; ps=(); while [[ $# -gt 0 ]]; do case "$1" in -D) d="$2"; shift 2;; -p) ps+=("$2"); shift 2;; *) shift;; esac; done' 'for p in "${ps[@]}"; do echo "$p" > "$d/$p"; done' > "$t/bin/gh"; chmod +x "$t/bin/gh"
 PATH="$t/bin:$PATH" VIDEOS=1 APP_PASS= bash app/build.sh "$t/site" check >/dev/null 2>&1 && python3 - "$t/site" <<'EOF2' && ok "الفيديوهات بتنزل جوّا الصفحة" || bad "تجميع الفيديوهات جوّا الصفحة"
 import json,os,sys
-d=json.load(open(sys.argv[1]+"/data/open.json")); o=[v["output"] for v in d["videos"] if v.get("output")]
+d=json.load(open(sys.argv[1]+"/data/open.json")); o=[v["output"] for v in d["accounts"][0]["videos"] if v.get("output")]
 assert o and all(x.startswith("v/") and os.path.isfile(sys.argv[1]+"/"+x) for x in o), o
 EOF2
 # ومع القفل: الفيديوهات لازم تنزل مشفّرة بس (v/*.bin)، ومفتاح كل واحد جوّا البيانات المقفولة
@@ -102,7 +104,7 @@ PATH="$t/bin:$PATH" VIDEOS=1 APP_PASS=check1 bash app/build.sh "$t/lk" check >/d
 const {webcrypto:c}=require("crypto"),fs=require("fs"),s=process.argv[1],v=JSON.parse(fs.readFileSync(s+"/data/vault.json"));const d=x=>Buffer.from(x,"base64");
 (async()=>{const b=await c.subtle.importKey("raw",new TextEncoder().encode("check1"),"PBKDF2",false,["deriveBits"]);
  const k=await c.subtle.importKey("raw",await c.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:d(v.salt),iterations:v.iter},b,256),"AES-GCM",false,["decrypt"]);
- const x=JSON.parse(new TextDecoder().decode(await c.subtle.decrypt({name:"AES-GCM",iv:d(v.iv)},k,d(v.ct)))),w=x.videos.find(y=>y.vk);
+ const x=JSON.parse(new TextDecoder().decode(await c.subtle.decrypt({name:"AES-GCM",iv:d(v.iv)},k,d(v.ct)))),w=x.accounts[0].videos.find(y=>y.vk);
  const pt=await c.subtle.decrypt({name:"AES-GCM",iv:d(w.vi)},await c.subtle.importKey("raw",d(w.vk),"AES-GCM",false,["decrypt"]),fs.readFileSync(s+"/"+w.output));
  if(!/\.mp4\n$/.test(new TextDecoder().decode(pt)))process.exit(1)})().catch(()=>process.exit(1))' "$t/lk" && ok "الفيديوهات بتتشفّر مع القفل" || bad "تشفير الفيديوهات مع القفل"
 rm -rf "$t"
@@ -114,8 +116,37 @@ const {webcrypto:c}=require("crypto"),v=JSON.parse(require("fs").readFileSync(pr
 const open=async p=>{const b=await c.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);
  const k=await c.subtle.importKey("raw",await c.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:d(v.salt),iterations:v.iter},b,256),"AES-GCM",false,["decrypt"]);
  return JSON.parse(new TextDecoder().decode(await c.subtle.decrypt({name:"AES-GCM",iv:d(v.iv)},k,d(v.ct))))};
-(async()=>{const x=await open("check1");if(!x.videos?.length)process.exit(1);if(await open("wrong-pass-1").then(()=>1,()=>0))process.exit(1)})().catch(()=>process.exit(1))' "$t/site/data/vault.json"
+(async()=>{const x=await open("check1");if(!x.accounts?.[0]?.videos?.length)process.exit(1);if(await open("wrong-pass-1").then(()=>1,()=>0))process.exit(1)})().catch(()=>process.exit(1))' "$t/site/data/vault.json"
 then ok "القفل لما ينفعّل (تشفير وفك)"; else bad "قفل المعلومات الحقيقية"; fi; rm -rf "$t"
+
+# التطبيق بيكتب الملفات بنفس شكلها: videos.json سطر لكل فيديو (متل auto-clips.py)
+node --input-type=module -e '
+globalThis.localStorage={getItem:()=>null,setItem(){},removeItem(){}};globalThis.document={getElementById:()=>null,addEventListener(){},querySelectorAll:()=>[]};
+globalThis.addEventListener=()=>{};globalThis.history={pushState(){},back(){}};
+const fs=await import("node:fs"),{dumpVideos}=await import(process.cwd()+"/app/js/gh.js");
+const t=fs.readFileSync("content/accounts/na_imi_1/videos.json","utf8");if(dumpVideos(JSON.parse(t))!==t)process.exit(1);
+for(const f of ["content/accounts/na_imi_1/prefs.json","content/library/wishes.json"]){const x=fs.readFileSync(f,"utf8");if(JSON.stringify(JSON.parse(x),null,2)+"\n"!==x)process.exit(1)}' \
+  && ok "التطبيق بيكتب الملفات بنفس شكلها" || bad "شكل الملفات يلي بيكتبها التطبيق (videos.json/prefs.json/wishes.json)"
+# التطبيق نفسه بالمتصفح: كل الأقسام، فتح فيديو، الاستوديو، والإنكليزي بدون أخطاء
+if command -v node >/dev/null && node -e "require('playwright')" 2>/dev/null; then
+  t=$(mktemp -d); APP_PASS= bash app/build.sh "$t/site" check >/dev/null; port=$((20000 + RANDOM % 20000))
+  (cd "$t/site" && exec python3 -m http.server "$port" >/dev/null 2>&1) & srv=$!; sleep 1
+  node - "$port" <<'EOF' && ok "التطبيق بيشتغل بالمتصفح (5 أقسام، فيديو، استوديو، إنكليزي)" || bad "أخطاء بالتطبيق بالمتصفح"
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});const e=[];
+p.on('pageerror',x=>e.push(x.message));await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+await p.goto(`http://localhost:${process.argv[2]}/#home`);await p.waitForSelector('#home .big-title');
+for(const t of ['page','studio','library','settings']){await p.click(`#tabs a[data-t=${t}]`);await p.waitForSelector(`#${t} .big-title`)}
+await p.click('#tabs a[data-t=page]');await p.click('.vgrid button >> nth=0');await p.waitForSelector('#sheet.on');await p.goBack();await p.waitForTimeout(400);
+if(await p.$('#sheet.on'))e.push('back did not close the sheet');
+await p.click('#tabs a[data-t=studio]');await p.click('#studio [data-act=maker]');await p.waitForSelector('.panel.on .stage');await p.goBack();await p.waitForTimeout(400);
+await p.click('#studio [data-act=propose]');await p.waitForTimeout(500);await p.goBack();await p.waitForTimeout(400);
+await p.click('#tabs a[data-t=settings]');await p.click('#settings [data-k=sLang][data-v=en]');await p.waitForTimeout(300);
+if(await p.$eval('html',h=>h.dir)!=='ltr'||!/Settings/.test(await p.textContent('#tabs')))e.push('english switch');
+await b.close();if(e.length){console.error(e);process.exit(1)}})().catch(x=>{console.error(x);process.exit(1)});
+EOF
+  kill $srv 2>/dev/null; rm -rf "$t"
+else echo "· تخطّي فحص التطبيق بالمتصفح (playwright غير موجود)"; fi
 
 # 7) رسم تجريبي
 if [[ "${1:-}" == "--render" ]]; then

@@ -1,7 +1,7 @@
 // يقفل بيانات الحساب الحقيقية بكلمة السر (AES-GCM + PBKDF2) قبل نشرها مع التطبيق.
-// الاستخدام: APP_PASS=... node app/seal.mjs <videos.json> [مجلد-الصفحة] > vault.json
+// الاستخدام: APP_PASS=... node app/seal.mjs <data.json> [مجلد-الصفحة] > vault.json
 // كلمة السر بتجي من متغيّر البيئة فقط (سر APP_PASS بـ GitHub)، وما بتنكتب بأي ملف.
-// مع مجلد الصفحة: كل فيديو بـ v/*.mp4 بيتشفّر لـ v/*.bin بمفتاح خاص فيه، والمفتاح بيتخبّى جوّا القفل.
+// مع مجلد الصفحة: كل فيديو بـ v/*.mp4 وغلافه v/*-p.jpg بيتشفّروا لـ v/*.bin بمفاتيح خاصة فيهم، والمفاتيح بتتخبّى جوّا القفل.
 // التشفير ثابت لنفس الفيديو ونفس كلمة السر، فالفيديو يلي ما تغيّر ما بينرفع من جديد.
 import { webcrypto as c, createHmac, createHash } from "node:crypto";
 import { readFileSync, writeFileSync, rmSync, existsSync } from "node:fs";
@@ -19,15 +19,25 @@ const b64 = u => Buffer.from(u).toString("base64");
 
 if (site) {
   const mac = (what, h) => createHmac("sha256", Buffer.from(bits)).update(`na-imi-video-${what}|${h}`).digest();
-  for (const v of data.videos) {
-    const f = `${site}/${v.output}`;
-    if (!/^v\/[0-9a-f]+\.mp4$/.test(v.output || "") || !existsSync(f)) continue;
-    const pt = readFileSync(f), h = createHash("sha256").update(pt).digest("hex");
-    const vk = mac("key", h), vi = mac("iv", h).subarray(0, 12), name = mac("name", h).toString("hex").slice(0, 20);
-    const k = await c.subtle.importKey("raw", vk, "AES-GCM", false, ["encrypt"]);
-    writeFileSync(`${site}/v/${name}.bin`, Buffer.from(await c.subtle.encrypt({ name: "AES-GCM", iv: vi }, k, pt)));
+  const videos = data.accounts ? data.accounts.flatMap(a => a.videos || []) : data.videos;
+  // كل ملف (فيديو أو غلاف) بيتشفّر بمفتاح خاص فيه، والمفتاح بيتخبّى جوّا القفل
+  const seal = async (rel, tag) => {
+    const f = `${site}/${rel}`, pt = readFileSync(f), h = createHash("sha256").update(pt).digest("hex");
+    const k = mac(`${tag}key`, h), iv = mac(`${tag}iv`, h).subarray(0, 12), name = mac(`${tag}name`, h).toString("hex").slice(0, 20);
+    const ck = await c.subtle.importKey("raw", k, "AES-GCM", false, ["encrypt"]);
+    writeFileSync(`${site}/v/${name}.bin`, Buffer.from(await c.subtle.encrypt({ name: "AES-GCM", iv }, ck, pt)));
     rmSync(f);
-    Object.assign(v, { output: `v/${name}.bin`, vk: b64(vk), vi: b64(vi) });
+    return { out: `v/${name}.bin`, k: b64(k), iv: b64(iv) };
+  };
+  for (const v of videos) {
+    if (/^v\/[0-9a-f]+\.mp4$/.test(v.output || "") && existsSync(`${site}/${v.output}`)) {
+      const s = await seal(v.output, "");
+      Object.assign(v, { output: s.out, vk: s.k, vi: s.iv });
+    }
+    if (/^v\/[0-9a-f]+-p\.jpg$/.test(v.poster || "") && existsSync(`${site}/${v.poster}`)) {
+      const s = await seal(v.poster, "poster-");
+      Object.assign(v, { poster: s.out, pk: s.k, pi: s.iv });
+    }
   }
 }
 

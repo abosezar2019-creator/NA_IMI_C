@@ -13,7 +13,7 @@ description: كشّاف اللقطات. بيعبّي مكتبة التطبيق �
 
 ## المراجعة (إجبارية)
 ما في لقطة بتوصل لصاحب الحساب قبل ما تنشاف بالعين:
-1. `gh release download library -p 'review-sheet-*.jpg' -D /tmp/rev --clobber` وشوف اللوحات (الرقم فوق كل لقطة، وP يعني صورة).
+1. نزّل لوحات المراجعة وشوفها (الرقم فوق كل لقطة، وP يعني صورة): `gh release download library -p 'review-sheet-*.jpg' -D /tmp/rev --clobber`. إذا ما اشتغل (بيئة بلا GraphQL)، جيب الروابط بـ `gh api repos/{owner}/{repo}/releases/tags/library --jq '.assets[]|select(.name|test("^review-sheet"))|.browser_download_url'` ونزّلها بـ `curl -sSfL`.
 2. ارفض أي شي فيه: قُبَل، لبس كاشف، عنف، دخان أو كحول ظاهر، لوغو أو ماركة واضحة، نص مكتوب، وجه واضح لشخص (منفضّل مشاهد بلا ناس)، أو جودة ضعيفة.
 3. `python3 .claude/scripts/library.py review --ok rest --no 4,9` (أو `--ok 1-12`)، وبعدين commit وpush. يلي `ok` بس بيبين بالتطبيق.
 

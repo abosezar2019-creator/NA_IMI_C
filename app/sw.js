@@ -1,6 +1,8 @@
 // NA_IMI service worker: يشغّل التطبيق بدون نت ويحدّث قائمة الفيديوهات أول ما يرجع النت.
 const V = "na-imi-__BUILD__";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "data/demo.json",
+const SHELL = ["./", "index.html", "manifest.webmanifest", "data/demo.json", "css/app.css",
+  "js/main.js", "js/core.js", "js/lock.js", "js/gh.js", "js/fx.js", "js/ui.js", "js/stage.js",
+  "js/home.js", "js/page.js", "js/studio.js", "js/library.js", "js/settings.js",
   "fonts/ArefRuqaa-Bold.ttf", "fonts/Amiri-Bold.ttf",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/mark-96.png"];
 
@@ -13,8 +15,10 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET") return;
-  // الفيديوهات (v/) كبيرة: من النت مباشرة، بلا كاش التطبيق
-  if (/\/v\/[^/]+\.(mp4|bin)$/.test(u.pathname)) return;
+  // الفيديوهات (v/) ومعاينات المكتبة (lib/*.mp4) كبيرة: من النت مباشرة، بلا كاش التطبيق
+  if (/\/v\/[^/]+\.(mp4|bin)$/.test(u.pathname) || /\/lib\/[^/]+\.mp4$/.test(u.pathname)) return;
+  // طلبات GitHub (الربط من التطبيق): دايماً من النت
+  if (u.hostname === "api.github.com") return;
   // البيانات (التجريبية والمقفولة): من النت أولاً حتى تبين تحديثات الوكلاء، ومن الكاش إذا ما في نت
   if (/\/data\/(demo|vault|open)\.json$/.test(u.pathname)) {
     e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; }).catch(() => caches.match(r)));
@@ -25,7 +29,12 @@ self.addEventListener("fetch", e => {
     e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put("index.html", c)); return res; }).catch(() => caches.match("index.html")));
     return;
   }
-  // الباقي (خطوط، أيقونات، خط Google): من الكاش أولاً
+  // ملفات التطبيق (css/js): من النت أولاً لحتى التحديث يوصل، ومن الكاش إذا ما في نت
+  if (u.origin === location.origin && /\/(css|js)\/[^/]+$/.test(u.pathname)) {
+    e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; }).catch(() => caches.match(r)));
+    return;
+  }
+  // الباقي (خطوط، أيقونات، صور المكتبة، خط Google): من الكاش أولاً
   e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => {
     if (res.ok || res.type === "opaque") { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); }
     return res;

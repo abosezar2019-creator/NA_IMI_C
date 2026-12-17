@@ -1,20 +1,51 @@
 {
+  "v": 2,
   "demo": true,
-  "account": "@na_imi_1",
-  "hashtags": ["#خواطر", "#حالات", "#نسخة_تجريبية"],
-  "profile": {
-    "bios": ["هون بيكون بايو الحساب\nالنسخة الحقيقية مقفولة 🔒"],
-    "ctas": ["مثال على جملة دعوة"]
-  },
-  "videos": [
-    {"n": 1, "line1": "الشتي ع الشباك…", "line2": "بيعرف يحكي أكتر منّا", "shot": "مثال على لقطة", "search": "night rain", "look": "warm", "pin": false, "music": "—", "status": "ready"},
-    {"n": 2, "line1": "في أسئلة…", "line2": "جوابها بس سكوت", "shot": "مثال على لقطة", "search": "night", "look": "bw", "pin": false, "music": "—", "status": "needs-clip"},
-    {"n": 3, "line1": "ضو خفيف بالليل", "line2": "بيكفي ليدفّي القلب", "shot": "مثال على لقطة", "search": "night lamp", "look": "warm", "pin": true, "music": "—", "status": "needs-clip"},
-    {"n": 4, "line1": "كل الطرقات بتشبه بعض", "line2": "إلا الطريق لعندك", "shot": "مثال على لقطة", "search": "night road", "look": "bw", "pin": false, "music": "—", "status": "ready"},
-    {"n": 5, "line1": "فنجان تاني…", "line2": "ولسا الحكي ما خلص", "shot": "مثال على لقطة", "search": "coffee night", "look": "warm", "pin": false, "music": "—", "status": "needs-clip"},
-    {"n": 6, "line1": "مدينة نايمة", "line2": "وقلب صاحي", "shot": "مثال على لقطة", "search": "city night", "look": "bw", "pin": true, "music": "—", "status": "needs-clip"},
-    {"n": 7, "line1": "هاد مثال", "line2": "من النسخة التجريبية", "shot": "مثال على لقطة", "search": "night", "look": "warm", "pin": false, "music": "—", "status": "needs-clip"},
-    {"n": 8, "line1": "المحتوى الحقيقي", "line2": "مقفول بكلمة سر 🔒", "shot": "مثال على لقطة", "search": "night", "look": "warm", "pin": true, "music": "—", "status": "needs-clip"},
-    {"n": 9, "line1": "النجوم ما بتنام…", "line2": "بس بتسكت", "shot": "مثال على لقطة", "search": "stars night", "look": "bw", "pin": false, "music": "—", "status": "needs-clip"}
-  ]
+  "build": "demo",
+  "repo": "",
+  "branch": "",
+  "accounts": [
+    {
+      "id": "demo",
+      "handle": "@na_imi_1",
+      "name": "NA_IMI",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/na_imi_1/",
+      "hashtags": ["#خواطر", "#حالات", "#نسخة_تجريبية"],
+      "profile": {"bios": ["هون بيكون بايو الحساب\nالنسخة الحقيقية مقفولة 🔒"], "ctas": ["مثال على جملة دعوة"]},
+      "prefs": {"to_mix": "balanced", "moods": ["دفا", "شوق"], "themes_more": ["rain"], "themes_less": [], "format": "lyrics", "look": "warm", "font": "ruqaa", "tag": "إلك وبس", "per_week": 5, "post_days": [0, 2, 4, 5, 6], "post_hour": 22, "avoid": "", "notes": ""},
+      "sounds": {"دفا": {"song": "بيانو دافي بلا كلام", "alt": "عود هادي"}},
+      "ideas": [
+        {"id": "d1", "mood": "دفا", "to": "للتنين", "lyrics": ["هاد مثال…", "من بنك الكلام", "النسخة الحقيقية…", "فيها أفكار أكتر"], "tag": "مثال", "themes": ["coffee"]},
+        {"id": "d2", "mood": "شوق", "to": "إلها", "lyrics": ["الشتي ع الشباك…", "بيعرف يحكي أكتر منّا"], "tag": "مثال", "themes": ["rain"]},
+        {"id": "d3", "mood": "ليل", "to": "إله", "lyrics": ["مدينة نايمة…", "وقلب صاحي"], "tag": "مثال", "themes": ["city"]}
+      ],
+      "videos": [
+        {"n": 1, "line1": "الشتي ع الشباك…", "line2": "بيعرف يحكي أكتر منّا", "lyrics": ["الشتي ع الشباك…", "بيعرف يحكي أكتر منّا"], "tag": "مثال", "to": "للتنين", "shot": "مثال على لقطة", "search": "night rain", "look": "warm", "pin": false, "music": "—", "status": "ready"},
+        {"n": 2, "line1": "في أسئلة…", "line2": "جوابها بس سكوت", "shot": "مثال على لقطة", "search": "night", "look": "bw", "pin": false, "music": "—", "status": "needs-clip"},
+        {"n": 3, "line1": "ضو خفيف بالليل", "line2": "بيكفي ليدفّي القلب", "shot": "مثال على لقطة", "search": "night lamp", "look": "warm", "pin": true, "music": "—", "status": "needs-clip"},
+        {"n": 4, "line1": "كل الطرقات بتشبه بعض", "line2": "إلا الطريق لعندك", "shot": "مثال على لقطة", "search": "night road", "look": "bw", "pin": false, "music": "—", "status": "ready"},
+        {"n": 5, "line1": "فنجان تاني…", "line2": "ولسا الحكي ما خلص", "shot": "مثال على لقطة", "search": "coffee night", "look": "warm", "pin": false, "music": "—", "status": "needs-clip"},
+        {"n": 6, "line1": "مدينة نايمة", "line2": "وقلب صاحي", "shot": "مثال على لقطة", "search": "city night", "look": "bw", "pin": true, "music": "—", "status": "needs-clip"},
+        {"n": 7, "line1": "هاد مثال", "line2": "من النسخة التجريبية", "shot": "مثال على لقطة", "search": "night", "look": "warm", "pin": false, "music": "—", "status": "needs-clip"},
+        {"n": 8, "line1": "المحتوى الحقيقي", "line2": "مقفول بكلمة سر 🔒", "shot": "مثال على لقطة", "search": "night", "look": "warm", "pin": true, "music": "—", "status": "needs-clip"},
+        {"n": 9, "line1": "النجوم ما بتنام…", "line2": "بس بتسكت", "shot": "مثال على لقطة", "search": "stars night", "look": "bw", "pin": false, "music": "—", "status": "needs-clip"}
+      ]
+    }
+  ],
+  "library": {
+    "updated": "",
+    "pending": 0,
+    "themes": [
+      {"k": "rain", "ar": "مطر", "en": "Rain", "q": ["rain window night"]},
+      {"k": "coffee", "ar": "قهوة", "en": "Coffee", "q": ["coffee cup steam"]},
+      {"k": "city", "ar": "مدينة بالليل", "en": "City at night", "q": ["city lights night"]}
+    ],
+    "wishes": [],
+    "items": [
+      {"no": 1, "key": "pixabay-v-1", "kind": "video", "provider": "Pixabay", "id": 1, "page": "https://pixabay.com/", "user": "مثال", "tags": "مثال", "theme": "rain", "w": 1080, "h": 1920, "dur": 12, "license": "Pixabay Content License", "review": "ok"},
+      {"no": 2, "key": "pixabay-v-2", "kind": "video", "provider": "Pixabay", "id": 2, "page": "https://pixabay.com/", "user": "مثال", "tags": "مثال", "theme": "coffee", "w": 1080, "h": 1920, "dur": 10, "license": "Pixabay Content License", "review": "ok"},
+      {"no": 3, "key": "pexels-p-3", "kind": "photo", "provider": "Pexels", "id": 3, "page": "https://www.pexels.com/", "user": "مثال", "tags": "مثال", "theme": "city", "w": 1080, "h": 1920, "dur": 0, "license": "Pexels License", "review": "ok"}
+    ]
+  }
 }

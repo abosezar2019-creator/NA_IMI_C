@@ -21,6 +21,11 @@
 - **الصوت:** حقل `sound` بكل فيديو (`song` و`alt`) اقتراح من مكتبة إنستغرام وقت النشر.
 - **النمو:** `content/accounts/na_imi_1/growth.md`. تطوير المحتوى ومتابعة الترندات بأمر صاحب الحساب بس: `/grow` (`.claude/skills/grow/`).
   - زر "موافقة على النشر" بالتطبيق بيطلب بصمة أو كلمة سر، وبيعطي رسالة "✅ موافقة على النشر". هاي الرسالة بتعتبر موافقة بس إذا بعتها صاحب الحساب بالمحادثة نفسها.
+- **التطبيق v2 (من 17 كانون الأول 2026):** 5 أقسام: الرئيسية، صفحتي (الفيديوهات، الجدول، الهوية، التوجيه)، الاستوديو (فيديو «على ذوقي» أو «على ذوق الفريق» + أدوات)، المكتبة، والإعدادات. الكود بـ `app/index.html` و`app/css/app.css` و`app/js/*.js`، والبيانات بتتجمّع بـ `app/bundle.py` (شكل v2: `accounts[]` و`library`).
+  - **من التطبيق للفريق:** إذا صاحب الحساب ربط GitHub (مفتاح على جهازه بس)، التطبيق بيكتب مباشرة: فيديو جديد (`by: "app"`، `status: "needs-clip"`، وأحياناً `clip_id` من المكتبة) أو تقييم (`fb`: `r` up/down، `why`، `note`) أو `redo`/`rerender` بـ `videos.json`؛ التوجيه بـ `prefs.json`؛ طلبات اللقطات بـ `content/library/wishes.json`؛ والطلبات والبلاغات والأفكار كـ Issues (`request`/`bug`/`idea`). بدون ربط، بيعطي رسالة جاهزة بتوصل بالمحادثة («📝 طلب من تطبيق NA_IMI»)، نفّذها متل ما هي.
+  - **قبل أي محتوى للحساب:** اقرأ `prefs.json` و`ideas.json` (بنك الكلام) و`fb` على الفيديوهات، وامشِ عليهم.
+- **مكتبة اللقطات:** وكيل `clip-scout` + `.github/workflows/library.yml` + `.claude/scripts/library.py` بيجيبوا لقطات مرخّصة لـ `content/library/library.json` (المحاور بـ `themes.json`). كل دفعة جديدة `review: "pending"` لازم تنشاف بالعين من لوحات `review-sheet-*.jpg` (Release `library`) قبل ما توصل للتطبيق، وبعدين `python3 .claude/scripts/library.py review --ok rest --no <الأرقام المرفوضة>`. ما بتوصل للتطبيق غير `ok`.
+- **بهالبيئة `gh release download` ما بيشتغل (بلا GraphQL):** جيب الروابط بـ `gh api repos/.../releases/tags/<tag> --jq '.assets[]...browser_download_url'` ونزّل بـ curl. (`app/bundle-videos.py` بيعمل هيك لحاله إذا لزم.)
 - صفحة المكتب على Claude: artifact `69725d7f-0efe-405a-ab59-bcc5bcda73ab`. انشر تعديلات `office/` بـ publish_files.
 
 ## قواعد ثابتة

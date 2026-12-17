@@ -3,7 +3,7 @@ name: Deploy NA_IMI app
 on:
   push:
     branches: [claude/optimistic-newton-n30q8w, claude/dreamy-volta-5ig6wt]
-    paths: [app/**, content/accounts/**, .claude/fonts/**, .github/workflows/app.yml]
+    paths: [app/**, content/accounts/**, content/library/**, .claude/fonts/**, .github/workflows/app.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,6 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        # لأغلفة الفيديوهات (صورة من كل فيديو للشبكة بالتطبيق)
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
       - name: Build
         # APP_PASS: سر اختياري بإعدادات المستودع، بيقفل المعلومات الحقيقية. VIDEOS=1: الفيديوهات بتنزل جوّا الصفحة.
         env:

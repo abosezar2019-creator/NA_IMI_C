@@ -2,7 +2,7 @@
   "id": "./",
   "name": "NA_IMI — حالات وخواطر",
   "short_name": "NA_IMI",
-  "description": "استوديو حساب @na_imi_1: الفيديوهات المطلوبة، جدول النشر، الكابشن والبايو، وتجربة الخواطر بالخط.",
+  "description": "استوديو حساب @na_imi_1: صفحتك، استوديو فيديو على ذوقك أو على ذوق الفريق، مكتبة لقطات مرخّصة، وإعدادات كاملة.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./#home",
@@ -56,11 +56,37 @@
     {
       "name": "الفيديو الجاي",
       "short_name": "الجاي",
-      "description": "الخاطرة الجاية والكابشن",
+      "description": "الخاطرة الجاية والموافقة",
       "url": "./#next",
       "icons": [
         {
           "src": "icons/sc-next.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "فيديو على ذوقي",
+      "short_name": "جديد",
+      "description": "اعمل فيديو جديد بالاستوديو",
+      "url": "./#new",
+      "icons": [
+        {
+          "src": "icons/sc-studio.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "المكتبة",
+      "short_name": "المكتبة",
+      "description": "لقطات مرخّصة",
+      "url": "./#library",
+      "icons": [
+        {
+          "src": "icons/sc-grid.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -74,32 +100,6 @@
       "icons": [
         {
           "src": "icons/sc-lock.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "الفيديوهات",
-      "short_name": "الفيديوهات",
-      "description": "شبكة أول 9 فيديوهات",
-      "url": "./#videos",
-      "icons": [
-        {
-          "src": "icons/sc-grid.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "جدول النشر",
-      "short_name": "الجدول",
-      "description": "مواعيد النشر",
-      "url": "./#week",
-      "icons": [
-        {
-          "src": "icons/sc-week.png",
           "sizes": "192x192",
           "type": "image/png"
         }
