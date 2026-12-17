@@ -11,6 +11,7 @@
   "rerender": true أعد تركيب نفس اللقطة بالكلام الحالي (بعد ما يتغيّر النص أو اللون)، وبيتشال بعد الشغل
   "lyrics": [..]   سطور بتطلع وحدة ورا التانية متل كلمات الغنية (بدل line1 وline2 عالشاشة)
   "tag": "إلك وبس" كلمتين أو تلاتة ثابتين تحت الشاشة مع قلب صغير
+  "tag_y": 75      مكان الكلمتين من فوق بالمئة (إذا وقعوا على شي مضوي باللقطة)
   "len": 12        مدة الفيديو بالثواني (افتراضياً من مدة اللقطة، ومع lyrics حوالي 3 ثواني لكل سطر)
 """
 import json, os, re, subprocess, sys, urllib.parse, urllib.request
@@ -171,7 +172,7 @@ def main():
             f"--look {v.get('look', 'warm')} --len {int(n_len)} --y {int(v.get('y', 29))}"
         text = [*lyrics, "--lyrics"] if lyrics else [v["line1"], v["line2"]]
         if v.get("tag"):
-            text += ["--tag", v["tag"]]
+            text += ["--tag", v["tag"], "--tagy", str(int(v.get("tag_y", 75)))]
         sh("bash", ".claude/scripts/make-status.sh", str(raw), *text, *flags.split(), "--out", str(out))
         sh("gh", "release", "upload", TAG, str(out), "--clobber")
         if src:

@@ -9,6 +9,7 @@
 #   --y: بُعد النص عن أعلى الشاشة بالمئة (افتراضي 29). خفّضه إذا كانت الأضواء أو التفاصيل في الثلث الأعلى.
 #   --lyrics: السطور بتطلع وحدة ورا التانية متل كلمات الغنية (كل سطر بوقت متساوي، والأخير بيضل لآخر الفيديو).
 #   --tag: كلمتين أو تلاتة ثابتين تحت الشاشة طول الفيديو، مع قلب صغير.
+#   --tagy: مكان الكلمتين من فوق بالمئة (افتراضي 75). غيّره إذا وقعوا على شي مضوي باللقطة.
 # أمثلة:
 #   make-status.sh media/raw/coffee.mp4 "في ناس بيجوا متل القهوة…" "مُرّة، بس ما منقدر نستغنى عنهم" --look warm
 #   make-status.sh media/raw/chairs.jpg "الكرسي اللي جنبي…" "لسا محجوزلك" --look bw --len 10
@@ -17,11 +18,11 @@ here="$(cd "$(dirname "$0")/.." && pwd)"
 in="${1:?اكتب مسار اللقطة}"; shift
 lines=(); while [[ $# -gt 0 && "$1" != --* ]]; do [[ -n "$1" ]] && lines+=("$1"); shift; done
 (( ${#lines[@]} )) || { echo "اكتب السطر الأول" >&2; exit 1; }
-look=warm len=12 font=ruqaa out="" handle="@na_imi_1" ypct=29 lyrics=0 tag=""
+look=warm len=12 font=ruqaa out="" handle="@na_imi_1" ypct=29 lyrics=0 tag="" tagy=75
 while [[ $# -gt 0 ]]; do case "$1" in
   --look) look="$2"; shift 2;; --len) len="$2"; shift 2;; --font) font="$2"; shift 2;;
   --out) out="$2"; shift 2;; --y) ypct="$2"; shift 2;; --handle) handle="$2"; shift 2;;
-  --lyrics) lyrics=1; shift;; --tag) tag="$2"; shift 2;;
+  --lyrics) lyrics=1; shift;; --tag) tag="$2"; shift 2;; --tagy) tagy="$2"; shift 2;;
   *) echo "خيار غير معروف: $1" >&2; exit 1;; esac; done
 (( lyrics || ${#lines[@]} <= 2 )) || { echo "أكتر من سطرين بدها --lyrics" >&2; exit 1; }
 [[ -f "$in" ]] || { echo "الملف غير موجود: $in" >&2; exit 1; }
@@ -52,9 +53,10 @@ else
   wrap=2
 fi
 if [[ -n "$tag" ]]; then
-  # فوق منطقة الكابشن والأزرار تبع إنستغرام (آخر ربع الشاشة)
-  events+="Dialogue: 0,$(ts 60),9:00:00.00,T,,0,0,0,,{\\fad(900,0)}$tag"$'\n'
-  events+="Dialogue: 0,$(ts 60),9:00:00.00,T,,0,0,0,,{\\an5\\pos(540,1372)\\fad(900,0)\\bord0\\shad0\\p1}m 0 10 b -5 -2 -20 -2 -20 10 b -20 20 -8 26 0 34 b 8 26 20 20 20 10 b 20 -2 5 -2 0 10{\\p0}"$'\n'
+  # الافتراضي فوق منطقة الكابشن والأزرار تبع إنستغرام (آخر ربع الشاشة)
+  cy=$((1920*tagy/100))
+  events+="Dialogue: 0,$(ts 60),9:00:00.00,T,,0,0,0,,{\\an5\\pos(540,$cy)\\fad(900,0)}$tag"$'\n'
+  events+="Dialogue: 0,$(ts 60),9:00:00.00,T,,0,0,0,,{\\an5\\pos(540,$((cy-72)))\\fad(900,0)\\bord0\\shad2\\p1}m 0 10 b -5 -2 -20 -2 -20 10 b -20 20 -8 26 0 34 b 8 26 20 20 20 10 b 20 -2 5 -2 0 10{\\p0}"$'\n'
 fi
 cat > "$tmp/t.ass" <<ASS
 [Script Info]

@@ -28,6 +28,8 @@ for v in d["videos"]:
         print(f"✗ فيديو {v['n']}: lyrics لازم تكون من 2 لـ6 سطور قصيرة"); err=1
     if v.get("tag") is not None and not (isinstance(v["tag"],str) and 0<len(v["tag"].split())<=4):
         print(f"✗ فيديو {v['n']}: tag لازم يكون من كلمة لـ4 كلمات"); err=1
+    if v.get("tag_y") is not None and not (isinstance(v["tag_y"],int) and 35<=v["tag_y"]<=80):
+        print(f"✗ فيديو {v['n']}: tag_y لازم يكون بين 35 و80"); err=1
     if v.get("status") in ("ready","posted"):
         if not v.get("source") or v["source"] not in src: print(f"✗ فيديو {v['n']} جاهز بس مصدره مش مسجّل في sources.md"); err=1
 ns=sorted(v["n"] for v in d["videos"])
