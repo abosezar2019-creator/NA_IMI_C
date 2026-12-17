@@ -2,26 +2,19 @@
   "note": "مكتبة اللقطات والصور. بيعبّيها كشّاف اللقطات تلقائياً. review: pending (لسا ما انشافت) → ok (بتبين بالتطبيق). المرفوضة بتنشال وبينحفظ مفتاحها بـ rejected لحتى ما ترجع.",
   "updated": "2026-12-17",
   "next": 36,
-  "rejected": [],
+  "rejected": [
+    "pixabay-p-210640",
+    "pixabay-v-165063",
+    "pixabay-v-298643",
+    "pixabay-v-222604",
+    "pixabay-v-40607",
+    "pixabay-v-326739",
+    "pixabay-v-250395",
+    "pixabay-p-1415723",
+    "pixabay-v-240807",
+    "pixabay-v-217105"
+  ],
   "items": [
-    {
-      "key": "pixabay-p-210640",
-      "kind": "photo",
-      "provider": "Pixabay",
-      "id": 210640,
-      "page": "https://pixabay.com/photos/typewriter-type-vintage-retro-210640/",
-      "user": "loveprintedvans",
-      "user_url": "https://pixabay.com/users/loveprintedvans-90932/",
-      "tags": "typewriter, underwood, keyboard, mechanical, vintage, retro, antique, classic, writer, writing, journalism, office, machine, metal, key, letter, close-up, black, historic, manual",
-      "w": 2848,
-      "h": 4272,
-      "dur": 0,
-      "no": 35,
-      "theme": "letters",
-      "license": "Pixabay Content License",
-      "added": "2026-12-17",
-      "review": "pending"
-    },
     {
       "key": "pixabay-v-107240",
       "kind": "video",
@@ -38,25 +31,7 @@
       "theme": "letters",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
-    },
-    {
-      "key": "pixabay-v-165063",
-      "kind": "video",
-      "provider": "Pixabay",
-      "id": 165063,
-      "page": "https://pixabay.com/videos/id-165063/",
-      "user": "NickyPe",
-      "user_url": "https://pixabay.com/users/NickyPe-10327513/",
-      "tags": "candle, red-candle, flame, wick, burning, candlelight, close-up, macro, bokeh, colorful-background, blur, warm-glow, light, fire, still-life, vertical, flicker, relaxation, atmosphere, decoration, colorful",
-      "w": 2160,
-      "h": 3840,
-      "dur": 24,
-      "no": 33,
-      "theme": "letters",
-      "license": "Pixabay Content License",
-      "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-p-284688",
@@ -74,25 +49,7 @@
       "theme": "sunset",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
-    },
-    {
-      "key": "pixabay-v-298643",
-      "kind": "video",
-      "provider": "Pixabay",
-      "id": 298643,
-      "page": "https://pixabay.com/videos/id-298643/",
-      "user": "Kanenori",
-      "user_url": "https://pixabay.com/users/Kanenori-4749850/",
-      "tags": "landscape, pagoda, five-story pagoda, Buddhist temple, Kyoto, Japan, sunset, cloud, sky, sunbeam, silhouette, traditional architecture, rooftop, cityscape, landmark, travel, golden hour, dusk, cloudscape, timelapse",
-      "w": 2160,
-      "h": 3840,
-      "dur": 20,
-      "no": 31,
-      "theme": "sunset",
-      "license": "Pixabay Content License",
-      "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-367164",
@@ -110,7 +67,7 @@
       "theme": "sunset",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-390566",
@@ -128,7 +85,7 @@
       "theme": "road",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-211656",
@@ -146,7 +103,7 @@
       "theme": "road",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-p-9792176",
@@ -164,7 +121,7 @@
       "theme": "flowers",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-214647",
@@ -182,25 +139,7 @@
       "theme": "flowers",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
-    },
-    {
-      "key": "pixabay-v-222604",
-      "kind": "video",
-      "provider": "Pixabay",
-      "id": 222604,
-      "page": "https://pixabay.com/videos/id-222604/",
-      "user": "NickyPe",
-      "user_url": "https://pixabay.com/users/NickyPe-10327513/",
-      "tags": "yellow rose, rose, flower, blossom, bloom, flower bud, petal, leaf, stem, garden, nature, flora, plant, botanical, close-up, macro, spring, summer, green, rose flower, blue",
-      "w": 3840,
-      "h": 2160,
-      "dur": 12,
-      "no": 25,
-      "theme": "flowers",
-      "license": "Pixabay Content License",
-      "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-p-4207884",
@@ -218,7 +157,7 @@
       "theme": "alley",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-94980",
@@ -236,25 +175,7 @@
       "theme": "alley",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
-    },
-    {
-      "key": "pixabay-v-40607",
-      "kind": "video",
-      "provider": "Pixabay",
-      "id": 40607,
-      "page": "https://pixabay.com/videos/id-40607/",
-      "user": "andreamerten",
-      "user_url": "https://pixabay.com/users/andreamerten-7402708/",
-      "tags": "Zurich, old town, street, alley, architecture, building, city, Switzerland, pedestrian, quiet, empty, cobblestone, storefront, cafe, outdoor dining, sunlight, summer, tourism, urban, historic, European, streetlamp, historic building, Zürich, Zurich, Switzerland",
-      "w": 720,
-      "h": 1280,
-      "dur": 26,
-      "no": 22,
-      "theme": "alley",
-      "license": "Pixabay Content License",
-      "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-p-2692556",
@@ -272,7 +193,7 @@
       "theme": "candles",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-175213",
@@ -290,7 +211,7 @@
       "theme": "candles",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-143419",
@@ -308,7 +229,7 @@
       "theme": "candles",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-p-7445243",
@@ -326,43 +247,7 @@
       "theme": "sky",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
-    },
-    {
-      "key": "pixabay-v-326739",
-      "kind": "video",
-      "provider": "Pixabay",
-      "id": 326739,
-      "page": "https://pixabay.com/videos/id-326739/",
-      "user": "Kanenori",
-      "user_url": "https://pixabay.com/users/Kanenori-4749850/",
-      "tags": "Himeji Castle, Japanese castle, castle, Japan, UNESCO World Heritage, historic architecture, landmark, crescent moon, moon, dawn, sunrise, twilight, night sky, cloud, timelapse, silhouette, traditional architecture, white castle, mountain, landscape",
-      "w": 2160,
-      "h": 3840,
-      "dur": 27,
-      "no": 17,
-      "theme": "sky",
-      "license": "Pixabay Content License",
-      "added": "2026-12-17",
-      "review": "pending"
-    },
-    {
-      "key": "pixabay-v-250395",
-      "kind": "video",
-      "provider": "Pixabay",
-      "id": 250395,
-      "page": "https://pixabay.com/videos/id-250395/",
-      "user": "Kanenori",
-      "user_url": "https://pixabay.com/users/Kanenori-4749850/",
-      "tags": "castle, Osaka Castle, Japan, Japanese architecture, landmark, historic building, night, crescent moon, moon, night sky, illumination, traditional architecture, castle tower, roof, time-lapse, dark sky, travel, tourism, tree, golden light",
-      "w": 2160,
-      "h": 3840,
-      "dur": 24,
-      "no": 16,
-      "theme": "sky",
-      "license": "Pixabay Content License",
-      "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-266428",
@@ -380,7 +265,7 @@
       "theme": "snow",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-126924",
@@ -398,25 +283,7 @@
       "theme": "snow",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
-    },
-    {
-      "key": "pixabay-p-1415723",
-      "kind": "photo",
-      "provider": "Pixabay",
-      "id": 1415723,
-      "page": "https://pixabay.com/photos/tower-fishing-night-fishing-rod-1415723/",
-      "user": "51581",
-      "user_url": "https://pixabay.com/users/51581-51581/",
-      "tags": "fishing, angler, fisherman, moon, full-moon, moonlight, night, lighthouse, tower, water, sea, fish, underwater, surreal, fantasy, silhouette, blue, mist, cloud, solitude",
-      "w": 4000,
-      "h": 5969,
-      "dur": 0,
-      "no": 13,
-      "theme": "sea",
-      "license": "Pixabay Content License",
-      "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-227600",
@@ -434,7 +301,7 @@
       "theme": "sea",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-136322",
@@ -452,7 +319,7 @@
       "theme": "sea",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-p-3713473",
@@ -470,7 +337,7 @@
       "theme": "city",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-13441",
@@ -488,7 +355,7 @@
       "theme": "city",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-180386",
@@ -506,7 +373,7 @@
       "theme": "city",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-p-9550534",
@@ -524,7 +391,7 @@
       "theme": "coffee",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-236256",
@@ -542,25 +409,7 @@
       "theme": "coffee",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
-    },
-    {
-      "key": "pixabay-v-240807",
-      "kind": "video",
-      "provider": "Pixabay",
-      "id": 240807,
-      "page": "https://pixabay.com/videos/id-240807/",
-      "user": "Afzaal0001",
-      "user_url": "https://pixabay.com/users/Afzaal0001-41501333/",
-      "tags": "coffee, coffee mug, black coffee, white mug, hand, cup removal, desk, tabletop, notebook, pencil, book, houseplant, vase, leaf, jewelry, still life, minimalism, workspace, overhead view, lifestyle",
-      "w": 2160,
-      "h": 4096,
-      "dur": 8,
-      "no": 5,
-      "theme": "coffee",
-      "license": "Pixabay Content License",
-      "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-p-1845497",
@@ -578,25 +427,7 @@
       "theme": "rain",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
-    },
-    {
-      "key": "pixabay-v-217105",
-      "kind": "video",
-      "provider": "Pixabay",
-      "id": 217105,
-      "page": "https://pixabay.com/videos/id-217105/",
-      "user": "Matthias_Groeneveld",
-      "user_url": "https://pixabay.com/users/Matthias_Groeneveld-4535957/",
-      "tags": "window, rain, raindrop, condensation, wet-glass, water-streak, blurred-view, pillow, cushion, interior, home, indoors, cozy, rainy-weather, rainfall, overcast, windowpane, close-up, calm, soft-light",
-      "w": 1080,
-      "h": 1920,
-      "dur": 50,
-      "no": 3,
-      "theme": "rain",
-      "license": "Pixabay Content License",
-      "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-159306",
@@ -614,7 +445,7 @@
       "theme": "rain",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     },
     {
       "key": "pixabay-v-345935",
@@ -632,7 +463,7 @@
       "theme": "rain",
       "license": "Pixabay Content License",
       "added": "2026-12-17",
-      "review": "pending"
+      "review": "ok"
     }
   ]
 }

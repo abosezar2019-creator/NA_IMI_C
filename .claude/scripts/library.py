@@ -162,7 +162,7 @@ def review_sheets(pending, thumbs_dir, out):
                 if not src.is_file():
                     continue
                 label = f"{it['no']}{' P' if it['kind'] == 'photo' else ''}"
-                ff("-i", str(src), "-vf", "scale=-2:426,pad=720:426:(ow-iw)/2:0:color=0x111111,drawtext=fontfile='"
+                ff("-i", str(src), "-vf", "scale=720:426:force_original_aspect_ratio=decrease,pad=720:426:(ow-iw)/2:(oh-ih)/2:color=0x111111,drawtext=fontfile='"
                    f"{FONT}':text='{label}':x=10:y=8:fontsize=44:fontcolor=white:box=1:boxcolor=black@0.7:boxborderw=8",
                    str(Path(tmp) / f"s{n:03d}.jpg"))
                 n += 1
@@ -211,11 +211,14 @@ def scout():
     for w in open_w:
         jobs.append({"theme": "wish", "label": w.get("label") or w["q"], "q": [w["q"]], "kind": w.get("kind", "video"), "n": int(w.get("n", 4)), "wish": w})
     if not open_w:
-        count = lambda k: sum(1 for it in lib["items"] if it.get("theme") == k)
-        for t in sorted(themes["themes"], key=lambda t: count(t["k"])):
-            jobs.append({"theme": t["k"], "label": t["ar"], "q": t["q"], "kind": "video", "n": int(t.get("per", 2))})
-            if t.get("photos"):
-                jobs.append({"theme": t["k"], "label": t["ar"], "q": t["q"], "kind": "photo", "n": int(t["photos"])})
+        # كل محور إلو حد (cap فيديو وphotos_cap صور)، فالمكتبة ما بتكبر بلا نهاية كل ما انشغّل الكشّاف
+        count = lambda k, kind: sum(1 for it in lib["items"] if it.get("theme") == k and it.get("kind") == kind)
+        cap, pcap = int(themes.get("cap", 8)), int(themes.get("photos_cap", 3))
+        for t in sorted(themes["themes"], key=lambda t: count(t["k"], "video")):
+            if (n := min(int(t.get("per", 2)), cap - count(t["k"], "video"))) > 0:
+                jobs.append({"theme": t["k"], "label": t["ar"], "q": t["q"], "kind": "video", "n": n})
+            if (n := min(int(t.get("photos", 0)), pcap - count(t["k"], "photo"))) > 0:
+                jobs.append({"theme": t["k"], "label": t["ar"], "q": t["q"], "kind": "photo", "n": n})
     out = Path(tempfile.mkdtemp())
     new, files = [], []
     for i, j in enumerate(jobs):

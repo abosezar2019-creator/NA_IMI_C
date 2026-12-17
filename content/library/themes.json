@@ -1,5 +1,7 @@
 {
-  "note": "محاور مكتبة اللقطات. كشّاف اللقطات (.claude/scripts/library.py) بيدوّر بكلمات q (إنكليزي) على Pixabay وPexels. per: كم لقطة جديدة بكل مرة. كلها مشاهد بلا ناس بالقصد، مناسبة من عمر 12 وطالع.",
+  "note": "محاور مكتبة اللقطات. كشّاف اللقطات (.claude/scripts/library.py) بيدوّر بكلمات q (إنكليزي) على Pixabay وPexels. per: كم لقطة جديدة بكل مرة، لحد cap فيديو وphotos_cap صور بكل محور. كلها مشاهد بلا ناس بالقصد، مناسبة من عمر 12 وطالع.",
+  "cap": 8,
+  "photos_cap": 3,
   "themes": [
     {"k": "rain", "ar": "مطر", "en": "Rain", "q": ["rain window night", "rainy street lights night"], "per": 3, "photos": 1},
     {"k": "coffee", "ar": "قهوة", "en": "Coffee", "q": ["coffee cup steam", "coffee window rain"], "per": 2, "photos": 1},
