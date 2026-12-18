@@ -3,7 +3,7 @@ name: Deploy NA_IMI app
 on:
   push:
     branches: [claude/optimistic-newton-n30q8w, claude/dreamy-volta-5ig6wt]
-    paths: [app/**, content/accounts/**, content/library/**, .claude/fonts/**, .github/workflows/app.yml]
+    paths: [app/**, content/accounts/**, content/library/**, content/trends/**, content/team.json, .claude/fonts/**, .github/workflows/app.yml]
   workflow_dispatch:
 permissions:
   contents: write
