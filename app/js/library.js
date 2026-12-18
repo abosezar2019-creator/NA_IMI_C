@@ -37,14 +37,28 @@ act("libTheme", b => { theme = b.dataset.k; b.parentElement.querySelectorAll("bu
 
 function openItem(key) {
   const it = libItem(key); if (!it) return; const f = favs().has(key), vid = it.preview && /\.mp4$/.test(it.preview);
-  sheet(`${it.preview ? (vid ? `<video class="player" src="${esc(it.preview)}" poster="${esc(it.thumb || "")}" muted loop autoplay playsinline></video>` : `<img class="player" src="${esc(it.preview)}" alt="" style="object-fit:contain">`) : `<div class="stagewrap"><div class="thumb" style="border-radius:1rem"><div class="ph lib">${ICON("image")}</div></div></div>`}
+  sheet(`${it.preview ? (vid ? `<div class="tease" data-act="libFull"><video class="player" src="${esc(it.preview)}" poster="${esc(it.thumb || "")}" muted autoplay playsinline preload="auto" data-teaser="1"></video><span class="tlabel">${ICON("play")} ${L("اكبس لتشوفها كاملة", "Tap to watch it all")}</span></div>` : `<img class="player" src="${esc(it.preview)}" alt="" style="object-fit:contain">`) : `<div class="stagewrap"><div class="thumb" style="border-radius:1rem"><div class="ph lib">${ICON("image")}</div></div></div>`}
     <div class="between"><div><b>${esc(themeName(it.theme))}</b> · <span class="mute small">${it.kind === "photo" ? L("صورة", "Photo") : L(`فيديو ${it.dur || ""} ثانية`, `${it.dur || ""}s video`)} · ${it.w}×${it.h}</span></div><button type="button" class="rb" data-act="libFav" data-k="${esc(key)}" aria-pressed="${f}" aria-label="${L("المفضّلة", "Favorite")}" style="${f ? "color:#ff5c7a" : ""}">${ICON("heart")}</button></div>
     <div class="lic">${ICON("shield")}<span>${esc(licLine(it))}<br><span class="mute">${L("من", "By")} <a href="${esc(it.user_url || it.page)}" target="_blank" rel="noopener">${esc(it.user || "")}</a> ${L("على", "on")} <a href="${esc(it.page)}" target="_blank" rel="noopener">${esc(it.provider)}</a> · ${L("رقم", "No.")} ${it.no}</span></span></div>
     ${it.tags ? `<p class="tiny mute ltr">${esc(it.tags.split(",").slice(0, 10).join(", "))}</p>` : ""}
     <button type="button" class="pri" data-act="libMake" data-k="${esc(key)}">${ICON("wand")} ${L("اعمل فيديو فيها", "Make a video with it")}</button>
     <div class="row"><a class="plain grow" href="${esc(it.page)}" target="_blank" rel="noopener"><button type="button" class="full">${ICON("link")} ${L("صفحة المصدر", "Source page")}</button></a><button type="button" class="grow" data-act="libHide" data-k="${esc(key)}">${ICON("eye")} ${L("ما بدي ياها", "Not for me")}</button></div>`);
+  teaser(document.querySelector("#sheet video[data-teaser]"));
 }
 act("libItem", b => openItem(b.dataset.k));
+// اللقطة بالمكتبة: 3 ثواني مميّزة من نصّها بتلف لحالها، وبالكبس بتشتغل كاملة
+function teaser(vd) {
+  if (!vd) return; let st = 0;
+  const seek = () => { const d = vd.duration; if (!isFinite(d) || d <= 0) return; st = d > 4.5 ? Math.max(0, d / 2 - 1.5) : 0; try { vd.currentTime = st; } catch {} };
+  vd.readyState >= 1 ? seek() : vd.addEventListener("loadedmetadata", seek, { once: true });
+  vd.addEventListener("timeupdate", () => { if (vd.dataset.teaser && vd.currentTime >= st + 3) vd.currentTime = st; });
+  vd.addEventListener("ended", () => { if (vd.dataset.teaser) { vd.currentTime = st; vd.play().catch(() => {}); } });
+}
+act("libFull", b => {
+  const vd = b.querySelector("video"); if (!vd?.dataset.teaser) return;
+  delete vd.dataset.teaser; b.removeAttribute("data-act"); b.querySelector(".tlabel")?.remove();
+  vd.loop = true; vd.controls = true; vd.currentTime = 0; vd.play().catch(() => {});
+});
 act("libFav", b => { const f = favs(), k = b.dataset.k; f.has(k) ? f.delete(k) : f.add(k); LS("naimi-favs", [...f]); vib(8); b.setAttribute("aria-pressed", f.has(k)); b.style.color = f.has(k) ? "#ff5c7a" : ""; drawGrid(); toast(f.has(k) ? L("انحفظت بالمفضّلة", "Saved to favorites") : L("انشالت من المفضّلة", "Removed from favorites")); });
 act("libHide", b => { const h = new Set(LS("naimi-hide") || []); h.add(b.dataset.k); LS("naimi-hide", [...h]); closeTop(); drawGrid(); toast(L("خبّيتها. الفريق ما رح يقترحها عليك من هون.", "Hidden. It won't be suggested to you here.")); });
 act("libMake", b => { const k = b.dataset.k; closeTop(); emit("make-with", k); });

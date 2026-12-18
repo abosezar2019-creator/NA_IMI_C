@@ -78,29 +78,42 @@ function approveBlock(v, s) {
   if (s !== "ready") return "";
   const a = (LS("naimi-approved") || {})[v.n];
   return a ? `<p class="okline small">✅ ${L("وافقت على نشره", "You approved it")} ${esc(fmtDate(a))}</p><button type="button" data-act="shareAppr" data-n="${v.n}">${L("ابعت الموافقة مرة تانية", "Send the approval again")}</button>`
-    : `<button type="button" class="pri" data-act="approve" data-n="${v.n}">${ICON("fp")} ${L("موافقة على النشر", "Approve for posting")}</button><p class="mute small">${L("بتتأكّد ببصمتك أو بكلمة السر، وبعدها بتبعت الموافقة للفريق بالمحادثة. ما بينتشر شي إلا بموافقتك.", "Confirm with your fingerprint or password, then send the approval to the team in the chat. Nothing is posted without it.")}</p>`;
+    : `<button type="button" class="pri" data-act="approve" data-n="${v.n}">${ICON("fp")} ${L("موافقة على النشر", "Approve for posting")}</button><p class="mute small">${L("بينزل بموعده:", "Goes out on:")} <b>${esc(when(slotOf(v)))}</b>. ${L("بتتأكّد ببصمتك، وبعدها بتنسخ الموافقة وبتلصقها للفريق بالمحادثة. ما بينتشر شي إلا بموافقتك.", "Confirm with your fingerprint, then copy the approval and paste it to the team in the chat. Nothing is posted without it.")}</p>`;
 }
 act("unlock", () => unlock());
 act("cpSong", b => { const v = videos().find(x => x.n === +b.dataset.n); copy(v.sound.song, L("نُسخ اسم الصوت، دوّر عليه بإنستغرام", "Sound name copied, search it on Instagram")); });
 act("cpCap", b => { const v = videos().find(x => x.n === +b.dataset.n); copy(caption(v), L("نُسخ الكابشن", "Caption copied")); });
 
-// الموافقة: تحقق ببصمة أو كلمة سر، بعدين رسالة موافقة بتنبعت للفريق. (الرسالة بالعربي دايماً لأنو الفريق بيستناها هيك)
+// الموافقة: تحقق ببصمة أو كلمة سر، بعدين رسالة واضحة بتنسخها وبتلصقها للفريق بالمحادثة. (الرسالة بالعربي دايماً لأنو الفريق بيستناها هيك)
+const ZONES = { "Asia/Damascus": "دمشق", "Asia/Beirut": "بيروت", "Asia/Amman": "عمّان", "Asia/Baghdad": "بغداد", "Asia/Jerusalem": "القدس", "Asia/Hebron": "الخليل", "Asia/Gaza": "غزة", "Asia/Riyadh": "الرياض", "Asia/Dubai": "دبي", "Asia/Kuwait": "الكويت", "Asia/Qatar": "الدوحة", "Asia/Bahrain": "البحرين", "Asia/Muscat": "مسقط", "Asia/Aden": "عدن", "Africa/Cairo": "القاهرة", "Africa/Tripoli": "طرابلس الغرب", "Africa/Tunis": "تونس", "Africa/Algiers": "الجزائر", "Africa/Casablanca": "الدار البيضاء", "Europe/Istanbul": "إسطنبول", "Asia/Nicosia": "نيقوسيا", "Europe/Athens": "أثينا", "Europe/Berlin": "برلين", "Europe/Vienna": "فيينا", "Europe/Amsterdam": "أمستردام", "Europe/Brussels": "بروكسل", "Europe/Paris": "باريس", "Europe/Madrid": "مدريد", "Europe/Rome": "روما", "Europe/Stockholm": "ستوكهولم", "Europe/Oslo": "أوسلو", "Europe/Copenhagen": "كوبنهاغن", "Europe/Helsinki": "هلسنكي", "Europe/London": "لندن", "America/New_York": "نيويورك", "America/Toronto": "تورونتو", "America/Chicago": "شيكاغو", "America/Los_Angeles": "لوس أنجلوس", "America/Sao_Paulo": "ساو باولو", "Australia/Sydney": "سيدني" };
+const zone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } };
+export const zoneCity = () => { const z = zone(); return ZONES[z] || z.split("/").pop()?.replace(/_/g, " ") || "جهازي"; };
+// «الأحد 10 كانون التاني، 10 بالليل»: نفس الكلام بالعربي دايماً، لأنو الرسالة للفريق
+const arDay = d => d.toLocaleDateString("ar-SY-u-nu-latn", { weekday: "long", day: "numeric", month: "long" });
+const arHour = d => { const h = d.getHours(), w = h < 5 ? "بالليل" : h < 12 ? "الصبح" : h < 17 ? "الضهر" : h < 19 ? "العصر" : "بالليل"; return `${h % 12 || 12}${d.getMinutes() ? ":" + String(d.getMinutes()).padStart(2, "0") : ""} ${w}`; };
+export const arWhen = d => `${arDay(d)}، ${arHour(d)}`;
 const approvalText = n => {
-  const v = videos().find(x => x.n === n), a = (LS("naimi-approved") || {})[n];
-  return `✅ موافقة على النشر\nفيديو ${n}: «${words(v).slice(0, 2).join(" ")}»\nالحساب: ${acct().handle}\n${new Date(a || Date.now()).toLocaleString("ar-SY-u-nu-latn")}\n(تأكّدت من تطبيق NA_IMI)`;
+  const v = videos().find(x => x.n === n), a = (LS("naimi-approved") || {})[n] || Date.now();
+  return `✅ موافقة على النشر\nفيديو ${n}: «${words(v).slice(0, 2).join(" ")}»\nالحساب: ${acct().handle}\nالموعد: ${arWhen(slotOf(v))}، بتوقيت ${zoneCity()}\n(وافقت ببصمتي من تطبيق NA_IMI، ${arWhen(new Date(a))})`;
 };
-async function shareApproval(n) {
-  const t = approvalText(n);
-  if (navigator.share) { try { await navigator.share({ text: t }); return; } catch (e) { if (e.name === "AbortError") return; } }
-  copy(t, L("نُسخت الموافقة، الصقها للفريق", "Approval copied — paste it to the team"));
+// ورقة الموافقة: الرسالة متل ما رح توصل، وزر واحد «انسخ الموافقة». ما في مشاركة لحالها.
+function apprSheet(title, text, key) {
+  LS("naimi-appr-text", text);
+  sheet(`<h2>✅ ${esc(title)}</h2>
+    <div class="apmsg" dir="rtl">${esc(text)}</div>
+    <button type="button" class="pri" data-act="cpAppr">${ICON("copy")} ${L("انسخ الموافقة", "Copy the approval")}</button>
+    <p class="hint">${L("آخر خطوة: الصقها بمحادثة الفريق (Claude) متل ما هي. الناشر بيجهّز المنشور وبيفرجيك ياه قبل ما يجدوله. ما بينتشر شي إلا هيك.", "Last step: paste it into the team chat (Claude) as it is. The publisher prepares the post and shows it to you before scheduling. Nothing is posted otherwise.")}</p>
+    <button type="button" class="ghost" data-act="shAppr">${ICON("share")} ${L("أو شاركها", "Or share it")}</button>`);
 }
-act("shareAppr", b => shareApproval(+b.dataset.n));
+act("cpAppr", () => copy(LS("naimi-appr-text") || "", L("✅ نُسخت. الصقها بالمحادثة", "✅ Copied. Paste it in the chat")));
+act("shAppr", () => share(LS("naimi-appr-text") || "", L("نُسخت الموافقة، الصقها للفريق بالمحادثة", "Approval copied — paste it to the team in the chat")));
+act("shareAppr", b => apprSheet(L("الموافقة على النشر", "The posting approval"), approvalText(+b.dataset.n)));
 act("approve", async b => {
   const n = +b.dataset.n, v = videos().find(x => x.n === n); if (!v) return;
   const d = await auth(L("موافقة على النشر", "Approve for posting"), `${L("فيديو", "Video")} ${n}: ${words(v).slice(0, 2).join(" ")}`); if (!d) return;
   if (d !== S.data) emit("data", d);
   const a = LS("naimi-approved") || {}; a[n] = Date.now(); LS("naimi-approved", a); vib([15, 60, 15]);
-  openVideo(n); shareApproval(n);
+  emit("render"); apprSheet(L("وافقت على نشره", "You approved it"), approvalText(n));
 });
 act("posted", b => {
   const n = +b.dataset.n, v = videos().find(x => x.n === n), was = stOf(v) === "posted";
@@ -256,8 +269,6 @@ act("pubMode", async b => {
 
 /* دفعة الأسبوع: صفحة فيها فيديوهات الأسبوع، بتختار يلي شفته وعجبك، وبتوافق ببصمتك */
 let BATCH = null;
-const tz = d => { const o = -d.getTimezoneOffset(), h = Math.floor(Math.abs(o) / 60), m = Math.abs(o) % 60; return `${o < 0 ? "-" : "+"}${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`; };
-const iso = d => `${isoDay(d)}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:00${tz(d)}`;
 export function openBatch() {
   const ap = LS("naimi-approved") || {};
   BATCH = { pick: new Set(batchList().filter(v => !ap[v.n] && v.review !== "pending").map(v => v.n)) };
@@ -285,17 +296,13 @@ act("bGo", async () => {
   const d = await auth(L("موافقة على دفعة الأسبوع", "Approve this week's batch"), vs.map(v => `${L("فيديو", "Video")} ${v.n}`).join("، ")); if (!d) return;
   if (d !== S.data) emit("data", d);
   const now = Date.now(); vs.forEach(v => { ap[v.n] = now; }); LS("naimi-approved", ap); LS("naimi-batch", { at: now, ns: vs.map(v => v.n) }); vib([15, 60, 15]);
-  // الرسالة بالعربي دايماً لأنو الفريق بيستناها هيك، والموعد كامل مع فرق التوقيت
-  const t = `✅ موافقة على دفعة الأسبوع\nالحساب: ${acct().handle}\n${vs.map(v => { const s = slotOf(v); return `- فيديو ${v.n} · ${s.toLocaleDateString("ar-SY-u-nu-latn", { weekday: "long", day: "numeric", month: "long" })} · ${String(s.getHours()).padStart(2, "0")}:${String(s.getMinutes()).padStart(2, "0")} (UTC${tz(s)}) · ${iso(s)} · «${words(v)[0] || ""}»`; }).join("\n")}\n(تأكّدت ببصمتي من تطبيق NA_IMI · ${new Date(now).toLocaleString("ar-SY-u-nu-latn")})`;
+  // الرسالة بالعربي دايماً لأنو الفريق بيستناها هيك: كل فيديو بموعده، وبأي توقيت
+  const t = `✅ موافقة على دفعة الأسبوع\nالحساب: ${acct().handle}\n${vs.map(v => `- فيديو ${v.n}: ${arWhen(slotOf(v))} · «${words(v)[0] || ""}»`).join("\n")}\nالمواعيد بتوقيت ${zoneCity()}\n(وافقت ببصمتي من تطبيق NA_IMI، ${arWhen(new Date(now))})`;
   LS("naimi-batch-text", t);
   closeTop(); emit("render");
-  sheet(`<h2>✅ ${L("وافقت على الدفعة", "Batch approved")}</h2><div class="copyrow"><span>${esc(t)}</span></div>
-    <button type="button" class="pri" data-act="bShare">${ICON("send")} ${L("ابعتها للفريق بالمحادثة", "Send it to the team in the chat")}</button>
-    <p class="hint">${L("اختار تطبيق Claude من قائمة المشاركة، أو انسخها والصقها بالمحادثة. الناشر بيجدول بس يلي فيها.", "Pick the Claude app in the share menu, or copy and paste it in the chat. The publisher schedules only what's in it.")}</p>`);
-  shareBatch();
+  apprSheet(L("وافقت على الدفعة", "Batch approved"), t);
 });
-const shareBatch = () => share(LS("naimi-batch-text") || "", L("نُسخت الموافقة، الصقها للفريق بالمحادثة", "Approval copied — paste it to the team in the chat"));
-act("bShare", shareBatch);
+act("bShare", () => apprSheet(L("موافقة دفعة الأسبوع", "This week's batch approval"), LS("naimi-batch-text") || ""));
 
 /* تغيير موعد فيديو: إذا اليوم فيه فيديو تاني، بيتبادلوا المواعيد (ما في يومين لنفس الفيديو) */
 act("resched", b => {

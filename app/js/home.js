@@ -1,11 +1,21 @@
 // الرئيسية: شو الجاي، شو بانتظارك، والعدّ للنشر
-import { $, S, L, esc, ICON, act, acct, videos, prefs, lib, words, stOf, LS, ring, copy, DAYS, toName, fmtDate } from "./core.js";
+import { $, S, L, esc, ICON, act, acct, videos, prefs, lib, words, stOf, LS, ring, copy, DAYS, toName, fmtDate, toast } from "./core.js";
 import { badge, thumb, hydrate, nextVideo, nextSlot, slotOf, hourName, tags } from "./ui.js";
 import { toApprove } from "./page.js";
-import { unlockRec } from "./lock.js";
+import { unlockRec, videoURL, posterURL } from "./lock.js";
 import * as gh from "./gh.js";
 
 let installEvt = null;
+const hasOut = v => /^(https:\/\/|v\/)/.test(v.output || "");
+// فيديو الرئيسية ما بيشتغل لحاله: صورة الغلاف وزر تشغيل، وبالكبس بيشتغل كامل مكانه
+act("heroPlay", async b => {
+  const v = videos().find(x => x.n === +b.dataset.n); if (!v || b._busy) return; b._busy = 1; b.classList.add("load");
+  try {
+    const [u, p] = await Promise.all([videoURL(v), posterURL(v).catch(() => "")]); if (!u) throw 0;
+    const el = document.createElement("video"); el.className = "hvid"; el.controls = true; el.playsInline = true; el.setAttribute("playsinline", ""); if (p) el.poster = p; el.src = u;
+    b.replaceWith(el); el.play().catch(() => {});
+  } catch { b._busy = 0; b.classList.remove("load"); toast(L("ما قدرت افتح الفيديو", "Couldn't open the video")); }
+});
 export const setInstall = e => { installEvt = e; };
 
 function todo() {
@@ -33,7 +43,7 @@ export function render(el) {
   const td = todo();
   el.innerHTML = `${S.demo && !S.open ? `<div class="card demo"><span class="lk">${ICON("lock")}</span><div><b>${L("نسخة تجريبية", "Demo copy")}</b><p class="mute small">${L("يلي هون أمثلة بس. المعلومات الحقيقية مقفولة بكلمة سر وبصمة.", "These are examples only. The real data is locked with a password and fingerprint.")}</p></div><button type="button" class="pri" data-act="unlock">${L("افتح النسخة الحقيقية", "Open the real copy")}</button></div>` : ""}
   <div class="big-title"><span class="cal">${greet}</span><h1>${!v ? L("كل الفيديوهات انتشرت", "Everything is posted") : stOf(v) === "ready" ? L("جاهز للنشر", "Ready to post") : L("الفيديو الجاي", "Up next")}</h1></div>
-  ${v ? `<div class="card hero">${thumb(v, .6)}<div class="body">${badge(v)}<b class="lyr ar">${words(v).slice(0, 2).map(esc).join("<br>")}</b><p class="mute small">${L("فيديو", "Video")} ${v.n}${v.to ? " · " + esc(toName(v.to)) : ""}${v.day || v.at ? " · " + esc(fmtDate(slotOf(v), { weekday: "long", day: "numeric", month: "long" })) : ""}</p><div class="row"><button type="button" class="pri" data-act="video" data-n="${v.n}">${stOf(v) === "ready" ? L("شوف ووافق", "Watch & approve") : L("التفاصيل", "Details")}</button></div></div></div>`
+  ${v ? `<div class="card hero">${hasOut(v) && !S.demo ? `<div class="hplay" role="button" tabindex="0" data-act="heroPlay" data-n="${v.n}" aria-label="${L("شغّل الفيديو", "Play the video")}">${thumb(v, .6)}<span class="pbtn">${ICON("play")}</span></div>` : thumb(v, .6)}<div class="body">${badge(v)}<b class="lyr ar">${words(v).slice(0, 2).map(esc).join("<br>")}</b><p class="mute small">${L("فيديو", "Video")} ${v.n}${v.to ? " · " + esc(toName(v.to)) : ""}${v.day || v.at ? " · " + esc(fmtDate(slotOf(v), { weekday: "long", day: "numeric", month: "long" })) : ""}</p><div class="row"><button type="button" class="pri" data-act="video" data-n="${v.n}">${stOf(v) === "ready" ? L("شوف ووافق", "Watch & approve") : L("التفاصيل", "Details")}</button></div></div></div>`
     : `<div class="card"><p>${L("خلصت الفيديوهات. اعمل واحد جديد بالمونتاج، أو خلّي الفريق يقترح.", "All done. Make a new one in the Editor, or let the team suggest.")}</p><button type="button" class="pri" data-act="propose">${ICON("sparkle")} ${L("على ذوق الفريق", "Team's pick")}</button></div>`}
   ${td.length ? `<div class="card"><h2>${L("بانتظارك", "Waiting for you")} <small>${td.length}</small></h2><div class="todo">${td.map(([i, t, s, a]) => `<button type="button" ${a}><span class="ic">${ICON(i)}</span><span><b>${t}</b><small>${s}</small></span>${ICON("chev", "i chev")}</button>`).join("")}</div></div>` : ""}
   <div class="card"><h2>${L("العدّ للنشر", "Countdown")} <small id="slotLbl"></small></h2><div class="count" id="count">--:--:--</div><p class="mute small" id="slotNote"></p></div>
