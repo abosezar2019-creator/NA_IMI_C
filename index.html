@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-t="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>NA_IMI</title>
+<meta name="description" content="استوديو حساب @na_imi_1: صفحتك مع نشر تلقائي بموافقتك، مونتاج على الموبايل بقوالب جاهزة، ترندات إنستغرام بالعالم، ووكيل بتسمّيه بيدير فريق من 15 وكيل.">
+<meta name="theme-color" content="#07060d" id="tc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="modulepreload" href="js/core.js">
+<link rel="modulepreload" href="js/lock.js">
+<script>
+// الثيم والخط وحجم الكتابة واللغة قبل ما ترسم الصفحة، لحتى ما تبيّن ومضة
+try{const s=JSON.parse(localStorage.getItem("naimi-settings")||"{}"),h=document.documentElement,t=s.theme&&s.theme!=="auto"?s.theme:matchMedia("(prefers-color-scheme: light)").matches?"dawn":"neon";
+h.dataset.t=t;if(s.lang==="en"){h.lang="en";h.dir="ltr"}if(s.size)h.style.setProperty("--s",s.size)}catch{}
+</script>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<img class="N" src="icons/icon-512.png" alt="" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--b)"/><stop offset="1" stop-color="var(--a)"/></linearGradient></defs></svg>
+
+<header id="hdr">
+  <img src="icons/icon-192.png" alt="">
+  <div class="stack"><div class="who" id="who"><b>NA_IMI</b><small>@na_imi_1</small></div><span class="ttl" id="ttl" aria-hidden="true"></span></div>
+  <span class="sp"></span>
+  <button type="button" class="pill" id="actPill" hidden></button>
+  <button type="button" class="rb" id="lockBtn" aria-label="القفل"></button>
+</header>
+
+<main id="main">
+  <section class="view on" id="home" aria-live="polite"><div class="card empty"><span class="spin"></span></div></section>
+  <section class="view" id="page"></section>
+  <section class="view" id="agent"></section>
+  <section class="view" id="edit"></section>
+  <section class="view" id="trends"></section>
+  <section class="view" id="settings"></section>
+</main>
+
+<nav class="tabs" id="tabs"></nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2rem;text-align:center">التطبيق بدو JavaScript ليشتغل.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
