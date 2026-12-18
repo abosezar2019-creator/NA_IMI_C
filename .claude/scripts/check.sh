@@ -36,10 +36,43 @@ EOF
 for f in .claude/agents/*.md .claude/skills/*/SKILL.md; do
   head -12 "$f" | grep -q '^name: ' && head -12 "$f" | grep -q '^description: ' && ok "ترويسة $f" || bad "ترويسة $f ناقصة name أو description"
 done
+# الفريق بالتطبيق (team.json) متل ملفات الوكلاء، ورادار الترندات كل بند فيه مصدر
+python3 - <<'EOF' || fail=1
+import json,os,re,sys
+T=json.load(open("content/team.json")); err=0
+ids=[m["id"] for m in T["members"]]
+files={f[:-3] for f in os.listdir(".claude/agents") if f.endswith(".md")}
+if set(ids)!=files or len(ids)!=len(set(ids)): print("✗ الفريق: team.json مش متل ملفات الوكلاء", sorted(set(ids)^files)); err=1
+if len(ids)>15: print("✗ الفريق أكبر من 15 وكيل"); err=1
+if T.get("lead") not in ids: print("✗ مدير الفريق مش بالفريق"); err=1
+G={g["k"] for g in T["groups"]}
+for m in T["members"]:
+    if m.get("g") not in G or len(m.get("t",[]))!=2 or len(m.get("role",[]))!=2 or not m.get("icon"): print(f"✗ عضو ناقص: {m.get('id')}"); err=1
+    for h in m.get("hands",[]):
+        if h not in ids: print(f"✗ {m['id']} بيسلّم لحدا مش بالفريق: {h}"); err=1
+for f in T["flow"]:
+    for w in f["who"]:
+        if w not in ids: print(f"✗ خطوة لحدا مش بالفريق: {w}"); err=1
+R=json.load(open("content/trends/trends.json"))
+K={"season","format","platform","growth","tool"}; E={"official","study","report","team"}; seen=set()
+for it in R["items"]:
+    if it.get("id") in seen: print(f"✗ ترند مكرر: {it.get('id')}"); err=1
+    seen.add(it.get("id"))
+    if it.get("kind") not in K or it.get("heat") not in (1,2,3) or it.get("ev") not in E: print(f"✗ ترند ناقص: {it.get('id')}"); err=1
+    for k in ("t","why","how"):
+        if not (isinstance(it.get(k),list) and len(it[k])==2 and all(it[k])): print(f"✗ ترند {it.get('id')}: {k} لازم [عربي، إنكليزي]"); err=1
+    if it.get("ev")!="team" and not it.get("src"): print(f"✗ ترند {it.get('id')} بلا مصدر"); err=1
+    if any(not s.startswith("https://") for s in it.get("src",[])): print(f"✗ ترند {it.get('id')}: مصدر مش https"); err=1
+for c in R.get("calendar",[]):
+    if not re.match(r"^\d{4}-\d\d-\d\d$",c.get("day","")) or len(c.get("t",[]))!=2: print(f"✗ روزنامة الترندات: {c}"); err=1
+print(("✗" if err else "✓")+f" الفريق ({len(ids)} وكيل) ورادار الترندات ({len(R['items'])} بند)")
+sys.exit(err)
+EOF
 
 # 3) قائمة الفيديوهات: JSON صالح، وكل فيديو جاهز له مصدر مسجّل
 python3 - <<'EOF' || fail=1
-import json,sys
+import json,re,sys
+SERIES={"season","unsent","classic","recap","newyear","winter","finish","details","ramadan"}
 d=json.load(open("content/accounts/na_imi_1/videos.json"))
 src=open("content/accounts/na_imi_1/sources.md").read()
 err=0
@@ -56,8 +89,22 @@ for v in d["videos"]:
         print(f"✗ فيديو {v['n']}: tag_y لازم يكون بين 35 و80"); err=1
     if v.get("status") in ("ready","posted"):
         if not v.get("source") or v["source"] not in src: print(f"✗ فيديو {v['n']} جاهز بس مصدره مش مسجّل في sources.md"); err=1
+    if v.get("status") not in ("needs-clip","ready","scheduled","posted"): print(f"✗ فيديو {v['n']}: status غير معروف"); err=1
+    if v.get("status")=="scheduled" and not re.match(r"^\d{4}-\d\d-\d\dT\d\d:\d\d",str(v.get("at",""))): print(f"✗ فيديو {v['n']}: scheduled بدو at (الموعد)"); err=1
+    if v.get("day") is not None and not re.match(r"^\d{4}-\d\d-\d\d$",str(v["day"])): print(f"✗ فيديو {v['n']}: day لازم يكون تاريخ YYYY-MM-DD"); err=1
+    if v.get("series") is not None and v["series"] not in SERIES: print(f"✗ فيديو {v['n']}: series غير معروف ({v['series']})"); err=1
 ns=sorted(v["n"] for v in d["videos"])
 if ns!=list(range(1,len(ns)+1)): print("✗ أرقام الفيديوهات مش متسلسلة"); err=1
+days=[v["day"] for v in d["videos"] if v.get("day") and v.get("status")!="posted"]
+if len(days)!=len(set(days)): print("✗ في فيديوهين بنفس اليوم بالروزنامة"); err=1
+# بنك الكلام
+I=json.load(open("content/accounts/na_imi_1/ideas.json"))
+ids=[i.get("id") for i in I["ideas"]]
+if len(ids)!=len(set(ids)): print("✗ أفكار مكررة ببنك الكلام"); err=1
+for i in I["ideas"]:
+    ly=i.get("lyrics")
+    if not (isinstance(ly,list) and 2<=len(ly)<=6 and all(isinstance(x,str) and x.strip() and len(x)<=40 for x in ly)): print(f"✗ فكرة {i.get('id')}: lyrics من 2 لـ6 سطور، كل سطر لحد 40"); err=1
+    if i.get("series")=="classic" and not i.get("poet"): print(f"✗ فكرة {i.get('id')}: بيت شعر بلا اسم الشاعر (poet)"); err=1
 r=sum(v["status"]=="ready" for v in d["videos"])
 print(("✗" if err else "✓")+f" قائمة الفيديوهات: {len(ns)} فيديو، {r} جاهز")
 sys.exit(err)

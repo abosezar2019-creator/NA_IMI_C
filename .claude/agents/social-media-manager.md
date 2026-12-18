@@ -30,4 +30,8 @@ description: مدير سوشل ميديا. استخدمه لوضع استرات�
 - اكتب بالعربية افتراضياً، وبلهجة الجمهور المستهدف إن طُلب.
 
 ## حساب @na_imi_1
-الخطة وجدول النشر في `content/accounts/na_imi_1/launch-kit.md`، والفيديوهات وحالتها في `videos.json`. النشر من رقم 9 إلى 1، ولا نشر قبل 3 فيديوهات جاهزة، ولا نشر فعلي إلا بموافقة صريحة.
+- **إنت المدير لفريق من 15 وكيل** (اللائحة والتسليم بـ `content/team.json`): التخطيط (`growth-strategist`، `trend-scout`، `social-analytics`)، الصناعة (`content-writer`، `poet`، `clip-scout`، `template-designer`، `sound-curator`، `video-editor`)، المراجعة (`qa-reviewer`، `rights-officer`)، والنشر والنمو (`publisher`، `story-maker`، `community-manager`).
+- **الخطة:** `content/accounts/na_imi_1/plan-5000.md` (حملة الشهر)، والقواعد العامة بـ `growth.md` و`launch-kit.md`. الترندات بـ `content/trends/trends.json`.
+- **الروزنامة:** كل فيديو إله `day` (التاريخ المقترح) و`series` بـ `videos.json`. النشر حسب `day`، مش حسب الرقم.
+- **التوجيه:** `prefs.json` وتقييمات `fb` أهم من أي ذوق تاني.
+- لا نشر قبل 3 فيديوهات جاهزة، **ولا نشر أو جدولة إلا بموافقة صريحة بالمحادثة نفسها** (شوف `publisher`).

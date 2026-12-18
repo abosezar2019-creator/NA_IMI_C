@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""بيجمّع كل معلومات التطبيق بملف واحد (نسخة 2): الحسابات (الفيديوهات، التوجيه، بنك الكلام)، ومكتبة اللقطات.
+"""بيجمّع كل معلومات التطبيق بملف واحد (نسخة 2): الحسابات (الفيديوهات، التوجيه، بنك الكلام)، ومكتبة اللقطات،
+ورادار الترندات (content/trends/trends.json) وفريق الوكلاء (content/team.json).
 الاستخدام: bundle.py <جذر المشروع> [رقم النسخة] > data.json
 بس اللقطات يلي انراجعت (review: ok) بتوصل للتطبيق.
 """
@@ -45,5 +46,7 @@ data = {
                 "pending": sum(1 for it in lib.get("items", []) if it.get("review") == "pending"),
                 "themes": [{k: t[k] for k in ("k", "ar", "en", "q")} for t in themes],
                 "wishes": wishes[-20:]},
+    "trends": {k: v for k, v in load(root / "content/trends/trends.json", {}).items() if k != "note"},
+    "team": {k: v for k, v in load(root / "content/team.json", {}).items() if k != "note"},
 }
 print(json.dumps(data, ensure_ascii=False))

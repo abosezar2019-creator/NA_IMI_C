@@ -1,0 +1,38 @@
+{
+  "note": "فريق الوكلاء لقسم «الفريق» بالتطبيق. كل عضو إله ملف بـ .claude/agents/<id>.md (check.sh بيتأكّد). g: المجموعة، icon: أيقونة التطبيق، t: الاسم [عربي، إنكليزي]، role: شو بيعمل، hands: لمين بيسلّم.",
+  "lead": "social-media-manager",
+  "groups": [
+    {"k": "plan", "t": ["التخطيط", "Planning"]},
+    {"k": "make", "t": ["الصناعة", "Making"]},
+    {"k": "check", "t": ["المراجعة", "Checks"]},
+    {"k": "grow", "t": ["النشر والنمو", "Posting & growth"]}
+  ],
+  "members": [
+    {"id": "social-media-manager", "g": "plan", "icon": "user", "t": ["المدير", "Lead"], "role": ["بيوزّع الشغل، بيحطّ الروزنامة، وبيتأكّد إنو كل شي ماشي على التوجيه.", "Assigns work, keeps the calendar and makes sure everything follows your direction."], "hands": ["growth-strategist", "content-writer", "video-editor"]},
+    {"id": "growth-strategist", "g": "plan", "icon": "star", "t": ["مخطّط النمو", "Growth strategist"], "role": ["خطة الشهر والسلاسل والمواعيد، ومراجعة الأرقام كل أحد.", "The monthly plan, series and timing, and a numbers review every Sunday."], "hands": ["social-media-manager", "publisher"]},
+    {"id": "trend-scout", "g": "plan", "icon": "globe", "t": ["كشّاف الترندات", "Trend scout"], "role": ["بيتابع شو رايج بالعالم وبالعربي، وبيحدّث قسم الترندات كل أسبوع مع المصادر.", "Tracks global and Arabic trends and updates the Trends section weekly, with sources."], "hands": ["growth-strategist", "content-writer", "template-designer"]},
+    {"id": "social-analytics", "g": "plan", "icon": "eye", "t": ["المحلّل", "Analyst"], "role": ["بيقرا الأرقام (وصول، إرسال، حفظ، متابعين) وبيقول شو نجح وليش. الأدوات المدفوعة بموافقتك بس.", "Reads the numbers (reach, sends, saves, follows) and says what worked and why. Paid tools only with your OK."], "hands": ["growth-strategist"]},
+    {"id": "content-writer", "g": "make", "icon": "edit", "t": ["الكاتب", "Writer"], "role": ["بيكتب الخواطر بالشامي والكابشن والدعوة.", "Writes the Levantine lines, captions and calls to action."], "hands": ["clip-scout", "video-editor"]},
+    {"id": "poet", "g": "make", "icon": "bulb", "t": ["الشاعر", "Poet"], "role": ["خواطر بإيقاع، وأبيات «قالوها زمان» من الشعر القديم بعد التأكّد من نصها ونسبتها.", "Rhythmic lines, and classical verse for “Said long ago” after checking text and attribution."], "hands": ["content-writer", "rights-officer"]},
+    {"id": "clip-scout", "g": "make", "icon": "library", "t": ["كشّاف اللقطات", "Clip scout"], "role": ["بيجيب لقطات مرخّصة للمكتبة وبيراجعها بالعين.", "Fetches licensed clips for the library and checks them by eye."], "hands": ["video-editor"]},
+    {"id": "template-designer", "g": "make", "icon": "palette", "t": ["مصمّم القوالب", "Template designer"], "role": ["هوية الحساب وقوالب قسم المونتاج.", "The account's look and the Editor's templates."], "hands": ["video-editor"]},
+    {"id": "sound-curator", "g": "make", "icon": "music", "t": ["منسّق الأصوات", "Sound curator"], "role": ["صوت مقترح لكل فيديو من مكتبة إنستغرام، مع بديل.", "A suggested Instagram-library sound for each video, with a fallback."], "hands": ["publisher"]},
+    {"id": "video-editor", "g": "make", "icon": "video", "t": ["المونتير", "Editor"], "role": ["بيركّب الفيديوهات بالقالب لحاله، وبيعيدها إذا تغيّر الكلام أو اللقطة.", "Renders the videos with the template by itself, and again when words or clips change."], "hands": ["qa-reviewer"]},
+    {"id": "qa-reviewer", "g": "check", "icon": "check", "t": ["المراجع", "Reviewer"], "role": ["بيشوف كل فيديو بالعين قبل ما يوصلك: الكلام، اللقطة، الإملاء، والتوقيت.", "Eye-checks every video before it reaches you: words, clip, spelling and timing."], "hands": ["rights-officer"]},
+    {"id": "rights-officer", "g": "check", "icon": "shield", "t": ["مسؤول الحقوق", "Rights officer"], "role": ["اللقطات مرخّصة ومسجّلة، وما في كلمات غنيات أو شعر إله حقوق، والمحتوى أصلي.", "Clips licensed and logged, no song lyrics or copyrighted verse, and original content."], "hands": ["publisher"]},
+    {"id": "publisher", "g": "grow", "icon": "send", "t": ["الناشر", "Publisher"], "role": ["بيجهّز الكابشن والموعد وبيجدول على إنستغرام، بس بعد موافقتك بالمحادثة.", "Prepares captions and timing and schedules on Instagram, only after your approval in the chat."], "hands": ["story-maker", "community-manager"]},
+    {"id": "story-maker", "g": "grow", "icon": "phone", "t": ["صانع الستوري", "Story maker"], "role": ["ستوري كل يوم: مشاركة الريل مع تصويت أو سؤال.", "A story every day: the reel shared with a poll or question."], "hands": ["community-manager"]},
+    {"id": "community-manager", "g": "grow", "icon": "heart", "t": ["مدير التواصل", "Community manager"], "role": ["ردود جاهزة على التعليقات، وحسابات للتعاون مع رسائلها.", "Draft replies to comments, and collab partners with ready messages."], "hands": ["growth-strategist"]}
+  ],
+  "flow": [
+    {"t": ["الترند والأرقام", "Trends & numbers"], "who": ["trend-scout", "social-analytics"]},
+    {"t": ["الخطة", "The plan"], "who": ["growth-strategist", "social-media-manager"]},
+    {"t": ["الكلام", "The words"], "who": ["content-writer", "poet"]},
+    {"t": ["اللقطة والشكل والصوت", "Clip, look & sound"], "who": ["clip-scout", "template-designer", "sound-curator"]},
+    {"t": ["التركيب", "Rendering"], "who": ["video-editor"]},
+    {"t": ["المراجعة والحقوق", "Review & rights"], "who": ["qa-reviewer", "rights-officer"]},
+    {"t": ["موافقتك", "Your approval"], "who": []},
+    {"t": ["الجدولة والنشر", "Scheduling & posting"], "who": ["publisher"]},
+    {"t": ["الستوري والتعليقات", "Stories & comments"], "who": ["story-maker", "community-manager"]}
+  ]
+}

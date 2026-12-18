@@ -11,6 +11,15 @@ cp -r "$root/app/index.html" "$root/app/manifest.webmanifest" "$root/app/icons" 
 sed "s/__BUILD__/$build/" "$root/app/sw.js" > "$out/sw.js"
 cp "$root/.claude/fonts/ArefRuqaa-Bold.ttf" "$root/.claude/fonts/Amiri-Bold.ttf" "$root"/.claude/fonts/OFL-*.txt "$out/fonts/"
 cp "$root/app/demo.json" "$out/data/demo.json"
+# النسخة التجريبية كمان بتشوف الترندات والفريق (معلومات عامة، ما فيها شي خاص)
+python3 - "$root" "$out/data/demo.json" <<'PY'
+import json, sys
+from pathlib import Path
+r, p = Path(sys.argv[1]), Path(sys.argv[2]); d = json.loads(p.read_text())
+for k, f in (("trends", "content/trends/trends.json"), ("team", "content/team.json")):
+    if (r / f).is_file(): d[k] = {a: b for a, b in json.loads((r / f).read_text()).items() if a != "note"}
+p.write_text(json.dumps(d, ensure_ascii=False))
+PY
 tmpj="$(mktemp)"; tmpv="$(mktemp)"; trap 'rm -f "$tmpj" "$tmpv"' EXIT
 python3 "$root/app/bundle.py" "$root" "$build" > "$tmpj"; src="$tmpj"
 if [[ "${VIDEOS:-}" == 1 ]]; then
