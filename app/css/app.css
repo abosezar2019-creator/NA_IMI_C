@@ -449,3 +449,23 @@ h2.gh{font-size:.86rem;color:var(--mute);font-weight:600;margin-top:.3rem}
 .tease .tlabel svg{width:.85rem;height:.85rem;fill:currentColor;stroke:none}
 /* رسالة الموافقة: متل ما رح توصل للفريق، مقروءة ومرتّبة */
 .apmsg{white-space:pre-line;line-height:1.75;font-size:.92rem;padding:.9rem 1rem;border-radius:1rem;background:color-mix(in srgb,var(--a) 8%,var(--card));border:1px solid color-mix(in srgb,var(--a) 30%,var(--line));text-align:start}
+/* صفحتي: 6 تبويبات بتنسحب بالعرض */
+.tabs2.t6 .seg{overflow-x:auto;scrollbar-width:none}
+.tabs2.t6 .seg::-webkit-scrollbar{display:none}
+.tabs2.t6 .seg button{flex:1 0 auto;font-size:.8rem;padding:0 .6rem}
+/* التحليلات */
+.stat-hero .bignum{font-size:2.6rem;font-weight:800;line-height:1;letter-spacing:-.02em;background:linear-gradient(90deg,var(--b),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.goalbar{height:.6rem;border-radius:1rem;background:var(--card2);overflow:hidden;border:1px solid var(--line)}
+.goalbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--b),var(--a));min-width:.6rem}
+.toprow{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.toprow button{display:grid;gap:.3rem;padding:.3rem;min-height:0;position:relative;justify-items:center}
+.toprow .thumb{border-radius:.7rem;width:100%}
+.toprow .rk{position:absolute;top:.5rem;inset-inline-start:.5rem;z-index:2;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;background:var(--a);color:#fff}
+.toprow small{font-size:.7rem}
+.reels{display:grid;gap:.5rem}
+.reel{display:grid;grid-template-columns:3.2rem 1fr;gap:.7rem;align-items:center;text-align:start;padding:.4rem;min-height:0;justify-content:stretch}
+.reel .thumb{border-radius:.6rem}
+.reel>span{display:grid;gap:.25rem}
+.reel .mets{display:flex;flex-wrap:wrap;gap:.25rem .6rem;font-size:.78rem}
+.how3{display:grid;gap:.6rem}
+.how3 p{margin:0}

@@ -4,6 +4,7 @@ import { badge, thumb, hydrate, caption, ctas, tags, nextSlot, hourName, send, s
 import { auth, videoURL, posterURL, unlock } from "./lock.js";
 import * as gh from "./gh.js";
 import { mount, update } from "./stage.js";
+import { statsHTML } from "./stats.js";
 
 let sub = "videos", filt = "all";
 export const setSub = (s, f) => { sub = s; if (f) filt = f; };
@@ -15,16 +16,16 @@ export function render(el) {
     <p class="tiny mute">${L(`${all} فيديو · ${rd} جاهز · ${ps} انتشر`, `${all} videos · ${rd} ready · ${ps} posted`)}</p></div>
     <a class="plain" href="${esc(a.url)}" target="_blank" rel="noopener"><button type="button" class="rb" aria-label="${L("افتح الحساب", "Open account")}">${ICON("ig")}</button></a></div>
   <p class="mute small">${L("الفريق بيشتغل على هالصفحة لحاله: بيكتب، بيجيب اللقطات، وبيركّب. إنت بتوجّهه من «التوجيه» وبتقيّم كل فيديو، وما بينتشر شي إلا بموافقتك.", "The team works on this page by itself: writing, finding clips and editing. You steer it in Direction, rate each video, and nothing is posted without your approval.")}</p>
-  <div class="tabs2 t5">${seg("psub", sub, [["videos", L("الفيديوهات", "Videos")], ["plan", L("النشر", "Posting")], ["team", L("الفريق", "Team")], ["id", L("الهوية", "Identity")], ["dir", L("التوجيه", "Direction")]])}</div>
+  <div class="tabs2 t6">${seg("psub", sub, [["videos", L("الفيديوهات", "Videos")], ["plan", L("النشر", "Posting")], ["stats", L("التحليلات", "Analytics")], ["team", L("الفريق", "Team")], ["id", L("الهوية", "Identity")], ["dir", L("التوجيه", "Direction")]])}</div>
   <div id="psub"></div>`;
   renderSub();
 }
 on("seg:psub", v => { sub = v; renderSub(); });
 function renderSub() {
   const host = $("psub"); if (!host) return;
-  host.innerHTML = sub === "plan" ? planHTML() : sub === "team" ? teamHTML() : sub === "id" ? idHTML() : sub === "dir" ? dirHTML() : videosHTML();
+  host.innerHTML = sub === "plan" ? planHTML() : sub === "stats" ? statsHTML() : sub === "team" ? teamHTML() : sub === "id" ? idHTML() : sub === "dir" ? dirHTML() : videosHTML();
   host.style.display = "grid"; host.style.gap = ".9rem";
-  if (sub === "videos") hydrate(host);
+  if (sub === "videos" || sub === "stats") hydrate(host);
 }
 
 /* ---------- الفيديوهات ---------- */

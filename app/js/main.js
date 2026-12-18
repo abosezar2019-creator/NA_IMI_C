@@ -39,7 +39,7 @@ function renderAll() { for (const k in VIEWS) $(k).dataset.r = ""; renderView(cu
 function route() {
   let h = location.hash.slice(1).split("?")[0];
   // روابط قديمة واختصارات: بتفتح القسم والتبويب الصح
-  const SUB = { videos: ["page", "videos", "all"], review: ["page", "videos", "review"], week: ["page", "plan"], plan: ["page", "plan"], team: ["page", "team"], studio: ["edit", "team"], library: ["edit", "clips"], new: ["edit", "make"] }[h];
+  const SUB = { videos: ["page", "videos", "all"], review: ["page", "videos", "review"], week: ["page", "plan"], plan: ["page", "plan"], team: ["page", "team"], stats: ["page", "stats"], analytics: ["page", "stats"], studio: ["edit", "team"], library: ["edit", "clips"], new: ["edit", "make"] }[h];
   if (SUB) { (SUB[0] === "page" ? page : edit).setSub(SUB[1], SUB[2]); $(SUB[0]).dataset.r = ""; history.replaceState(null, "", "#" + SUB[0]); h = SUB[0]; }
   if (["next", "unlock", "propose", "batch"].includes(h)) { after = h; history.replaceState(null, "", "#home"); h = "home"; }
   const v = VIEWS[h] ? h : "home";

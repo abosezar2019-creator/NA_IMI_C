@@ -3,7 +3,7 @@ const V = "na-imi-__BUILD__";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "data/demo.json", "css/app.css",
   "js/main.js", "js/core.js", "js/lock.js", "js/gh.js", "js/fx.js", "js/ui.js", "js/stage.js",
   "js/home.js", "js/page.js", "js/studio.js", "js/library.js", "js/settings.js",
-  "js/edit.js", "js/editor.js", "js/engine.js", "js/templates.js", "js/export.js", "js/projects.js", "js/trends.js", "js/vendor/mp4-muxer.js",
+  "js/edit.js", "js/editor.js", "js/engine.js", "js/templates.js", "js/export.js", "js/projects.js", "js/trends.js", "js/stats.js", "js/vendor/mp4-muxer.js",
   "fonts/ArefRuqaa-Bold.ttf", "fonts/Amiri-Bold.ttf",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/mark-96.png"];
 

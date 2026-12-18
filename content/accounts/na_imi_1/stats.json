@@ -1,0 +1,9 @@
+{
+  "note": "أرقام الحساب لتبويب «التحليلات» بالتطبيق (صفحتي). ولا رقم بلا مصدر: src = screenshot (صورة شاشة من صاحب الحساب)، manual (كتبه صاحب الحساب بالتطبيق)، أو vidiq (بعد موافقته على الكريديت). followers: [{day, n, src}]. reels: [{n (رقم الفيديو), day (يوم القياس), views, reach, sends, saves, likes, comments, watch (معدّل ثواني المشاهدة), src}]. best_time و team_note: [عربي، إنكليزي]. بيحدّثه social-analytics.",
+  "updated": null,
+  "goal": {"followers": 5000, "from": "2026-12-19", "to": "2027-01-17"},
+  "followers": [],
+  "reels": [],
+  "best_time": null,
+  "team_note": null
+}

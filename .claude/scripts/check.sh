@@ -69,6 +69,21 @@ print(("✗" if err else "✓")+f" الفريق ({len(ids)} وكيل) ورادا
 sys.exit(err)
 EOF
 
+# 2ج) أرقام التحليلات: ولا رقم بلا مصدر، وكل الأرقام صحيحة
+python3 - <<'EOF' || fail=1
+import json,re,sys
+err=0; S=json.load(open("content/accounts/na_imi_1/stats.json")); SRC={"screenshot","manual","vidiq"}
+num=lambda x: x is None or (isinstance(x,(int,float)) and x>=0)
+for f in S.get("followers",[]):
+    if not re.match(r"^\d{4}-\d\d-\d\d$",f.get("day","")) or not isinstance(f.get("n"),int) or f["n"]<0 or f.get("src") not in SRC: print(f"✗ متابعين ناقص: {f}"); err=1
+for r in S.get("reels",[]):
+    if not isinstance(r.get("n"),int) or r.get("src") not in SRC or not all(num(r.get(k)) for k in ("views","reach","sends","saves","likes","comments","watch")): print(f"✗ أرقام ريل ناقصة: {r}"); err=1
+for k in ("best_time","team_note"):
+    if S.get(k) is not None and not (isinstance(S[k],list) and len(S[k])==2): print(f"✗ {k} لازم [عربي، إنكليزي]"); err=1
+print(("✗" if err else "✓")+f" أرقام التحليلات ({len(S.get('followers',[]))} قياس متابعين، {len(S.get('reels',[]))} ريل)")
+sys.exit(err)
+EOF
+
 # 3) قائمة الفيديوهات: JSON صالح، وكل فيديو جاهز له مصدر مسجّل
 python3 - <<'EOF' || fail=1
 import json,re,sys

@@ -11,6 +11,8 @@ export const PATHS = {
   videos: id => `content/accounts/${id}/videos.json`,
   prefs: id => `content/accounts/${id}/prefs.json`,
   wishes: () => "content/library/wishes.json",
+  stats: id => `content/accounts/${id}/stats.json`,
+  ideas: id => `content/accounts/${id}/ideas.json`,
 };
 
 /* ---------- المفتاح: مشفّر بمفتاح خاص بالجهاز (ما بينصدّر) ---------- */
@@ -101,6 +103,14 @@ export function dumpVideos(d) {
 export const editVideos = (id, fn, msg) => editJSON(PATHS.videos(id), fn, msg, dumpVideos);
 export const editPrefs = (id, fn, msg) => editJSON(PATHS.prefs(id), fn, msg);
 export const editWishes = (fn, msg) => editJSON(PATHS.wishes(), fn, msg);
+export const editStats = (id, fn, msg) => editJSON(PATHS.stats(id), fn, msg);
+// نفس شكل ideas.json: الأصوات والأفكار كل وحدة بسطر
+export function dumpIdeas(d) {
+  const ent = ([k, v]) => k === "sounds" ? `  "sounds": {\n${Object.entries(v).map(([a, b]) => `    ${JSON.stringify(a)}: ${pyjson(b)}`).join(",\n")}\n  }`
+    : k === "ideas" ? `  "ideas": [\n${v.map(x => "    " + pyjson(x)).join(",\n")}\n  ]` : `  ${JSON.stringify(k)}: ${pyjson(v)}`;
+  return "{\n" + Object.entries(d).map(ent).join(",\n") + "\n}\n";
+}
+export const editIdeas = (id, fn, msg) => editJSON(PATHS.ideas(id), fn, msg, dumpIdeas);
 
 /* ---------- الطلبات (Issues) ---------- */
 export const issue = (title, body, labels) => api(`repos/${repo()}/issues`, { method: "POST", body: JSON.stringify({ title, body, labels }) })

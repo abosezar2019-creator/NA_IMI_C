@@ -30,7 +30,8 @@ for d in sorted((root / "content/accounts").iterdir()):
            "url": f"https://www.instagram.com/{handle.lstrip('@')}/",
            "hashtags": vj.get("hashtags", []), "profile": vj.get("profile", {}), "videos": vj.get("videos", []),
            "prefs": {k: v for k, v in load(d / "prefs.json", {}).items() if k != "note"},
-           "ideas": ideas.get("ideas", []), "sounds": ideas.get("sounds", {})}
+           "ideas": ideas.get("ideas", []), "sounds": ideas.get("sounds", {}),
+           "stats": {k: v for k, v in load(d / "stats.json", {}).items() if k != "note"}}
     accounts.append(acc)
 
 lib = load(root / "content/library/library.json", {"items": []})
