@@ -110,6 +110,10 @@ print(("✗" if err else "✓")+f" قائمة الفيديوهات: {len(ns)} ف
 sys.exit(err)
 EOF
 
+# 3ب) القالب: الكلام العربي اتجاهه من اليمين (Encoding -1)، وإلا «…» و«:» بيطلعوا بأول السطر بدل آخره
+grep -qE '^Style: L,.*,-1$' .claude/scripts/make-status.sh && grep -qE '^Style: T,.*,-1$' .claude/scripts/make-status.sh \
+  && ok "القالب: الكلام العربي من اليمين («…» بآخر السطر)" || bad "القالب: Encoding لازم يكون -1 بستايل L وT بـ make-status.sh"
+
 # 4) الخطوط ورخصها
 for f in ArefRuqaa-Bold Amiri-Bold; do [[ -s .claude/fonts/$f.ttf ]] && ok "خط $f" || bad "خط $f مفقود"; done
 ls .claude/fonts/OFL-*.txt >/dev/null 2>&1 && ok "رخص الخطوط" || bad "رخص الخطوط مفقودة"

@@ -46,21 +46,23 @@ if (( lyrics )); then
     a=$((lead+i*slot)) b=$((lead+(i+1)*slot)); out_fade=250
     (( i == n-1 )) && { b=$((total+100)); out_fade=0; }
     if (( i == 0 )); then anim="\\pos(540,$ty)\\fad(0,$out_fade)"; else anim="\\move(540,$((ty+22)),540,$ty,0,450)\\fad(380,$out_fade)"; fi
-    events+="Dialogue: 0,$(ts $a),$(ts $b),L,,0,0,0,,{\\an8$anim\\blur0.6}${lines[$i]}"$'\n'
+    events+="Dialogue: 0,$(ts $a),$(ts $b),L,,0,0,0,,{\\an8$anim\\blur7}${lines[$i]}"$'\n'
   done
   wrap=0 fs=$((fs*6/5))  # سطر واحد عالشاشة، فمنكبّره شوي
 else
   line="${lines[0]}"; (( ${#lines[@]} > 1 )) && line="${lines[0]}\\N${lines[1]}"
-  events="Dialogue: 0,0:00:00.00,9:00:00.00,L,,0,0,0,,{\\fad(700,0)\\blur0.6}$line"$'\n'
+  events="Dialogue: 0,0:00:00.00,9:00:00.00,L,,0,0,0,,{\\fad(700,0)\\blur7}$line"$'\n'
   wrap=2
 fi
 if [[ -n "$tag" ]]; then
   # الافتراضي فوق منطقة الكابشن والأزرار تبع إنستغرام (آخر ربع الشاشة)
   cy=$((1920*tagy/100))
   # من أول إطار كمان، لحتى الغلاف يطلع كامل
-  events+="Dialogue: 0,0:00:00.00,9:00:00.00,T,,0,0,0,,{\\an5\\pos(540,$cy)}$tag"$'\n'
+  events+="Dialogue: 0,0:00:00.00,9:00:00.00,T,,0,0,0,,{\\an5\\pos(540,$cy)\\blur5}$tag"$'\n'
   events+="Dialogue: 0,0:00:00.00,9:00:00.00,T,,0,0,0,,{\\an5\\pos(540,$((cy-72)))\\bord0\\shad2\\p1}m 0 10 b -5 -2 -20 -2 -20 10 b -20 20 -8 26 0 34 b 8 26 20 20 20 10 b 20 -2 5 -2 0 10{\\p0}"$'\n'
 fi
+# Encoding -1 = اتجاه السطر من أول حرف (عربي = من اليمين)، لحتى «…» و«:» والأرقام يطلعوا بمحلّهم بآخر السطر.
+# الإطار 7 مع blur هو ظل ناعم ورا الحروف بيخلّي الكلام ينقرا فوق الخلفيات المضوية، والحروف نفسها بتضل حادّة.
 cat > "$tmp/t.ass" <<ASS
 [Script Info]
 ScriptType: v4.00+
@@ -70,9 +72,9 @@ WrapStyle: $wrap
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: L,$fname,$fs,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,0,3,8,90,90,$ty,1
+Style: L,$fname,$fs,&H00FFFFFF,&H00FFFFFF,&H50000000,&H78000000,1,0,0,0,100,100,0,0,1,7,3,8,90,90,$ty,-1
 Style: H,Amiri,56,&H70FFFFFF,&H70FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,54,54,150,1
-Style: T,$fname,$tfs,&H18FFFFFF,&H18FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,0,2,2,90,90,440,1
+Style: T,$fname,$tfs,&H18FFFFFF,&H18FFFFFF,&H50000000,&H80000000,1,0,0,0,100,100,0,0,1,5,2,2,90,90,440,-1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
