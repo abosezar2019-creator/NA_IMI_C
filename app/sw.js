@@ -3,9 +3,9 @@ const V = "na-imi-__BUILD__";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "data/demo.json", "css/app.css",
   "js/main.js", "js/core.js", "js/lock.js", "js/gh.js", "js/fx.js", "js/ui.js", "js/stage.js",
   "js/home.js", "js/page.js", "js/studio.js", "js/library.js", "js/settings.js",
-  "js/edit.js", "js/editor.js", "js/engine.js", "js/templates.js", "js/export.js", "js/projects.js", "js/trends.js", "js/stats.js", "js/vendor/mp4-muxer.js",
+  "js/edit.js", "js/editor.js", "js/engine.js", "js/templates.js", "js/export.js", "js/projects.js", "js/trends.js", "js/stats.js", "js/llm.js", "js/agent.js", "js/vendor/mp4-muxer.js",
   "fonts/ArefRuqaa-Bold.ttf", "fonts/Amiri-Bold.ttf",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/mark-96.png"];
+  "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/mark-96.png", "icons/monochrome-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -16,6 +16,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET") return;
+  // طلبات فيها مفتاح (الوكيل ومزوّدين الذكاء الاصطناعي): دايماً من النت، وما بتنحفظ أبداً
+  if (r.headers.has("authorization") || r.headers.has("x-goog-api-key") || r.headers.has("x-api-key")) return;
   // الفيديوهات (v/) ومعاينات المكتبة (lib/*.mp4) كبيرة: من النت مباشرة، بلا كاش التطبيق
   if (/\/v\/[^/]+\.(mp4|bin)$/.test(u.pathname) || /\/lib\/[^/]+\.mp4$/.test(u.pathname)) return;
   // طلبات GitHub (الربط من التطبيق): دايماً من النت

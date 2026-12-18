@@ -209,13 +209,14 @@ for(const f of ["content/accounts/na_imi_1/prefs.json","content/library/wishes.j
 if command -v node >/dev/null && node -e "require('playwright')" 2>/dev/null; then
   t=$(mktemp -d); APP_PASS= bash app/build.sh "$t/site" check >/dev/null; port=$((20000 + RANDOM % 20000))
   (cd "$t/site" && exec python3 -m http.server "$port" >/dev/null 2>&1) & srv=$!; sleep 1
-  node - "$port" <<'EOF' && ok "التطبيق بيشتغل بالمتصفح (5 أقسام، فيديو، النشر، الفريق، المونتاج وأدواته، صورة الغلاف، الترندات، إنكليزي)" || bad "أخطاء بالتطبيق بالمتصفح"
+  node - "$port" <<'EOF' && ok "التطبيق بيشتغل بالمتصفح (6 أقسام، فيديو بلا تشغيل لحاله، النشر، التحليلات، الفريق، الوكيل ودردشته، المونتاج وأدواته، صورة الغلاف، الترندات، إنكليزي)" || bad "أخطاء بالتطبيق بالمتصفح"
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});const e=[];
 p.on('pageerror',x=>e.push(x.message));await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
 const back=async()=>{await p.goBack();await p.waitForTimeout(400)};
 await p.goto(`http://localhost:${process.argv[2]}/#home`);await p.waitForSelector('#home .big-title');
-for(const t of ['page','edit','trends','settings']){await p.click(`#tabs a[data-t=${t}]`);await p.waitForSelector(`#${t} .big-title`)}
+await p.waitForTimeout(800);if(await p.$$eval('#home video',v=>v.filter(x=>!x.paused).length))e.push('a video on home plays by itself');
+for(const t of ['page','agent','edit','trends','settings']){await p.click(`#tabs a[data-t=${t}]`);await p.waitForSelector(`#${t} .big-title`)}
 // صفحتي: فيديو، النشر (الطيار الآلي ودفعة الأسبوع)، الفريق
 await p.click('#tabs a[data-t=page]');await p.click('.vgrid button >> nth=0');await p.waitForSelector('#sheet.on');await back();
 if(await p.$('#sheet.on'))e.push('back did not close the sheet');
@@ -223,6 +224,21 @@ await p.click('#page [data-k=psub][data-v=plan]');await p.waitForSelector('#psub
 await p.click('#psub [data-act=batch]');await p.waitForSelector('.panel.on #bList');await back();
 await p.click('#page [data-k=psub][data-v=team]');await p.waitForSelector('#psub .mem');
 await p.click('#psub .mem >> nth=1');await p.waitForSelector('#sheet.on #tmT');await back();
+await p.click('#page [data-k=psub][data-v=stats]');await p.waitForSelector('#psub .stat-hero');
+// الوكيل: مفتاح (Gemini مزيّف)، اسم، دردشة، أمر بينفّذ، الإعدادات
+const sse=(...a)=>a.map(t=>'data: '+JSON.stringify({candidates:[{content:{parts:[{text:t}]}}]})+'\n\n').join('');
+const CORS={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS'};
+const ACT='```action\n'+JSON.stringify({type:'idea',lyrics:['بردانة الدنيا…','وإيدك دفا قلبي'],tag:'إلك وبس',mood:'دفا',to:'إلها'})+'\n```';
+await p.route(/generativelanguage\.googleapis\.com/,r=>{const q=r.request();if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:CORS});
+ if(/:streamGenerateContent/.test(q.url()))return r.fulfill({status:200,headers:{...CORS,'content-type':'text/event-stream'},body:sse('أهلين!\n\n','> بردانة الدنيا…\n> وإيدك دفا قلبي\n\n',ACT)});
+ return r.fulfill({status:200,headers:{...CORS,'content-type':'application/json'},body:JSON.stringify({models:[{name:'models/gemini-flash-latest',supportedGenerationMethods:['generateContent']}]})})});
+await p.click('#tabs a[data-t=agent]');await p.waitForSelector('#agent .agkey .rbt');
+await p.fill('#agK','AIza'+'x'.repeat(35));await p.waitForFunction(()=>/Gemini/.test(document.getElementById('agDet').textContent));
+await p.click('#agent [data-act=agSave]');await p.waitForSelector('#agent #agN');await p.fill('#agN','أيمن');await p.click('#agent [data-act=agName]');await p.waitForSelector('#agent #agIn');
+if(!/أيمن/.test(await p.textContent('#tabs')))e.push('the agent name is not on the tab bar');
+await p.fill('#agIn','اكتبلي خاطرة');await p.click('#agent [data-act=agSend]');await p.waitForSelector('#agent .msg.a blockquote');await p.waitForSelector('#agent .acard [data-act=agDo]');
+await p.click('#agent .acard [data-act=agDo]');await p.waitForSelector('#agent .acard.done');
+await p.click('#agent [data-act=agSet]');await p.waitForSelector('.panel.on #asN');await back();if(await p.$('.panel.on'))e.push('back did not close the agent settings');
 // المونتاج: قالب جديد، كل الأدوات، تشغيل، صورة الغلاف
 await p.click('#tabs a[data-t=edit]');await p.waitForSelector('#esub .tplgrid canvas');
 await p.click('#esub [data-act=pjNew][data-k=type]');await p.waitForSelector('.panel.ed.on #edCv');

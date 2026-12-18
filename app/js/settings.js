@@ -4,8 +4,9 @@ import { THEMES, themeLabel, applyTheme, UI_FONTS, CAL_FONTS, applyFonts } from 
 import { lockSheet, unlockRec, canBio, lockNow, unlock } from "./lock.js";
 import { row, send } from "./ui.js";
 import * as gh from "./gh.js";
+import * as ai from "./llm.js";
 
-export const VERSION = "2.1";
+export const VERSION = "2.2";
 const GUIDE = "https://claude.ai/artifact/McCBCkNqdESait7oUH5XGu";
 
 export function render(el) {
@@ -13,6 +14,10 @@ export function render(el) {
   const fontName = (UI_FONTS.find(f => f.k === SET.ui)?.n) || L("خط الجهاز", "Device font");
   el.innerHTML = `<div class="big-title"><span class="cal">${L("الإعدادات", "Settings")}</span><h1>${L("كل شي بمكانه", "Everything in its place")}</h1></div>
   <div class="card prof"><img src="icons/icon-192.png" alt=""><div><b>NA_IMI</b><p class="mute small ltr">${esc(acct().handle || "")}</p><p class="tiny"><span class="badge ${S.demo && !S.open ? "wait" : "ok"}"><i></i>${state}</span></p></div></div>
+
+  <div class="group"><h3>${L("الوكيل", "The agent")}</h3><div class="list">
+    ${row({ icon: "bot", t: esc(ai.agentName()), s: ai.hasKey() ? L(`${ai.cfg().keys.length} مفتاح · ${({ fast: "سريع", balanced: "متوازن", strong: "قوي" })[ai.cfg().tier] || ""} · الاسم والمفاتيح`, `${ai.cfg().keys.length} key(s) · ${({ fast: "Fast", balanced: "Balanced", strong: "Strong" })[ai.cfg().tier] || ""} · name and keys`) : L("ضيف مفتاح ذكاء اصطناعي ليشتغل، وسمّيه", "Add an AI key to start, and name it"), val: ai.hasKey() ? `<span class="badge ok"><i></i>${L("شغّال", "On")}</span>` : "", act: "agSet" })}
+  </div></div>
 
   <div class="group"><h3>${L("الحساب والمزامنة", "Account & sync")}</h3><div class="list">
     ${row({ icon: "github", t: L("الربط مع GitHub", "GitHub connection"), s: g ? L(`مربوط${g.login ? " كـ " + esc(g.login) : ""}: طلباتك بتوصل للفريق لحالها`, `Connected${g.login ? " as " + esc(g.login) : ""}: requests reach the team by themselves`) : L("اربط لتوصل طلباتك وتقييماتك للفريق مباشرة", "Connect so requests and ratings reach the team directly"), val: g ? `<span class="badge ok"><i></i>${L("مربوط", "On")}</span>` : "", act: "sGh" })}
@@ -179,13 +184,18 @@ act("rpGo", async b => {
   if (ok) closeTop();
 });
 const NEWS = [
+  ["«الوكيل»: قسم جديد، مدير فريقك جوّا التطبيق بالاسم يلي بتختاره. بيشتغل بأي مفتاح ذكاء اصطناعي، مجاني أو مدفوع، والمفتاح بيضل على جهازك.", "The Agent: a new section, your team lead inside the app, with the name you choose. Works with any AI key, free or paid, and the key stays on your device."],
+  ["بيكتب خواطر، بيعدّل التوجيه، بيقيّم، وبيبعت الشغل التقيل مهمة للوكيل المناسب. ولا شي بيتنفّذ إلا لما تكبس «نفّذ».", "It writes lines, updates the direction, rates videos and sends heavy work as a task to the right agent. Nothing runs until you tap “Run”."],
+  ["بيشوف الصور والفيديو، وبيقرا أرقامك من صور الشاشة.", "It sees photos and videos, and reads your numbers from screenshots."],
+  ["طلبات «الفريق» بتروح للوكيل، و«المهام» بتورجيك شو صار بكل وحدة.", "Team requests go to the agent, and Tasks shows where each one stands."],
+  ["«التحليلات»: تبويب جوّا «صفحتي» لأرقام الحساب والريلز.", "Analytics: a tab inside My page for account and reel numbers."],
   ["«المونتاج»: محرّر فيديو على الموبايل، 16 قالب جاهز، 15 أداة (كلام، خط، حركة، فلاتر، مؤثرات، انتقالات، سرعة، قص…)، وتصدير MP4 أو غلاف أو كاروسيل.", "The Editor: a phone video editor with 16 ready templates, 15 tools (text, font, motion, filters, effects, transitions, speed, trim…) and MP4, cover or carousel export."],
   ["تصويرك بيضل على جهازك، والمشاريع بتنحفظ لحالها.", "Your footage stays on your device, and projects save by themselves."],
   ["«الترندات»: شو رايج بإنستغرام بالعالم وبالعربي، مع المصدر لكل بند وقالب جاهز للترند.", "Trends: what's hot on Instagram globally and in Arabic, with a source for each and a ready template."],
   ["النشر التلقائي: موافقة وحدة ببصمتك على دفعة الأسبوع، والناشر بيجدول بالمواعيد.", "Autopilot: one fingerprint approves the weekly batch, and the publisher schedules on time."],
   ["كل فيديو إله يوم نشر، وفيك تغيّر موعده من التطبيق.", "Every video has a posting day, and you can change it from the app."],
   ["تبويب «الفريق» بصفحتي: 15 وكيل، شو بيعمل كل واحد، وفيك تطلب منه مباشرة.", "A Team tab in My page: 15 agents, what each does, and you can ask any of them directly."],
-  ["5 أقسام: الرئيسية، صفحتي، المونتاج، الترندات، والإعدادات (الاستوديو والمكتبة صاروا جوّا المونتاج).", "Five sections: Home, My page, Editor, Trends and Settings (Studio and Library now live inside the Editor)."],
+  ["6 أقسام: الرئيسية، صفحتي، الوكيل، المونتاج، الترندات، والإعدادات (الاستوديو والمكتبة جوّا المونتاج).", "Six sections: Home, My page, Agent, Editor, Trends and Settings (Studio and Library live inside the Editor)."],
   ["الاستوديو: فيديو «على ذوقي» بمعاينة حيّة، أو «على ذوق الفريق» من التوجيه.", "Studio: a live-preview “My way” maker, or a “Team's pick” from your direction."],
   ["مكتبة لقطات مرخّصة ومراجَعة بالعين، مع كشّاف بيجيب طلباتك لحاله.", "A licensed, eye-checked clip library with a scout that fetches your requests."],
   ["قيّم كل فيديو بـ 👍 و👎، والفريق بيتعلّم ذوقك.", "Rate every video with 👍 and 👎; the team learns your taste."],
@@ -203,9 +213,10 @@ act("sUpdate", async () => {
   catch { toast(L("ما قدرت إتأكد هلّق", "Couldn't check now")); }
 });
 act("sPrivacy", () => panel(L("الخصوصية", "Privacy"), `<div class="card faq">
-  <details open><summary>${L("شو بينحفظ على الجهاز؟", "What's stored on the device?")}</summary><p>${L("إعداداتك، يلي علّمته منشور، موافقاتك، مفضّلتك ومسوداتك، مشاريع المونتاج مع تصويرك، ومفتاح GitHub (مشفّر) إذا ربطت. ما في إعلانات ولا تتبّع.", "Your settings, posted marks, approvals, favorites, drafts, Editor projects with your footage, and the GitHub token (encrypted) if connected. No ads, no tracking.")}</p></details>
+  <details open><summary>${L("شو بينحفظ على الجهاز؟", "What's stored on the device?")}</summary><p>${L("إعداداتك، يلي علّمته منشور، موافقاتك، مفضّلتك ومسوداتك، مشاريع المونتاج مع تصويرك، مفتاح GitHub (مشفّر) إذا ربطت، ومفاتيح الوكيل (مشفّرة) ومحادثته. ما في إعلانات ولا تتبّع.", "Your settings, posted marks, approvals, favorites, drafts, Editor projects with your footage, the GitHub token (encrypted) if connected, and the agent's keys (encrypted) and chat. No ads, no tracking.")}</p></details>
   <details><summary>${L("مين بيشوف المعلومات الحقيقية؟", "Who can see the real data?")}</summary><p>${L("بس يلي معه كلمة السر. الزوار بيشوفوا نسخة تجريبية، والفيديوهات نفسها مشفّرة.", "Only whoever has the password. Visitors see a demo, and the videos themselves are encrypted.")}</p></details>
-  <details><summary>${L("لمين بيروح شي من هون؟", "What leaves the app?")}</summary><p>${L("بس طلباتك لـ GitHub إذا ربطت، والخطوط من Google Fonts. الفيديو يلي بتفحصه بـ «عندي فيديو» أو بتعمله بـ «المونتاج» ما بيطلع من الموبايل إلا إذا إنت شاركته.", "Only your requests to GitHub if connected, and fonts from Google Fonts. Footage checked in “I have a video” or edited in the Editor never leaves the phone unless you share it.")}</p></details>
+  <details><summary>${L("لمين بيروح شي من هون؟", "What leaves the app?")}</summary><p>${L("بس طلباتك لـ GitHub إذا ربطت، ورسايلك للوكيل لمزوّده، والخطوط من Google Fonts. الفيديو يلي بتفحصه بـ «عندي فيديو» أو بتعمله بـ «المونتاج» ما بيطلع من الموبايل إلا إذا إنت شاركته.", "Only your requests to GitHub if connected, your agent messages to its provider, and fonts from Google Fonts. Footage checked in “I have a video” or edited in the Editor never leaves the phone unless you share it.")}</p></details>
+  <details><summary>${L("الوكيل ومفاتيحه", "The agent and its keys")}</summary><p>${L("مفاتيح الذكاء الاصطناعي بتضل على هالجهاز بس، مشفّرة. لما تحكي مع الوكيل، رسالتك (والصورة أو الفيديو إذا بعتّهم) مع ملخّص صفحتك (التوجيه، الفيديوهات الجاية، الأرقام) بتروح مباشرة للمزوّد يلي حطّيت مفتاحه، وما بتمرق على حدا تاني. المحادثة نفسها محفوظة على هالجهاز.", "AI keys stay on this device only, encrypted. When you talk to the agent, your message (and any photo or video you send) with a summary of your page (direction, upcoming videos, numbers) goes straight to the provider whose key you added, and nowhere else. The chat itself is saved on this device.")}</p></details>
   <details><summary>${L("البصمة", "Fingerprint")}</summary><p>${L("البصمة نفسها ما بتطلع من الموبايل. التطبيق بيطلب من الجهاز يتأكد منها بس.", "Your fingerprint never leaves the phone. The app only asks the device to confirm it.")}</p></details></div>`));
 act("sLic", () => panel(L("التراخيص والمصادر", "Licenses & sources"), `<div class="card faq">
   <details open><summary>${L("اللقطات والصور", "Clips and photos")}</summary><p>${L("من Pixabay (Pixabay Content License) وPexels (Pexels License): مجانية للاستعمال والتعديل بدون ذكر المصدر، ومنسجّل المصدر لكل وحدة بـ sources.md ومكتبة اللقطات. ممنوع نبيعها كما هي أو نستعمل وجوه بطريقة مسيئة.", "From Pixabay (Pixabay Content License) and Pexels (Pexels License): free to use and edit without attribution; we log every source in sources.md and the library. They may not be sold as-is or show people in a harmful way.")}</p></details>
@@ -217,7 +228,7 @@ act("sCache", async () => {
   toast(L("انمسح الكاش، عم يعيد التحميل…", "Cache cleared, reloading…")); setTimeout(() => location.reload(), 800);
 });
 act("sReset", () => {
-  sheet(`<div class="vault"><span class="bigc">${ICON("refresh")}</span><h2>${L("إعادة ضبط التطبيق؟", "Reset the app?")}</h2><p class="mute small">${L("بترجع الإعدادات لأولها، وبينمسح يلي علّمته منشور والمفضّلة والمسودات والبصمة وربط GitHub على هالجهاز. صدّر نسخة احتياطية أول إذا بدك.", "Settings go back to default, and posted marks, favorites, drafts, fingerprint and GitHub connection are removed from this device. Export a backup first if you want.")}</p></div>
+  sheet(`<div class="vault"><span class="bigc">${ICON("refresh")}</span><h2>${L("إعادة ضبط التطبيق؟", "Reset the app?")}</h2><p class="mute small">${L("بترجع الإعدادات لأولها، وبينمسح يلي علّمته منشور والمفضّلة والمسودات والبصمة وربط GitHub ومفاتيح الوكيل ومحادثته على هالجهاز. صدّر نسخة احتياطية أول إذا بدك.", "Settings go back to default, and posted marks, favorites, drafts, fingerprint, GitHub connection, agent keys and chat are removed from this device. Export a backup first if you want.")}</p></div>
     <button type="button" class="danger" data-act="sResetGo">${L("أعد الضبط", "Reset")}</button><button type="button" data-close="1">${L("لا، خلّيه", "Cancel")}</button>`);
 });
 act("sResetGo", async () => {

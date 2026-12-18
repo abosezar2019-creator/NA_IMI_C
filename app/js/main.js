@@ -8,22 +8,25 @@ import * as studio from "./studio.js";
 import "./library.js";
 import * as edit from "./edit.js";
 import * as trends from "./trends.js";
+import * as agent from "./agent.js";
 import * as settings from "./settings.js";
 import * as gh from "./gh.js";
 import { nextVideo } from "./ui.js";
+import { agentName } from "./llm.js";
 
-const VIEWS = { home, page, edit, trends, settings };
+const VIEWS = { home, page, agent, edit, trends, settings };
 const NAMES = { home: ["الرئيسية", "Home"], page: ["صفحتي", "My page"], edit: ["المونتاج", "Editor"], trends: ["الترندات", "Trends"], settings: ["الإعدادات", "Settings"] };
-const TAB_ICON = { home: "home", page: "page", edit: "film", trends: "flame", settings: "settings" };
+const TAB_ICON = { home: "home", page: "page", agent: "bot", edit: "film", trends: "flame", settings: "settings" };
+const nm = k => k === "agent" ? agentName() : L(...NAMES[k]);   // الوكيل بالاسم يلي إنت اخترته
 let cur = "home", DEMO = null, after = null, lastLoad = 0, pillFn = null;
 
 /* ---------- الواجهة الثابتة ---------- */
 function chrome() {
   const en = SET.lang === "en", h = document.documentElement;
   h.lang = SET.lang; h.dir = en ? "ltr" : "rtl";
-  $("tabs").innerHTML = Object.keys(VIEWS).map(k => `<a href="#${k}" data-t="${k}" class="${k === cur ? "on" : ""}"${k === cur ? ' aria-current="page"' : ""}>${ICON(TAB_ICON[k])}${L(...NAMES[k])}</a>`).join("");
+  $("tabs").innerHTML = Object.keys(VIEWS).map(k => `<a href="#${k}" data-t="${k}" class="${k === cur ? "on" : ""}"${k === cur ? ' aria-current="page"' : ""}>${ICON(TAB_ICON[k])}<span>${esc(nm(k))}</span></a>`).join("");
   $("tabs").setAttribute("aria-label", L("الأقسام", "Sections"));
-  $("ttl").textContent = L(...NAMES[cur]);
+  $("ttl").textContent = nm(cur);
   $("who").innerHTML = `<b>NA_IMI</b><small>${esc(acct().handle || "@na_imi_1")}</small>`;
   lockUI();
 }
@@ -46,7 +49,7 @@ function route() {
   if (v !== cur) { cur = v; scrollTo(0, 0); }
   for (const k in VIEWS) $(k).classList.toggle("on", k === v);
   document.querySelectorAll("#tabs a").forEach(a => { a.classList.toggle("on", a.dataset.t === v); a.toggleAttribute("aria-current", a.dataset.t === v); });
-  $("ttl").textContent = L(...NAMES[v]);
+  $("ttl").textContent = nm(v);
   if (!$(v).dataset.r && S.data) renderView(v);
   runAfter();
 }
@@ -85,6 +88,7 @@ on("relang", () => { chrome(); renderAll(); });
 on("refresh", () => refresh(false));
 on("lock", () => { lockUI(); if (cur === "settings" || cur === "home") renderView(cur); });
 on("gh", () => { renderAll(); poll(true); });
+on("ai", chrome);   // اسم الوكيل تغيّر: بيتغيّر بالشريط تحت
 
 /* ---------- القفل التلقائي والرجوع للتطبيق ---------- */
 let hiddenAt = 0;

@@ -31,3 +31,5 @@ description: محلل منصات السوشل ميديا. استخدمه لتح�
 
 ## حساب @na_imi_1
 الحساب مربوط بـ vidIQ (Instagram، platformAccountId `29402369492754967`). أي أداة مدفوعة: اذكر السعر وانتظر الموافقة. الحساب جديد: الأرقام بتصير مفيدة بعد أسبوعين من النشر.
+
+الأرقام بتنكتب بـ `content/accounts/na_imi_1/stats.json` (منها بيقرا تبويب «التحليلات» بالتطبيق والوكيل). المتابعين: `{day, n, src}`. الريلز: `{n, day, views, reach, sends, saves, likes, comments, watch, src}`. أي رقم مش موجود بيكون `null`. `src` لازم يكون `screenshot` أو `manual` أو `vidiq`، والأرقام من vidIQ بس بعد موافقة صاحب الحساب على السعر. وحدّث `updated` بتاريخ اليوم.

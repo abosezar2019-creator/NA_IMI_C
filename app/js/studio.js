@@ -106,7 +106,7 @@ export async function sendNew(m) {
   const entry = n => {
     const e = { n, line1: m.lines[0], line2: m.lines[1] || "", lyrics: m.lines, ...(m.tag ? { tag: m.tag } : {}), to: m.to, mood: m.mood,
       shot: it ? `${themeName(it.theme)}: ${(it.tags || "").split(",").slice(0, 4).join("،")}` : ext ? L("لقطة من رابط بعتّه", "A clip from a link I sent") : L("لقطة بيختارها الفريق", "A clip the team picks"),
-      search: th?.q?.[0] || it?.tags?.split(",")[0]?.trim() || "night lights", look: m.look, ...(m.font === "amiri" ? { font: "amiri" } : {}),
+      search: String(m.search || "").trim() || th?.q?.[0] || it?.tags?.split(",")[0]?.trim() || "night lights", look: m.look, ...(m.font === "amiri" ? { font: "amiri" } : {}),
       y: m.y, ...(m.tag ? { tag_y: m.tag_y } : {}), pin: false, music: snd?.song || "", ...(snd ? { sound: snd } : {}), status: "needs-clip", ...(it ? { clip_id: it.key } : ext ? { clip_id: ext } : {}), by: "app", ...(m.note?.trim() ? { note: m.note.trim() } : {}) };
     return e;
   };

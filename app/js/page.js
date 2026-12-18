@@ -1,10 +1,11 @@
 // صفحتي: كل شي مخصّص لحساب إنستغرام (الفيديوهات، الجدول، الهوية، والتوجيه يلي الفريق بيمشي عليه)
-import { $, S, SET, L, LOC, esc, ICON, act, on, emit, acct, videos, prefs, words, stOf, posted, LS, sheet, panel, closeTop, copy, share, toast, vib, seg, segVal, MOODS, moodName, TO, toName, DAYS, fmtDate, lib, download } from "./core.js";
+import { $, S, SET, L, LOC, esc, ICON, act, on, emit, afterBack, acct, videos, prefs, words, stOf, posted, LS, sheet, panel, closeTop, copy, share, toast, vib, seg, segVal, MOODS, moodName, TO, toName, DAYS, fmtDate, lib, download } from "./core.js";
 import { badge, thumb, hydrate, caption, ctas, tags, nextSlot, hourName, send, sendVideo, stKey, queue, slotOf, byDay, isoDay } from "./ui.js";
 import { auth, videoURL, posterURL, unlock } from "./lock.js";
 import * as gh from "./gh.js";
 import { mount, update } from "./stage.js";
 import { statsHTML } from "./stats.js";
+import { hasKey, agentName } from "./llm.js";
 
 let sub = "videos", filt = "all";
 export const setSub = (s, f) => { sub = s; if (f) filt = f; };
@@ -378,11 +379,14 @@ act("tmOpen", b => {
     ${(m.ask || []).length ? `<div class="chips">${m.ask.map(q => `<button type="button" class="chip" data-act="tmPre" data-t="${esc(L(...q))}">${esc(L(...q))}</button>`).join("")}</div>` : ""}
     <label>${L("طلبك", "Your request")}<textarea id="tmT" maxlength="800" placeholder="${L("اكتب شو بدك منه…", "Write what you need…")}"></textarea></label>
     <button type="button" class="pri" data-act="tmGo" data-id="${esc(m.id)}">${ICON("send")} ${L("ابعت", "Send")}</button>
-    <p class="hint">${gh.connected() ? L("بيوصل كطلب بـ GitHub وبتشوف الرد بـ «طلباتي».", "It arrives as a GitHub request; see the reply in My requests.") : L("بتنبعت رسالة جاهزة للفريق بالمحادثة.", "A ready message goes to the team in the chat.")}</p>`);
+    <p class="hint">${agentOn() ? L(`بيوصل لـ «${agentName()}» بالدردشة: الخفيف بيعمله فوراً، والتقيل بيبعته مهمة لهالوكيل وبتشوف حالتها بـ «المهام».`, `It goes to “${agentName()}” in the chat: light work is done at once, heavy work becomes a task for this agent, tracked in Tasks.`) : gh.connected() ? L("بيوصل كطلب بـ GitHub وبتشوف الرد بـ «طلباتي».", "It arrives as a GitHub request; see the reply in My requests.") : L("بتنبعت رسالة جاهزة للفريق بالمحادثة.", "A ready message goes to the team in the chat.")}</p>`);
 });
 act("tmPre", b => { const t = $("tmT"); t.value = b.dataset.t; t.focus(); });
+// الوكيل شغّال (في مفتاح والنسخة مفتوحة): الطلب بيروح لإله بالدردشة
+const agentOn = () => hasKey() && (!S.demo || S.open);
 act("tmGo", async b => {
   const id = b.dataset.id, t = $("tmT").value.trim(); if (t.length < 4) return toast(L("اكتب شو بدك", "Write what you want"));
+  if (agentOn()) { closeTop(); afterBack(() => { location.hash = "#agent"; emit("ask-agent", { id, text: t }); }); return; }
   const title = `[${id}] ${t.slice(0, 60)}`, body = `${t}\n\n— ${L("من تطبيق NA_IMI", "from the NA_IMI app")} (${acct().handle})`;
   if (await send({ what: "ask", msg: `${title}\n${t}`, gh: () => gh.issue(title, body, ["request"]) })) closeTop();
 });
