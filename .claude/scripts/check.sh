@@ -135,6 +135,18 @@ else echo "· تخطّي فحص المتصفح (playwright غير موجود)"; 
 
 # 6ب) تطبيق الموبايل
 python3 -c "import json;m=json.load(open('app/manifest.webmanifest'));assert m['display']=='standalone' and any(i.get('purpose')=='maskable' for i in m['icons'])" && ok "manifest التطبيق سليم" || bad "manifest التطبيق"
+# كل ملف js لازم يكون بقائمة sw.js (وإلا التطبيق ما بيفتح بلا نت)، وكل أيقونة بالـ manifest موجودة
+python3 - <<'EOF3' && ok "التطبيق بيشتغل بلا نت (كل ملفات js بـ sw.js) وأيقونات الاختصارات موجودة" || bad "ملف ناقص من SHELL بـ app/sw.js أو أيقونة ناقصة بالـ manifest"
+import re,glob,os,json
+s=open('app/sw.js',encoding='utf-8').read(); i=s.index('const SHELL')
+sh=set(re.findall(r'"([^"]+)"',s[i:s.index('];',i)]))
+miss={os.path.relpath(f,'app') for f in glob.glob('app/js/**/*.js',recursive=True)}-sh
+m=json.load(open('app/manifest.webmanifest',encoding='utf-8'))
+icons=[x['src'] for x in m['icons']]+[x['src'] for sc in m.get('shortcuts',[]) for x in sc.get('icons',[])]
+miss|={x for x in icons if not os.path.isfile('app/'+x)}
+miss|={x for x in sh if x not in ('./',) and not x.startswith(('data/','fonts/')) and not os.path.isfile('app/'+x)}
+assert not miss, miss
+EOF3
 t=$(mktemp -d); APP_PASS= bash app/build.sh "$t/site" check >/dev/null && [[ -s "$t/site/data/demo.json" && -s "$t/site/data/open.json" && ! -e "$t/site/data/vault.json" && -s "$t/site/fonts/ArefRuqaa-Bold.ttf" && -s "$t/site/js/main.js" && -s "$t/site/css/app.css" ]] && grep -q 'na-imi-check' "$t/site/sw.js" \
   && python3 -c "import json,sys;d=json.load(open(sys.argv[1]));assert d['v']==2 and d['accounts'][0]['videos'] and 'library' in d and all(i['review']=='ok' for i in d['library']['items'])" "$t/site/data/open.json" \
   && ( for f in "$t"/site/js/*.js; do node --check "$f" || exit 1; done ) && ok "بناء التطبيق (القفل مش مفعّل)" || bad "بناء التطبيق"; rm -rf "$t"
@@ -174,20 +186,36 @@ const fs=await import("node:fs"),{dumpVideos}=await import(process.cwd()+"/app/j
 const t=fs.readFileSync("content/accounts/na_imi_1/videos.json","utf8");if(dumpVideos(JSON.parse(t))!==t)process.exit(1);
 for(const f of ["content/accounts/na_imi_1/prefs.json","content/library/wishes.json"]){const x=fs.readFileSync(f,"utf8");if(JSON.stringify(JSON.parse(x),null,2)+"\n"!==x)process.exit(1)}' \
   && ok "التطبيق بيكتب الملفات بنفس شكلها" || bad "شكل الملفات يلي بيكتبها التطبيق (videos.json/prefs.json/wishes.json)"
-# التطبيق نفسه بالمتصفح: كل الأقسام، فتح فيديو، الاستوديو، والإنكليزي بدون أخطاء
+# التطبيق نفسه بالمتصفح: كل الأقسام، فتح فيديو، النشر، الفريق، المونتاج بكل أدواته، الترندات، والإنكليزي بدون أخطاء
 if command -v node >/dev/null && node -e "require('playwright')" 2>/dev/null; then
   t=$(mktemp -d); APP_PASS= bash app/build.sh "$t/site" check >/dev/null; port=$((20000 + RANDOM % 20000))
   (cd "$t/site" && exec python3 -m http.server "$port" >/dev/null 2>&1) & srv=$!; sleep 1
-  node - "$port" <<'EOF' && ok "التطبيق بيشتغل بالمتصفح (5 أقسام، فيديو، استوديو، إنكليزي)" || bad "أخطاء بالتطبيق بالمتصفح"
+  node - "$port" <<'EOF' && ok "التطبيق بيشتغل بالمتصفح (5 أقسام، فيديو، النشر، الفريق، المونتاج وأدواته، صورة الغلاف، الترندات، إنكليزي)" || bad "أخطاء بالتطبيق بالمتصفح"
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});const e=[];
 p.on('pageerror',x=>e.push(x.message));await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+const back=async()=>{await p.goBack();await p.waitForTimeout(400)};
 await p.goto(`http://localhost:${process.argv[2]}/#home`);await p.waitForSelector('#home .big-title');
-for(const t of ['page','studio','library','settings']){await p.click(`#tabs a[data-t=${t}]`);await p.waitForSelector(`#${t} .big-title`)}
-await p.click('#tabs a[data-t=page]');await p.click('.vgrid button >> nth=0');await p.waitForSelector('#sheet.on');await p.goBack();await p.waitForTimeout(400);
+for(const t of ['page','edit','trends','settings']){await p.click(`#tabs a[data-t=${t}]`);await p.waitForSelector(`#${t} .big-title`)}
+// صفحتي: فيديو، النشر (الطيار الآلي ودفعة الأسبوع)، الفريق
+await p.click('#tabs a[data-t=page]');await p.click('.vgrid button >> nth=0');await p.waitForSelector('#sheet.on');await back();
 if(await p.$('#sheet.on'))e.push('back did not close the sheet');
-await p.click('#tabs a[data-t=studio]');await p.click('#studio [data-act=maker]');await p.waitForSelector('.panel.on .stage');await p.goBack();await p.waitForTimeout(400);
-await p.click('#studio [data-act=propose]');await p.waitForTimeout(500);await p.goBack();await p.waitForTimeout(400);
+await p.click('#page [data-k=psub][data-v=plan]');await p.waitForSelector('#psub .pubm');
+await p.click('#psub [data-act=batch]');await p.waitForSelector('.panel.on #bList');await back();
+await p.click('#page [data-k=psub][data-v=team]');await p.waitForSelector('#psub .mem');
+await p.click('#psub .mem >> nth=1');await p.waitForSelector('#sheet.on #tmT');await back();
+// المونتاج: قالب جديد، كل الأدوات، تشغيل، صورة الغلاف
+await p.click('#tabs a[data-t=edit]');await p.waitForSelector('#esub .tplgrid canvas');
+await p.click('#esub [data-act=pjNew][data-k=type]');await p.waitForSelector('.panel.ed.on #edCv');
+for(const k of ['tpl','clips','text','tag','font','anim','filter','adj','fx','trans','speed','trim','pos','sound','ai']){await p.click(`#edBar [data-t=${k}]`);await p.waitForSelector(`#edTool:not([hidden]) .edth`)}
+await p.click('#edPlay');await p.waitForTimeout(700);await p.click('#edPlay');
+if(!await p.$eval('#edCv',c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let s=0;for(let i=0;i<d.length;i+=4000)s+=d[i]+d[i+1]+d[i+2];return s>0}))e.push('editor canvas is blank');
+await p.click('.panel.ed .exp');await p.click('#sheet.on [data-act=e-png]');await p.waitForSelector('#sheet.on .shots img',{timeout:30000});await back();
+await back();if(await p.$('.panel.ed.on'))e.push('back did not close the editor');
+await p.waitForSelector('#pjList .pj');
+await p.click('#edit [data-k=esub][data-v=team]');await p.click('#esub [data-act=maker]');await p.waitForSelector('.panel.on .stage');await back();
+await p.click('#edit [data-k=esub][data-v=clips]');await p.waitForSelector('#lgrid');
+await p.click('#tabs a[data-t=trends]');await p.waitForSelector('#trList .trend');
 await p.click('#tabs a[data-t=settings]');await p.click('#settings [data-k=sLang][data-v=en]');await p.waitForTimeout(300);
 if(await p.$eval('html',h=>h.dir)!=='ltr'||!/Settings/.test(await p.textContent('#tabs')))e.push('english switch');
 await b.close();if(e.length){console.error(e);process.exit(1)}})().catch(x=>{console.error(x);process.exit(1)});

@@ -1,9 +1,9 @@
 // قطع مشتركة بين الأقسام: حالة الفيديو، الغلاف، الكابشن، الإرسال للفريق
-import { S, SET, L, esc, ICON, acct, videos, words, stOf, share, toast, $$, LS, emit } from "./core.js";
+import { S, SET, L, esc, ICON, acct, videos, prefs, words, stOf, share, toast, $$, LS, emit } from "./core.js";
 import { posterURL } from "./lock.js";
 import * as gh from "./gh.js";
 
-export const ST = { ready: ["ok", "جاهز", "Ready"], "needs-clip": ["wait", "عم تنجاب لقطته", "Getting a clip"], posted: ["done", "انتشر", "Posted"], review: ["info", "شوفه وقيّمه", "Review it"] };
+export const ST = { ready: ["ok", "جاهز", "Ready"], "needs-clip": ["wait", "عم تنجاب لقطته", "Getting a clip"], posted: ["done", "انتشر", "Posted"], review: ["info", "شوفه وقيّمه", "Review it"], scheduled: ["sch", "مجدول", "Scheduled"] };
 export const stKey = v => { const s = stOf(v); return s === "ready" && v.review === "pending" ? "review" : s; };
 export function badge(v) { const [c, a, e] = ST[stKey(v)] || ST["needs-clip"]; return `<span class="badge ${c}"><i></i>${L(a, e)}</span>`; }
 
@@ -24,7 +24,18 @@ export function hydrate(root = document) {
 export const tags = () => (acct().hashtags || []).join(" ");
 export const ctas = () => acct().profile?.ctas?.length ? acct().profile.ctas : [""];
 export const caption = (v, cta = ctas()[0]) => `${words(v).join(v.lyrics?.length ? "\n" : " ")}\n\n${cta}\n\n${tags()}`.replace(/\n{3,}/g, "\n\n");
-export const nextVideo = () => [...videos()].sort((a, b) => b.n - a.n).find(v => stOf(v) !== "posted");
+// الترتيب حسب يوم النشر (day)، مش حسب الرقم. يلي ما إله يوم بيجي بالآخر.
+const dayKey = v => v.day || (v.at || "").slice(0, 10) || "9999";
+export const byDay = (a, b) => dayKey(a) < dayKey(b) ? -1 : dayKey(a) > dayKey(b) ? 1 : a.n - b.n;
+export const queue = () => videos().filter(v => stOf(v) !== "posted").sort(byDay);
+export const nextVideo = () => queue()[0];
+// موعد فيديو: الموعد المجدول (at)، وإلا يومه على ساعة النشر، وإلا الموعد الجاي حسب التوجيه
+export function slotOf(v, p = prefs()) {
+  if (v?.at) return new Date(v.at);
+  if (v?.day) { const d = new Date(v.day + "T00:00:00"); d.setHours(p.post_hour ?? 22, 0, 0, 0); return d; }
+  return nextSlot(p);
+}
+export const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 // موعد النشر الجاي حسب التوجيه
 export function nextSlot(p, from = new Date()) {

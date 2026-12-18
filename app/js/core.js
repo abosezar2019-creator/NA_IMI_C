@@ -77,6 +77,17 @@ const P = {
   phone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>', bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
   bot: '<rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/>',
   ig: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
+  film: '<rect x="2" y="3" width="20" height="18" rx="2.5"/><path d="M7 3v18M17 3v18M2 8h5M2 16h5M17 8h5M17 16h5M7 12h10"/>',
+  flame: '<path d="M12 22c4.4 0 7-2.9 7-6.9 0-3.2-2-5.6-3.6-7.4-.5 1.9-1.5 3-2.6 3.6.3-3.6-1.3-6.6-4.3-8.3.3 3.2-1.4 5.2-3 7.1C4.4 11.4 5 13.5 5 15.1 5 19.1 7.6 22 12 22z"/>',
+  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
+  gauge: '<path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>', redo: '<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',
+  split: '<path d="M12 2v20M6 7l-4 5 4 5M18 7l4 5-4 5"/>', move: '<path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>',
+  pause: '<path d="M7 4h3v16H7zM14 4h3v16h-3z"/>', drop: '<path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0z"/>',
+  trans: '<rect x="2" y="6" width="8" height="12" rx="1.5"/><rect x="14" y="6" width="8" height="12" rx="1.5"/><path d="M10 12h4"/>', font: '<path d="M4 20l6.5-16h3L20 20M7.2 13.5h9.6"/>',
+  hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V12M17 10a1.5 1.5 0 0 1 3 0v4a8 8 0 0 1-8 8h-1a7 7 0 0 1-5.3-2.4l-2.9-3.4a1.6 1.6 0 0 1 2.4-2.1L8 18"/>',
 };
 export const ICON = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ""}</svg>`;
 
@@ -95,7 +106,9 @@ export function download(name, text, type = "application/json") {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
-export const fmtDate = (d, opt) => new Date(d).toLocaleString(SET.lang === "en" ? "en-GB" : "ar", opt || { dateStyle: "medium", timeStyle: "short" });
+// التواريخ بأسماء الشهور الشامية (كانون الأول…) وبأرقام متل باقي التطبيق
+export const LOC = () => SET.lang === "en" ? "en-GB" : "ar-SY-u-nu-latn";
+export const fmtDate = (d, opt) => new Date(d).toLocaleString(LOC(), opt || { dateStyle: "medium", timeStyle: "short" });
 
 /* ---------- الأوراق (من تحت) والصفحات (كاملة) مع زر الرجوع ---------- */
 const OV = [];   // {el, kind, onClose}

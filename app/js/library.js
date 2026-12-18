@@ -13,9 +13,10 @@ function filtered(k = kind, t = theme) {
 }
 const themeChips = (cur, a = "libTheme") => { const th = (lib().themes || []).filter(t => (lib().items || []).some(it => it.theme === t.k)); return `<div class="scrollx">${[["", L("كل المحاور", "All themes")], ...th.map(t => [t.k, L(t.ar, t.en)])].map(([k, l]) => `<button type="button" class="chip" data-act="${a}" data-k="${k}" aria-pressed="${cur === k}">${esc(l)}</button>`).join("")}</div>`; };
 
-export function render(el) {
+// embedded: جوّا قسم المونتاج (تبويب «اللقطات»)، بلا العنوان الكبير
+export function render(el, embedded) {
   const L0 = lib(), items = L0.items || [], open = (L0.wishes || []).filter(w => w.status === "open"), f = favs();
-  el.innerHTML = `<div class="big-title"><span class="cal">${L("المكتبة", "Library")}</span><h1>${L("لقطات مرخّصة", "Licensed clips")}</h1></div>
+  el.innerHTML = `${embedded ? "" : `<div class="big-title"><span class="cal">${L("المكتبة", "Library")}</span><h1>${L("لقطات مرخّصة", "Licensed clips")}</h1></div>`}
   <div class="card scout"><span class="bot">${ICON("bot")}</span><div><b>${L("كشّاف اللقطات", "Clip scout")}</b><p class="mute small">${L(`${items.length} لقطة جاهزة${L0.pending ? ` · ${L0.pending} عم تنراجع` : ""}${L0.updated ? ` · آخر تحديث ${esc(fmtDate(L0.updated, { dateStyle: "medium" }))}` : ""}`, `${items.length} ready${L0.pending ? ` · ${L0.pending} in review` : ""}${L0.updated ? ` · updated ${esc(fmtDate(L0.updated, { dateStyle: "medium" }))}` : ""}`)}</p></div>
     <p class="small mute" style="grid-column:1/-1">${L("بيجيب من Pixabay وPexels بس، وكل لقطة بتنشاف بالعين: لا قُبَل ولا لبس كاشف ولا ماركات ولا وجوه واضحة. المصدر والرخصة مسجّلين مع كل وحدة.", "Only from Pixabay and Pexels, and every clip is checked by eye: no kisses, revealing clothes, brands or clear faces. Source and license are logged for each.")}</p>
     <button type="button" class="pri" style="grid-column:1/-1" data-act="wishOpen">${ICON("search")} ${L("اطلب لقطات معيّنة", "Request specific clips")}</button>

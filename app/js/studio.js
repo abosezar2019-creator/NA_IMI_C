@@ -8,9 +8,10 @@ import * as gh from "./gh.js";
 const usedKeys = () => new Set(videos().flatMap(v => [v.clip_id, (String(v.source || "").match(/(\d+)\/?$/) || [])[1]].filter(Boolean).map(String)));
 const itemMedia = it => !it ? null : it.preview ? { kind: /\.mp4$/.test(it.preview) ? "video" : "img", src: it.preview, poster: it.thumb } : it.thumb ? { kind: "img", src: it.thumb } : null;
 
-export function render(el) {
+// embedded: جوّا قسم المونتاج (تبويب «مع الفريق»)، بلا العنوان الكبير
+export function render(el, embedded) {
   const d = LS("naimi-draft"), mine = videos().filter(v => v.by === "app").sort((a, b) => b.n - a.n).slice(0, 4);
-  el.innerHTML = `<div class="big-title"><span class="cal">${L("الاستوديو", "Studio")}</span><h1>${L("شو بدك نعمل الليلة؟", "What shall we make tonight?")}</h1></div>
+  el.innerHTML = `${embedded ? `<p class="mute small">${L("هون الفريق بيركّب الفيديو بالجودة الكاملة: إنت بتختار، والفريق بيجيب اللقطة الأصلية وبيرندر وبيراجع.", "Here the team renders at full quality: you choose, the team fetches the original clip, renders and checks it.")}</p>` : `<div class="big-title"><span class="cal">${L("الاستوديو", "Studio")}</span><h1>${L("شو بدك نعمل الليلة؟", "What shall we make tonight?")}</h1></div>`}
   <div class="modes">
     <button type="button" class="mode" data-act="maker"><span class="mi">${ICON("edit")}</span><b>${L("على ذوقي", "My way")}</b><small>${L("إنت بتختار اللقطة والكلام والشكل، والفريق بيركّب.", "You pick the clip, words and look; the team edits it.")}</small></button>
     <button type="button" class="mode" data-act="propose"><span class="mi">${ICON("sparkle")}</span><b>${L("على ذوق الفريق", "Team's pick")}</b><small>${L("اقتراح جاهز من بنك الكلام والمكتبة حسب توجيهك.", "A ready idea from the word bank and library, following your direction.")}</small></button>
@@ -32,7 +33,7 @@ export function render(el) {
 }
 const tool = (a, i, t, s) => `<button type="button" class="tool" data-act="t-${a}">${ICON(i)}<span><b>${t}</b><small>${s}</small></span></button>`;
 act("dropDraft", () => { LS("naimi-draft", null); emit("render"); toast(L("انمسحت المسودة", "Draft deleted")); });
-act("t-library", () => { location.hash = "#library"; });
+act("t-library", () => { location.hash = "#library"; });  // بيفتح «المونتاج ← اللقطات»
 act("t-wish", () => emit("wish", {}));
 
 /* ---------- على ذوقي ---------- */
@@ -163,7 +164,7 @@ act("prGo", async () => { const P = PR; if (await sendNew({ lines: P.idea.lyrics
 
 /* ---------- بنك الكلام ---------- */
 let bankMood = "", bankTo = "";
-function bank(onUse) {
+export function bank(onUse) {
   const a = acct(), list = () => (a.ideas || []).filter(i => (!bankMood || i.mood === bankMood) && (!bankTo || i.to === bankTo));
   const draw = () => {
     const used = new Set(videos().map(v => (words(v)[0] || "").trim()));

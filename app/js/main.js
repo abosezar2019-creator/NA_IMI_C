@@ -1,24 +1,27 @@
 // التشغيل: البيانات، التنقّل بين الأقسام، القفل التلقائي، نشاط الفريق، المشاركة للتطبيق، والتحديثات
-import { $, S, SET, L, esc, ICON, act, on, emit, normalize, closeAll, overlayOpen, toast, sheet, closeTop, LS, share, afterBack, acct, videos } from "./core.js";
+import { $, S, SET, L, LOC, esc, ICON, act, on, emit, normalize, closeAll, overlayOpen, toast, sheet, closeTop, LS, share, afterBack, acct, videos } from "./core.js";
 import { applyTheme, applyFonts } from "./fx.js";
 import { lockSheet, lockNow, unlock, refreshReal } from "./lock.js";
 import * as home from "./home.js";
 import * as page from "./page.js";
 import * as studio from "./studio.js";
-import * as library from "./library.js";
+import "./library.js";
+import * as edit from "./edit.js";
+import * as trends from "./trends.js";
 import * as settings from "./settings.js";
 import * as gh from "./gh.js";
 import { nextVideo } from "./ui.js";
 
-const VIEWS = { home, page, studio, library, settings };
-const NAMES = { home: ["الرئيسية", "Home"], page: ["صفحتي", "My page"], studio: ["الاستوديو", "Studio"], library: ["المكتبة", "Library"], settings: ["الإعدادات", "Settings"] };
+const VIEWS = { home, page, edit, trends, settings };
+const NAMES = { home: ["الرئيسية", "Home"], page: ["صفحتي", "My page"], edit: ["المونتاج", "Editor"], trends: ["الترندات", "Trends"], settings: ["الإعدادات", "Settings"] };
+const TAB_ICON = { home: "home", page: "page", edit: "film", trends: "flame", settings: "settings" };
 let cur = "home", DEMO = null, after = null, lastLoad = 0, pillFn = null;
 
 /* ---------- الواجهة الثابتة ---------- */
 function chrome() {
   const en = SET.lang === "en", h = document.documentElement;
   h.lang = SET.lang; h.dir = en ? "ltr" : "rtl";
-  $("tabs").innerHTML = Object.keys(VIEWS).map(k => `<a href="#${k}" data-t="${k}" class="${k === cur ? "on" : ""}"${k === cur ? ' aria-current="page"' : ""}>${ICON(k)}${L(...NAMES[k])}</a>`).join("");
+  $("tabs").innerHTML = Object.keys(VIEWS).map(k => `<a href="#${k}" data-t="${k}" class="${k === cur ? "on" : ""}"${k === cur ? ' aria-current="page"' : ""}>${ICON(TAB_ICON[k])}${L(...NAMES[k])}</a>`).join("");
   $("tabs").setAttribute("aria-label", L("الأقسام", "Sections"));
   $("ttl").textContent = L(...NAMES[cur]);
   $("who").innerHTML = `<b>NA_IMI</b><small>${esc(acct().handle || "@na_imi_1")}</small>`;
@@ -35,8 +38,10 @@ function renderAll() { for (const k in VIEWS) $(k).dataset.r = ""; renderView(cu
 /* ---------- التنقّل ---------- */
 function route() {
   let h = location.hash.slice(1).split("?")[0];
-  if (h === "videos" || h === "week") { page.setSub(h === "week" ? "plan" : "videos"); history.replaceState(null, "", "#page"); h = "page"; }
-  if (["next", "unlock", "new", "propose"].includes(h)) { after = h; history.replaceState(null, "", "#home"); h = "home"; }
+  // روابط قديمة واختصارات: بتفتح القسم والتبويب الصح
+  const SUB = { videos: ["page", "videos", "all"], review: ["page", "videos", "review"], week: ["page", "plan"], plan: ["page", "plan"], team: ["page", "team"], studio: ["edit", "team"], library: ["edit", "clips"], new: ["edit", "make"] }[h];
+  if (SUB) { (SUB[0] === "page" ? page : edit).setSub(SUB[1], SUB[2]); $(SUB[0]).dataset.r = ""; history.replaceState(null, "", "#" + SUB[0]); h = SUB[0]; }
+  if (["next", "unlock", "propose", "batch"].includes(h)) { after = h; history.replaceState(null, "", "#home"); h = "home"; }
   const v = VIEWS[h] ? h : "home";
   if (v !== cur) { cur = v; scrollTo(0, 0); }
   for (const k in VIEWS) $(k).classList.toggle("on", k === v);
@@ -48,8 +53,8 @@ function route() {
 function runAfter() {
   if (!after || !S.data) return; const a = after; after = null;
   if (a === "unlock") unlock();
-  else if (a === "new") studio.openMaker();
   else if (a === "propose") document.querySelector('[data-act="propose"]')?.click();
+  else if (a === "batch") page.openBatch();
   else if (a === "next") { const v = nextVideo(); v ? page.openVideo(v.n) : toast(L("ما في فيديو جاي", "No next video")); }
 }
 addEventListener("hashchange", route);
@@ -99,7 +104,7 @@ async function poll(now) {
   try {
     const a = await gh.activity(), live = a.live.length > 0;
     $("actPill").hidden = !live; if (live) $("actPill").innerHTML = `<span class="spin"></span>${esc(a.live[0].label)}`;
-    pillFn = () => sheet(`<h2>${L("الفريق عم يشتغل", "The team is working")}</h2>${a.live.map(r => `<div class="copyrow"><span>${esc(r.label)}<br><small class="mute">${esc(new Date(r.at).toLocaleTimeString(SET.lang === "en" ? "en-GB" : "ar", { timeStyle: "short" }))}</small></span><span class="spin"></span></div>`).join("") || `<p class="mute">${L("ما في شي شغّال هلّق.", "Nothing running now.")}</p>`}<p class="hint">${L("لما يخلص، المعلومات هون بتتحدّث لحالها.", "When it finishes, the data here updates by itself.")}</p>`);
+    pillFn = () => sheet(`<h2>${L("الفريق عم يشتغل", "The team is working")}</h2>${a.live.map(r => `<div class="copyrow"><span>${esc(r.label)}<br><small class="mute">${esc(new Date(r.at).toLocaleTimeString(LOC(), { timeStyle: "short" }))}</small></span><span class="spin"></span></div>`).join("") || `<p class="mute">${L("ما في شي شغّال هلّق.", "Nothing running now.")}</p>`}<p class="hint">${L("لما يخلص، المعلومات هون بتتحدّث لحالها.", "When it finishes, the data here updates by itself.")}</p>`);
     if (wasLive && !live) setTimeout(() => refresh(true).then(() => toast(L("✅ وصل التحديث من الفريق", "✅ The team's update is in"))), 20e3);
     wasLive = live;
   } catch { $("actPill").hidden = true; }

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "NA_IMI — حالات وخواطر",
   "short_name": "NA_IMI",
-  "description": "استوديو حساب @na_imi_1: صفحتك، استوديو فيديو على ذوقك أو على ذوق الفريق، مكتبة لقطات مرخّصة، وإعدادات كاملة.",
+  "description": "استوديو حساب @na_imi_1: صفحتك مع نشر تلقائي بموافقتك، مونتاج على الموبايل بقوالب جاهزة، ترندات إنستغرام بالعالم، وفريق من 15 وكيل.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./#home",
@@ -67,26 +67,39 @@
       ]
     },
     {
-      "name": "فيديو على ذوقي",
-      "short_name": "جديد",
-      "description": "اعمل فيديو جديد بالاستوديو",
-      "url": "./#new",
+      "name": "دفعة الأسبوع",
+      "short_name": "الدفعة",
+      "description": "شوف فيديوهات الأسبوع ووافق عليها ببصمتك",
+      "url": "./#batch",
       "icons": [
         {
-          "src": "icons/sc-studio.png",
+          "src": "icons/sc-week.png",
           "sizes": "192x192",
           "type": "image/png"
         }
       ]
     },
     {
-      "name": "المكتبة",
-      "short_name": "المكتبة",
-      "description": "لقطات مرخّصة",
-      "url": "./#library",
+      "name": "مونتاج جديد",
+      "short_name": "مونتاج",
+      "description": "اعمل فيديو بالمونتاج أو بقالب جاهز",
+      "url": "./#new",
       "icons": [
         {
-          "src": "icons/sc-grid.png",
+          "src": "icons/sc-edit.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "الترندات",
+      "short_name": "الترندات",
+      "description": "شو رايج بإنستغرام هلّق",
+      "url": "./#trends",
+      "icons": [
+        {
+          "src": "icons/sc-trend.png",
           "sizes": "192x192",
           "type": "image/png"
         }
