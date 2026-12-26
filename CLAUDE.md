@@ -10,7 +10,7 @@
 - `.claude/skills/viral-video/`: خط الإنتاج الكامل وطلبات صفحة المكتب (`/viral-video`).
 - `.claude/scripts/make-status.sh`: قالب الفيديو (ffmpeg + libass، خطوط OFL في `.claude/fonts/`).
 - `.claude/scripts/notify.sh`: إشعارات تيليجرام. `.claude/scripts/check.sh`: الفحص الكامل.
-- `app/`: تطبيق أندرويد (PWA) على https://abosezar2019-creator.github.io/NA_IMI_C/ . بيبنى وينتشر تلقائياً بـ `.github/workflows/app.yml` لما يتغير `app/` أو `videos.json`، فأي تحديث لقائمة الفيديوهات بيوصل للتطبيق لحاله.
+- `app/`: تطبيق أندرويد (PWA) على https://abosezar2019-creator.github.io/NA_IMI_C/ . شكله أسود بسيط متل X بطلب المستخدم: بلا خواطر ولا تأثيرات. بيقرأ `content/news/topics.json` (الصفحات والفريق والحسابات والمصادر)، وبيبنى وينتشر تلقائياً بـ `.github/workflows/app.yml`. لازم يضل يشتغل بدون Claude.
 - صفحة المكتب على Claude: artifact `69725d7f-0efe-405a-ab59-bcc5bcda73ab`. انشر تعديلات `office/` بـ publish_files.
 
 ## قواعد ثابتة

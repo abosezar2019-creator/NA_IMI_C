@@ -1,9 +1,9 @@
 name: Deploy NA_IMI app
-# يبني تطبيق NA_IMI وينشره على GitHub Pages (فرع gh-pages) كل ما تتغير ملفاته أو قائمة الفيديوهات.
+# يبني تطبيق NA_IMI وينشره على GitHub Pages (فرع gh-pages) كل ما تتغير ملفاته أو ملف الصفحات content/news/topics.json.
 on:
   push:
     branches: [claude/optimistic-newton-n30q8w, claude/dreamy-volta-5ig6wt]
-    paths: [app/**, content/accounts/**, content/news/**, .claude/fonts/**, .github/workflows/app.yml]
+    paths: [app/**, content/news/**, .github/workflows/app.yml]
   workflow_dispatch:
 permissions:
   contents: write

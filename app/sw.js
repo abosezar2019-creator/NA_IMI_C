@@ -1,8 +1,6 @@
-// NA_IMI service worker: يشغّل التطبيق بدون نت ويحدّث قائمة الفيديوهات أول ما يرجع النت.
+// NA_IMI service worker: يشغّل التطبيق بدون نت. ملفات التطبيق بس، وأي طلب لموقع تاني ما بينلمس.
 const V = "na-imi-__BUILD__";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "data/videos.json", "data/topics.json",
-  "fonts/ArefRuqaa-Bold.ttf", "fonts/Amiri-Bold.ttf",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/mark-96.png"];
+const SHELL = ["./", "index.html", "manifest.webmanifest", "data/topics.json", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -12,20 +10,12 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== "GET" || u.hostname === "generativelanguage.googleapis.com") return; // ردود Gemini ما بتتخزن
-  // القائمة: من النت أولاً (حتى تبين تحديثات الوكلاء)، ومن الكاش إذا ما في نت
-  if (/\/data\/(videos|topics)\.json$/.test(u.pathname)) {
-    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); return res; }).catch(() => caches.match(r)));
+  if (r.method !== "GET" || u.origin !== location.origin) return;
+  // الصفحة والبيانات: من النت أولاً، ومن الكاش إذا ما في نت
+  const key = r.mode === "navigate" ? "index.html" : u.pathname.endsWith("/data/topics.json") ? "data/topics.json" : null;
+  if (key) {
+    e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(V).then(x => x.put(key, c)); } return res; }).catch(() => caches.match(key)));
     return;
   }
-  // الصفحة نفسها: من النت أولاً
-  if (r.mode === "navigate") {
-    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put("index.html", c)); return res; }).catch(() => caches.match("index.html")));
-    return;
-  }
-  // الباقي (خطوط، أيقونات، خط Google): من الكاش أولاً
-  e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => {
-    if (res.ok || res.type === "opaque") { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); }
-    return res;
-  })));
+  e.respondWith(caches.match(r).then(hit => hit || fetch(r)));
 });

@@ -35,10 +35,11 @@ EOF
 python3 - <<'EOF' && ok "مواضيع الأخبار" || bad "مواضيع الأخبار (content/news/topics.json)"
 import json
 d=json.load(open("content/news/topics.json")); ids={s["id"] for s in d["sources"]}
+assert all(a["handle"] for a in d["accounts"])
 assert all(s["url"].startswith("https://") for s in d["sources"])
 assert len({c["id"] for c in d["channels"]})==len(d["channels"])>0
 for c in d["channels"]:
-    assert c["name"] and c["worker"] and c["brief"] and c["platforms"] and set(c["platforms"])<={"youtube","instagram"} and c["settings"]["perDay"] in (1,2), c["id"]
+    assert c["name"] and c["worker"] and c["brief"] and c["platforms"] and set(c["platforms"])<={"youtube","instagram","tiktok","facebook","x","threads","snapchat","telegram"} and c["settings"]["perDay"] in (1,2), c["id"]
     assert len({t["id"] for t in c["topics"]})==len(c["topics"]), c["id"]
     for t in c["topics"]: assert t["name"] and set(t["sources"])<=ids, t["id"]
 EOF
@@ -68,7 +69,7 @@ else echo "· تخطّي فحص المتصفح (playwright غير موجود)"; 
 
 # 6ب) تطبيق الموبايل
 python3 -c "import json;m=json.load(open('app/manifest.webmanifest'));assert m['display']=='standalone' and any(i.get('purpose')=='maskable' for i in m['icons'])" && ok "manifest التطبيق سليم" || bad "manifest التطبيق"
-t=$(mktemp -d); bash app/build.sh "$t/site" check >/dev/null && [[ -s "$t/site/data/videos.json" && -s "$t/site/fonts/ArefRuqaa-Bold.ttf" ]] && grep -q 'na-imi-check' "$t/site/sw.js" && ok "بناء التطبيق" || bad "بناء التطبيق"; rm -rf "$t"
+t=$(mktemp -d); bash app/build.sh "$t/site" check >/dev/null && [[ -s "$t/site/data/topics.json" ]] && grep -q 'na-imi-check' "$t/site/sw.js" && ok "بناء التطبيق" || bad "بناء التطبيق"; rm -rf "$t"
 
 # 7) رسم تجريبي
 if [[ "${1:-}" == "--render" ]]; then
