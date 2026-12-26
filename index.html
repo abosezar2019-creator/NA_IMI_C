@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NA_IMI</title>
+<meta name="description" content="إدارة صفحات التواصل مع فريق ذكاء اصطناعي: الفريق، الصفحات، المهام، والحسابات.">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<style>
+:root{color-scheme:dark;--bg:#000;--line:#2f3336;--ink:#e7e9ea;--mute:#8b9298;--soft:#16181c;--a:#1d9bf0;--ok:#00ba7c;--wait:#ffd400;--bad:#f4212e;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--nav:58px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--a);outline-offset:-2px}
+h2,p{margin:0}a{color:var(--a);text-decoration:none}
+svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.w,#top,#tabs>div{max-width:600px;margin:0 auto}
+.bar{position:fixed;inset-inline:0;z-index:5;background:#000000b8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+header.bar{top:0;padding-top:var(--st);border-bottom:1px solid var(--line)}
+#top{display:flex;align-items:center;gap:12px;height:54px;padding:0 16px}
+#top h1{font-size:19px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top img{width:28px;height:28px;border-radius:7px}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;margin-inline:-8px}
+nav.bar{bottom:0;padding-bottom:var(--sb);border-top:1px solid var(--line)}
+#tabs>div{display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav)}
+#tabs a{display:grid;place-content:center;justify-items:center;gap:1px;color:var(--mute);font-size:12px}
+#tabs a.on{color:var(--ink);font-weight:700}#tabs a.on svg{stroke-width:2.6}
+main{padding:calc(var(--st) + 54px) 0 calc(var(--sb) + var(--nav) + 24px)}
+body.dirty main{padding-bottom:calc(var(--sb) + var(--nav) + 84px)}
+.sec{border-bottom:1px solid var(--line)}
+.sec>h2{font-size:18px;padding:16px 16px 6px}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;min-height:56px}
+.row>span,.row>button.g{flex:1}.row b{display:block;font-weight:700;line-height:1.4}.row small{display:block;color:var(--mute);font-size:14px;line-height:1.45}
+button.row:active,a.row:active{background:var(--soft)}a.row{color:inherit}
+.row.off b{color:var(--mute)}
+.chev{width:18px;height:18px;color:var(--mute)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;background:var(--c,#333639);color:#fff;flex:none}
+.tag{font-size:13px;color:var(--mute);flex:none}.tag.ok{color:var(--ok)}.tag.wait{color:var(--wait)}.tag.bad{color:var(--bad)}
+.sw{width:48px;height:44px;position:relative;flex:none}
+.sw::before{content:"";position:absolute;inset:9px 0;border-radius:20px;background:#3e4144}
+.sw::after{content:"";position:absolute;top:12px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+.sw[aria-checked=true]::before{background:var(--a)}.sw[aria-checked=true]::after{inset-inline-start:25px}
+.btn{flex:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:24px;border:1px solid #536471;padding:0 18px;font-weight:700;color:var(--ink)}
+.btn.p{background:var(--ink);color:#0f1419;border-color:var(--ink)}.btn.bad{color:var(--bad);border-color:#67070f}.btn.full{width:100%}
+.pad{padding:12px 16px;display:grid;gap:12px}.mute{color:var(--mute)}.sm{font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 16px}.nums b{display:block;font-size:22px;line-height:1.2}.nums span{color:var(--mute);font-size:14px}
+.sub{display:flex;position:sticky;top:calc(var(--st) + 54px);z-index:3;background:#000000d9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.sub a{flex:1;text-align:center;padding:12px 4px;color:var(--mute);position:relative}
+.sub a.on{color:var(--ink);font-weight:700}.sub a.on::after{content:"";position:absolute;bottom:0;left:50%;width:56px;height:4px;margin-left:-28px;border-radius:4px;background:var(--a)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:24px;border:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#0f1419;border-color:var(--ink);font-weight:700}
+label,.fl{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,textarea{width:100%;background:#000;border:1px solid var(--line);border-radius:6px;padding:11px 12px;font-size:16px;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}input::placeholder,textarea::placeholder{color:#71767b}
+input:focus,textarea:focus{outline:2px solid var(--a);outline-offset:-1px}
+#save{display:none;position:fixed;inset-inline:0;bottom:calc(var(--sb) + var(--nav));z-index:5;background:var(--soft);border-top:1px solid var(--line)}
+body.dirty #save{display:block}#save .w{display:flex;align-items:center;gap:8px;padding:8px 16px}#save span{flex:1;font-size:14px}
+#scrim{position:fixed;inset:0;background:#5b708366;z-index:19;display:none}#scrim.on{display:block}
+#sheet{position:fixed;inset:auto 0 0;z-index:20;max-width:600px;margin:0 auto;max-height:90vh;overflow:auto;background:#000;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;padding:8px 16px calc(var(--sb) + 16px);display:none;gap:14px}
+#sheet.on{display:grid}#sheet .h{display:flex;align-items:center;gap:8px}#sheet .h h2{flex:1;font-size:18px}
+/* chat */
+body.chat{overflow:hidden}body.chat main{height:100%;padding-bottom:calc(var(--sb) + var(--nav));display:grid}body.chat.dirty main{padding-bottom:calc(var(--sb) + var(--nav) + 61px)}
+body.chat main{grid-template-rows:minmax(0,1fr)}body.chat #v{width:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}
+.chatw{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;width:100%}.chatw .sub{position:static}
+#log{overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:14px}
+.m{display:grid;grid-template-columns:42px 1fr;gap:10px}.m p{white-space:pre-line}.m .n{font-weight:700}.m .n small{font-weight:400;color:var(--mute);margin-inline-start:6px}
+.note{color:var(--mute);font-size:14px;padding-inline-start:52px}
+.comp{display:flex;gap:8px;padding:8px 16px;border-top:1px solid var(--line)}.comp input{border-radius:24px;background:var(--soft);border-color:var(--soft)}
+/* page */
+.prof{padding:16px;display:grid;gap:8px}.prof .av{width:72px;height:72px;font-size:30px}.prof .t{display:flex;justify-content:space-between;align-items:start}.prof h2{font-size:21px;line-height:1.3}
+.frame{width:min(230px,66%);aspect-ratio:9/16;margin:0 auto;border:1px solid var(--line);border-radius:16px;background:var(--soft);padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.frame .cap{font-weight:700;font-size:19px;text-align:center;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}.steps i{height:4px;border-radius:4px;background:var(--line)}.steps i.d{background:var(--a)}
+ol,ul.t{margin:0;padding-inline-start:22px;display:grid;gap:8px}
+/* call */
+#call{position:fixed;inset:0;z-index:40;background:#000;display:none;grid-template-rows:auto auto 1fr auto;gap:16px;padding:calc(var(--st) + 28px) 16px calc(var(--sb) + 20px);justify-items:center;text-align:center}
+#call.on{display:grid}#call .av{width:96px;height:96px;font-size:38px;border:3px solid var(--line)}#call[data-s=listen] .av{border-color:var(--ok)}#call[data-s=speak] .av{border-color:var(--a)}
+#cLog{width:100%;max-width:560px;overflow:auto;display:flex;flex-direction:column;gap:8px;text-align:start}
+#cLog p{padding:9px 14px;border-radius:18px;background:var(--soft);max-width:86%;align-self:flex-end}#cLog p.me{align-self:flex-start;background:var(--a);color:#fff}#cLog p.sys{align-self:center;background:none;color:var(--mute);font-size:14px}
+#call .ctl{width:100%;max-width:560px;display:grid;gap:14px}#call form{display:flex;gap:8px}#call .bs{display:flex;justify-content:center;gap:24px}
+#call .bs button{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}#cMic[aria-pressed=true]{background:var(--ink)!important;color:#000}#cEnd{background:var(--bad)!important}#cEnd svg{transform:rotate(135deg)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 130px);background:var(--a);color:#fff;border-radius:6px;padding:10px 16px;z-index:50;opacity:0;pointer-events:none;width:max-content;max-width:88vw;font-size:15px}#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="bar"><div id="top"></div></header>
+<main><div class="w" id="v"></div></main>
+<div id="save"><div class="w"><span>تعديلات غير محفوظة</span><button class="btn" data-a="undo">تراجع</button><button class="btn p" data-a="save">حفظ</button></div></div>
+<nav class="bar" id="tabs" aria-label="الأقسام"><div></div></nav>
+<div id="scrim"></div><div id="sheet" role="dialog" aria-modal="true"></div>
+<div id="call" role="dialog" aria-modal="true" aria-label="مكالمة مع المدير" data-s="idle">
+  <div><b style="font-size:20px">المدير</b><div class="mute sm"><span id="cState" role="status"></span> · <span id="cTime" dir="ltr">0:00</span></div></div>
+  <div class="av" style="--c:#1d9bf0">م</div>
+  <div id="cLog" aria-live="polite"></div>
+  <div class="ctl"><form id="cForm"><input id="cTxt" autocomplete="off" aria-label="اكتب للمدير" placeholder="أو اكتب هنا"><button class="btn p">إرسال</button></form>
+  <div class="bs"><button id="cMic" aria-label="كتم المايك" aria-pressed="false"></button><button id="cEnd" aria-label="إنهاء المكالمة"></button></div></div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+{
+/* ---------- أدوات عامة ---------- */
+const REPO="abosezar2019-creator/NA_IMI_C",BRANCH="claude/optimistic-newton-n30q8w",FILE="content/news/topics.json";
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const clone=o=>JSON.parse(JSON.stringify(o)),norm=o=>Array.isArray(o)?o.map(norm):o&&typeof o==="object"?Object.fromEntries(Object.keys(o).sort().map(k=>[k,norm(o[k])])):o,same=(a,b)=>JSON.stringify(norm(a))===JSON.stringify(norm(b));
+const I=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,IC={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',team:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-1.500-5-4-5.700"/>',pages:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',tasks:'<path d="M4 6l1.500 1.500L8 5M4 12l1.500 1.500L8 11M4 18l1.500 1.500L8 17M12 6h8M12 12h8M12 18h8"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.800 2.800M16.200 16.200L19 19M19 5l-2.800 2.800M7.800 16.200L5 19"/>',back:'<path d="M4 12h16M14 6l6 6-6 6"/>',chev:'<path d="M15 6l-6 6 6 6"/>',phone:'<path d="M22 17v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3l2 5-2.500 1.500a14 14 0 0 0 6 6L15 13z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M3 3l18 18"/>'};
+for(const k in IC)IC[k]=IC[k].replace(/(\.\d)00/g,"$1");
+const chev=I(IC.chev).replace("<svg",'<svg class="chev"');
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._);t._=setTimeout(()=>t.classList.remove("on"),2200)};
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt)}catch{const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();document.execCommand("copy");a.remove()}toast(msg||"تم النسخ")}
+const when=t=>{if(!t)return"";const m=Math.floor((Date.now()-t)/6e4);return m<1?"الآن":m<60?`${m} د`:m<1440?`${Math.floor(m/60)} س`:new Date(t).toLocaleDateString("ar",{day:"numeric",month:"short"})};
+
+/* ---------- البيانات ---------- */
+const PF={youtube:"يوتيوب",instagram:"إنستغرام",tiktok:"تيك توك",facebook:"فيسبوك",x:"إكس",threads:"ثريدز",snapchat:"سناب شات",telegram:"تيليجرام"};
+const VOICES=[["ar-SY-LaithNeural","ليث (سوري)"],["ar-SY-AmanyNeural","أماني (سورية)"],["ar-LB-RamiNeural","رامي (لبناني)"],["ar-LB-LaylaNeural","ليلى (لبنانية)"]];
+const COL=["#00805a","#a8440c","#7a3ea8","#2a62b5","#8a6100","#a3254d"],STEPS=["بحث","نص","صوت","مونتاج","موافقتك","نشر"],MAX=6;
+let BASE=null,D=null,view=["home"];
+const editable=d=>({channels:d.channels,accounts:d.accounts||[],sources:d.sources}),dirty=()=>D&&!same(editable(D),editable(BASE));
+const valid=e=>e&&Array.isArray(e.channels)&&e.channels.length&&e.channels.every(c=>Array.isArray(c.platforms)&&Array.isArray(c.topics)&&c.settings)&&Array.isArray(e.accounts)&&Array.isArray(e.sources);
+function load(d){d.accounts=d.accounts||[];d.queue=d.queue||[];const sv=LS("savedCfg");
+  if(sv&&Date.now()-sv.t<9e5&&valid(sv.d))Object.assign(d,clone(sv.d)); // محفوظ على GitHub وعم ينتشر
+  BASE=d;D=clone(d);const dr=LS("draft");if(valid(dr))Object.assign(D,dr);render()}
+function changed(note){LS("draft",dirty()?editable(D):null);if(note)act(note);render()}
+function act(text){LS("activity",[{t:Date.now(),text},...(LS("activity")||[])].slice(0,60))}
+const byId=id=>D.channels.find(c=>c.id===id),color=id=>COL[Math.max(0,D.channels.findIndex(c=>c.id===id))%COL.length],ini=n=>esc([...String(n).replace(/^ال/,"")][0]||"؟");
+const av=(n,c)=>`<i class="av" style="--c:${c};font-style:normal">${ini(n)}</i>`,srcName=id=>D.sources.find(s=>s.id===id)?.name||id,accOf=id=>D.accounts.filter(a=>a.channel===id);
+const pfName=a=>a.platform==="other"?a.label:PF[a.platform];
+
+/* ---------- الشاشات ---------- */
+const row=(o)=>`<${o.href?`a href="${o.href}"`:"button"} class="row" ${o.a?`data-a="${o.a}" data-i="${esc(o.i??"")}"`:""}>${o.pre||""}<span><b>${esc(o.t)}</b>${o.s?`<small>${esc(o.s)}</small>`:""}</span>${o.tag?`<span class="tag ${o.tc||""}" style="flex:none">${esc(o.tag)}</span>`:""}${chev}</${o.href?"a":"button"}>`;
+const sw=(a,i,on,l)=>`<button class="sw" role="switch" aria-checked="${!!on}" aria-label="${esc(l)}" data-a="${a}" data-i="${esc(i)}"></button>`;
+const sec=(t,h)=>`<div class="sec">${t?`<h2>${t}</h2>`:""}${h}</div>`,empty=t=>`<p class="pad mute">${t}</p>`,info=t=>`<p class="pad mute sm">${t}</p>`;
+const task=q=>{const n=Math.max(0,Math.min(6,q.step||0));return `<div class="row"><span><b>${esc(q.title)}</b><small>${esc(byId(q.channel)?.name||"")}${q.source?" · "+esc(q.source):""}</small><div class="steps" role="img" aria-label="المرحلة: ${STEPS[Math.max(0,n-1)]}">${STEPS.map((_,i)=>`<i class="${i<n?"d":""}"></i>`).join("")}</div></span><span class="tag ${n===5?"wait":n===6?"ok":""}" style="flex:none">${n===6?"تم النشر":STEPS[Math.max(0,n-1)]}</span></div>`};
+const actList=n=>{const l=(LS("activity")||[]).slice(0,n);return l.length?l.map(x=>`<div class="row"><span>${esc(x.text)}</span><span class="tag" style="flex:none">${when(x.t)}</span></div>`).join(""):empty("لا يوجد نشاط بعد.")};
+const V={
+ home(){const on=D.channels.filter(c=>c.on),wait=D.queue.filter(q=>q.step===5),todo=[];
+  if(!LS("gkey"))todo.push({t:"أضف مفتاح Gemini",s:"ليبدأ الفريق بالرد عليك. مجاني.",href:"#settings/keys"});
+  if(!D.accounts.length)todo.push({t:"أضف حساباتك",s:"يوتيوب، إنستغرام، تيك توك وغيرها.",href:"#settings/accounts"});
+  if(!LS("read"))todo.push({t:"اقرأ المعلومات المهمة",s:"الحدود المجانية والخصوصية والحقوق.",href:"#settings/info"});
+  return {title:"NA_IMI",logo:1,html:(D.agent==="on"?"":sec("",`<div class="row"><span><b>صنع الفيديو والنشر غير مفعّلين بعد</b><small>الفريق حالياً يخطط ويرتب الصفحات فقط.</small></span></div>`))+
+   sec("",`<div class="nums"><div><b>${on.length}</b><span>صفحات تعمل</span></div><div><b>${on.reduce((n,c)=>n+c.settings.perDay,0)}</b><span>فيديو باليوم</span></div><div><b>${wait.length}</b><span>بانتظار موافقتك</span></div></div><div class="pad" style="grid-template-columns:1fr 1fr;padding-top:0"><button class="btn p" data-a="call">${I(IC.phone)}اتصل بالمدير</button><a class="btn" href="#team">افتح الجروب</a></div>`)+
+   (todo.length?sec("خطوات التجهيز",todo.map(row).join("")):"")+(wait.length?sec("بانتظار موافقتك",wait.map(task).join("")):"")+sec("آخر النشاط",actList(5))}},
+ team(s){const tabs=`<div class="sub"><a href="#team" class="${s?"":"on"}">الجروب</a><a href="#team/members" class="${s?"on":""}">الأعضاء</a></div>`,call=`<button class="ic" data-a="call" aria-label="اتصل بالمدير">${I(IC.phone)}</button>`;
+  if(!s)return {title:"الفريق",chat:1,right:call,html:`<div class="chatw">${tabs}<div id="log" aria-live="polite"></div><form class="comp" id="gForm"><button type="button" class="btn" data-a="discuss">نقاش</button><input id="gTxt" autocomplete="off" aria-label="اكتب للفريق" placeholder="اكتب للفريق"><button class="btn p">إرسال</button></form></div>`};
+  const last=w=>(LS("groupLog")||[]).filter(m=>m.who===w).at(-1),st=(w,on)=>busy===w?["يكتب الآن","ok"]:on?["جاهز",""]:["متوقف",""];
+  return {title:"الفريق",right:call,html:tabs+sec("",`<div class="row">${av("المدير","#1d9bf0")}<span><b>المدير</b><small>${esc(last("boss")?.text.slice(0,70)||"يستلم طلباتك ويوزعها على الفريق")}</small></span><span class="tag ${st("boss",1)[1]}" style="flex:none">${st("boss",1)[0]}</span></div>`+
+   D.channels.map(c=>{const x=st(c.id,c.on);return `<a class="row" href="#pages/${esc(c.id)}">${av(c.worker,color(c.id))}<span><b>${esc(c.worker)}</b><small>مسؤول عن: ${esc(c.name)}</small><small>${esc(last(c.id)?.text.slice(0,70)||"")}</small></span><span class="tag ${x[1]}" style="flex:none">${x[0]}</span></a>`}).join(""))+info("تطلب من المدير، وهو يعطي الأوامر. الأعضاء يعملون عندما يكون التطبيق مفتوحاً.")}},
+ pages(id,s){const c=byId(id);if(!c)return {title:"الصفحات",right:`<button class="ic" data-a="pageNew" aria-label="إضافة صفحة">${I(IC.plus)}</button>`,html:sec("",D.channels.map(c=>`<div class="row ${c.on?"":"off"}"><a href="#pages/${esc(c.id)}" class="row" style="padding:0;flex:1">${av(c.name,color(c.id))}<span><b>${esc(c.name)}</b><small>${esc(c.platforms.map(p=>PF[p]).join("، "))}</small></span></a>${sw("pageOn",c.id,c.on,"تشغيل "+c.name)}</div>`).join(""))+`<div class="pad"><button class="btn full" data-a="pageNew">إضافة صفحة</button></div>`+info(`حتى ${MAX} صفحات. المحتوى تحدده أنت أو تطلبه من المدير.`)};
+  const tab=["topics","video"].includes(s)?s:"",u="#pages/"+esc(c.id),t0=c.topics.find(t=>t.on),q=D.queue.filter(x=>x.channel===c.id),ac=accOf(c.id);
+  const head=`<div class="prof"><div class="t">${av(c.name,color(c.id))}<button class="btn" data-a="pageEdit" data-i="${esc(c.id)}">تعديل</button></div><div><h2>${esc(c.name)}</h2><span class="mute">المسؤول: ${esc(c.worker)}</span></div><p>${esc(c.brief)}</p><p class="mute sm">${ac.length?ac.map(a=>`${esc(pfName(a))}: <bdi>${esc(a.handle)}</bdi>`).join("، "):"لا يوجد حساب مضاف لهذه الصفحة"}</p></div><div class="sub"><a href="${u}" class="${tab?"":"on"}">معاينة</a><a href="${u}/topics" class="${tab==="topics"?"on":""}">المواضيع</a><a href="${u}/video" class="${tab==="video"?"on":""}">الفيديو</a></div>`;
+  const body=tab==="topics"?sec("",c.topics.map((t,i)=>`<div class="row ${t.on?"":"off"}"><button class="g" data-a="topic" data-i="${i}"><b>${esc(t.name)}</b><small>${t.priority==="high"?"أولوية عالية · ":""}${esc(t.sources.map(srcName).join("، ")||"أفكار عامة")}</small></button>${sw("topicOn",i,t.on,"تشغيل "+t.name)}</div>`).join("")||empty("لا توجد مواضيع بعد."))+`<div class="pad"><button class="btn full" data-a="topic" data-i="-1">إضافة موضوع</button></div>`
+   :tab==="video"?`<div class="pad">`+[["صوت المذيع","voice",VOICES],["مدة الفيديو","seconds",[[30,"30 ثانية"],[45,"45 ثانية"],[60,"60 ثانية"]]],["عدد الفيديوهات باليوم","perDay",[[1,"1"],[2,"2"]]]].map(([l,k,o])=>`<div class="fl">${l}<div class="seg" style="color:var(--ink)">${o.map(([v,n])=>`<button data-a="set" data-k="${k}" data-i="${v}" aria-pressed="${c.settings[k]===v}">${n}</button>`).join("")}</div></div>`).join("")+`</div>`+info("لا يُنشر أي فيديو قبل موافقتك.")
+   :`<div class="pad"><div class="frame"><b class="sm">${esc(c.name)}</b><span class="cap">${esc(t0?t0.name:"عنوان الفيديو")}</span><span class="mute sm">${esc(ac[0]?.handle||c.platforms.map(p=>PF[p]).join("، "))}<br>${c.settings.seconds} ثانية</span></div><p class="mute sm" style="text-align:center">مثال لشكل الفيديو، وليس فيديو حقيقياً.</p></div>`+sec("فيديوهات الصفحة",q.map(task).join("")||empty("لا توجد فيديوهات بعد."));
+  return {title:c.name,back:"#pages",html:head+body}},
+ tasks(){const g=(t,f,e)=>{const l=D.queue.filter(f);return sec(t,l.map(task).join("")||empty(e))};return {title:"المهام",html:g("بانتظار موافقتك",q=>q.step===5,"لا يوجد شيء بانتظارك.")+g("قيد العمل",q=>!(q.step>=5),D.agent==="on"?"لا يوجد عمل حالياً.":"صنع الفيديو غير مفعّل بعد. عند تفعيله ستظهر هنا مراحل كل فيديو.")+g("تم النشر",q=>q.step===6,"لم يُنشر شيء بعد.")+sec("سجل النشاط",actList(30))+`<div class="pad"><p class="mute sm">مراحل كل فيديو: ${STEPS.join("، ")}.</p></div>`}},
+ settings(s){const S={accounts:"الحسابات",keys:"المفاتيح",sources:"مصادر الأخبار",info:"معلومات مهمة",data:"البيانات والحفظ"};
+  if(!S[s])return {title:"الإعدادات",html:sec("",row({t:"الحسابات",s:"يوتيوب، إنستغرام، تيك توك وغيرها",href:"#settings/accounts",tag:D.accounts.length||""})+row({t:"المفاتيح",s:"الذكاء الاصطناعي وخدمات الفيديو والنشر",href:"#settings/keys",tag:LS("gkey")?"":"ناقص",tc:"wait"})+row({t:"مصادر الأخبار",s:"المواقع التي يأخذ منها الفريق الأخبار",href:"#settings/sources",tag:D.sources.length})+row({t:"البيانات والحفظ",s:"الحفظ المباشر، النسخ، والحذف",href:"#settings/data"})+row({t:"معلومات مهمة",s:"اقرأها قبل الاستخدام",href:"#settings/info"}))+(deferred?`<div class="pad"><button class="btn p full" data-a="install">تثبيت التطبيق على الشاشة</button></div>`:info("لتثبيت التطبيق: من قائمة Chrome اختر «إضافة إلى الشاشة الرئيسية»."))};
+  const H={
+   accounts:()=>info("أضف حسابك واختر الصفحة التي يتبع لها. إضافة الحساب لا تعطي أحداً صلاحية الدخول إليه، ولا تُكتب كلمة السر هنا أبداً. الربط للنشر التلقائي يتم لاحقاً بتسجيل دخول رسمي.")+sec("",D.accounts.map((a,i)=>row({t:pfName(a),s:`${a.handle} · ${byId(a.channel)?.name||"بدون صفحة"}`,a:"acc",i,tag:"النشر غير مفعّل"})).join("")||empty("لا توجد حسابات بعد."))+`<div class="pad"><button class="btn p full" data-a="acc" data-i="-1">إضافة حساب</button></div>`,
+   keys:()=>{const done=LS("keysDone")||{},K=[["GEMINI_API_KEY","Gemini","كتابة نصوص الفيديو. مجاني بحد يومي.","https://aistudio.google.com/apikey"],["PEXELS_API_KEY","Pexels","مقاطع الفيديو. مجاني.","https://www.pexels.com/api/"],["TELEGRAM_BOT_TOKEN","تيليجرام","يرسل لك الفيديو للموافقة. مجاني.","https://t.me/BotFather"],...(LS("customKeys")||[]).map(k=>[k.name,k.label,k.use,""])];
+     return sec("مفتاح الفريق",row({t:"Gemini",s:"المكالمات والجروب. يُحفظ على هذا الجهاز فقط.",a:"gkey",tag:LS("gkey")?"مضاف":"غير مضاف",tc:LS("gkey")?"ok":"wait"}))+sec("مفاتيح صنع الفيديو والنشر",info("هذه المفاتيح تُحفظ مخفية في GitHub وليس هنا، لأن الفيديو يُصنع هناك. اضغط على أي مفتاح لترى الخطوات.")+K.map(k=>row({t:k[1],s:k[2],a:"ghkey",i:k.join("\u0001"),tag:done[k[0]]?"أضفته":"غير مضاف",tc:done[k[0]]?"ok":""})).join(""))+`<div class="pad"><button class="btn full" data-a="keyNew">إضافة خانة مفتاح</button></div>`+info("استخدم خانة جديدة لأي خدمة نضيفها مستقبلاً. المفتاح الجديد يعمل بعد ربط خدمته بالمشروع.")},
+   sources:()=>info("يأخذ الفريق الأخبار من هذه المواقع فقط. الأفضل المواقع الرسمية.")+sec("",D.sources.map((x,i)=>row({t:x.name,s:x.url.replace(/^https:\/\//,"").split("/")[0],a:"src",i,tag:x.checked?"يعمل":"لم يُفحص",tc:x.checked?"ok":""})).join("")||empty("لا توجد مصادر."))+`<div class="pad"><button class="btn full" data-a="src" data-i="-1">إضافة مصدر</button></div>`,
+   data:()=>sec("الحفظ المباشر",info("بدون هذا المفتاح تحفظ بالنسخ واللصق. معه يصبح الحفظ بضغطة واحدة.")+row({t:"مفتاح GitHub",s:"اختياري. يُحفظ على هذا الجهاز فقط.",a:"ghtok",tag:LS("ghtoken")?"مضاف":"غير مضاف",tc:LS("ghtoken")?"ok":""}))+sec("بياناتك",row({t:"نسخ كل الإعدادات",s:"الصفحات والمواضيع والحسابات، بدون المفاتيح",a:"export"})+`<div class="pad"><button class="btn bad full" data-a="wipeChat">حذف محادثات الفريق</button><button class="btn bad full" data-a="wipeAll">حذف كل شيء من هذا الجهاز</button></div>`)+info("الصفحات والمواضيع وأسماء الحسابات تُحفظ في ملف عام على GitHub، ويمكن لأي شخص رؤيتها. المفاتيح والمحادثات تبقى على جهازك."),
+   info:()=>[["التكلفة",["التطبيق مجاني. استخدم مفاتيح بدون بطاقة دفع حتى لا تُحاسب.","للخدمات المجانية حد يومي. كل رسالة من أي عضو تُحسب، والنقاش الواحد حوالي 4 رسائل."]],["الخصوصية",["ما تقوله أو تكتبه للفريق يُرسل إلى Google، وتحويل صوتك إلى نص يتم عبر المتصفح.","لا تذكر كلمات سر أو معلومات شخصية."]],["الأخبار",["لا يوجد ذكاء اصطناعي دقيق 100%. راجع كل فيديو قبل الموافقة.","الفريق في المحادثة لا يرى أخبار اليوم."]],["الحقوق",["نستخدم فقط مقاطع مسموحة مثل Pexels، ونذكر مصدر الخبر.","لا تستخدم مقاطع أو موسيقى من حسابات أخرى."]],["النشر",["لا يُنشر شيء بدون موافقتك.","إنستغرام يحتاج حساباً احترافياً (Creator أو Business)، وهو مجاني.","قد تنزل فيديوهات يوتيوب «خاصة» في البداية حتى تراجع Google المشروع."]],["الاستمرارية",["التطبيق على حسابك في GitHub ولا يحتاج اشتراك Claude.","لا تحذف المستودع أو فروعه، حتى التي فيها اسم claude."]]].map(([t,l])=>sec(t,`<div class="pad"><ul class="t">${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`)).join("")+(LS("read")?"":`<div class="pad"><button class="btn p full" data-a="read">قرأتها</button></div>`)};
+  return {title:S[s],back:"#settings",html:H[s]()}}
+};
+const TABS=[["home","الرئيسية"],["team","الفريق"],["pages","الصفحات"],["tasks","المهام"],["settings","الإعدادات"]];
+let deferred=null,shown="";
+function render(){if(!D)return;const f=document.activeElement?.dataset||{},key=view.join("/"),r=(V[view[0]]||V.home)(...view.slice(1));
+  $("tabs").firstElementChild.innerHTML=TABS.map(([k,n])=>`<a href="#${k}" class="${k===view[0]?"on":""}" ${k===view[0]?'aria-current="page"':""}>${I(IC[k])}${n}</a>`).join("");
+  $("top").innerHTML=(r.back?`<a class="ic" href="${r.back}" style="color:inherit" aria-label="رجوع">${I(IC.back)}</a>`:r.logo?'<img src="icons/icon-192.png" alt="">':"")+`<h1>${esc(r.title)}</h1>${r.right||""}`;
+  document.body.classList.toggle("dirty",dirty());document.body.classList.toggle("chat",!!r.chat);
+  if(!(r.chat&&shown===key))$("v").innerHTML=r.html; // الجروب ما بينرسم من جديد حتى ما يضيع اللي عم تكتبه
+  if(r.chat)renderLog();if(shown!==key){scrollTo(0,0);shown=key}
+  else if(f.a)[...document.querySelectorAll(`[data-a="${f.a}"]`)].find(x=>x.dataset.i===f.i&&x.dataset.k===f.k)?.focus({preventScroll:true})}
+function route(){view=(location.hash.slice(1)||"home").split("/").map(decodeURIComponent);if(!V[view[0]])view=["home"];closeSheet();render()}
+addEventListener("hashchange",route);
+
+/* ---------- النوافذ ---------- */
+let onOk=null;
+function sheet(title,html,ok){onOk=ok;$("sheet").innerHTML=`<div class="h"><h2>${title}</h2><button class="ic" data-a="close" aria-label="إغلاق">${I(IC.x)}</button></div>${html}`;$("sheet").classList.add("on");$("scrim").classList.add("on");$("sheet").scrollTop=0}
+function closeSheet(){$("sheet").classList.remove("on");$("scrim").classList.remove("on");onOk=null}
+$("scrim").onclick=closeSheet;
+const inp=(id,l,v,ph="",x="")=>`<label>${l}<input id="${id}" value="${esc(v)}" placeholder="${esc(ph)}" ${x}></label>`;
+const pick=(id,l,o,val,one)=>`<div class="fl">${l}<div class="seg" id="${id}" style="color:var(--ink)">${o.map(([k,n])=>`<button data-a="pick" data-one="${one?1:""}" data-i="${esc(k)}" aria-pressed="${val.includes(k)}">${esc(n)}</button>`).join("")}</div></div>`;
+const got=id=>[...$(id).querySelectorAll("[aria-pressed=true]")].map(x=>x.dataset.i),val=id=>$(id).value.trim();
+const okb=t=>`<button class="btn p full" data-a="ok">${t}</button>`,del=(a,i,t)=>`<button class="btn bad full" data-a="${a}" data-i="${esc(i)}">${t}</button>`;
+const twice=b=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent="اضغط مرة ثانية للتأكيد";return false};
+const newPage=v=>({id:"c"+Date.now().toString(36)+D.channels.length,on:true,settings:{perDay:1,voice:VOICES[0][0],seconds:45},topics:[],...v});
+function pageForm(c){const n=!c;c=c||{name:"",worker:"",brief:"",platforms:["youtube"]};
+  sheet(n?"صفحة جديدة":"تعديل الصفحة",inp("pN","اسم الصفحة",c.name,"مثال: أخبار التقنية",'maxlength="50"')+`<label>المحتوى<textarea id="pB" maxlength="400" placeholder="اكتب نوع المحتوى والأسلوب الذي تريده">${esc(c.brief)}</textarea></label>`+inp("pW","اسم المسؤول من الفريق",c.worker,"مثال: محرر التقنية",'maxlength="30"')+pick("pP","أماكن النشر",Object.entries(PF),c.platforms)+okb(n?"إضافة":"تم")+(!n&&D.channels.length>1?del("pageDel",c.id,"حذف الصفحة"):""),()=>{
+   const v={name:val("pN"),worker:val("pW"),brief:val("pB"),platforms:got("pP")};if(!v.name||!v.worker||!v.brief)return"أكمل الاسم والمحتوى والمسؤول";if(!v.platforms.length)return"اختر مكان النشر";
+   if(D.channels.some(x=>x!==c&&x.worker===v.worker))return"يوجد عضو بنفس الاسم";
+   if(n){const p=newPage(v);D.channels.push(p);closeSheet();changed("أُضيفت صفحة: "+v.name);location.hash="#pages/"+p.id}else{Object.assign(c,v);closeSheet();changed("عُدّلت صفحة: "+v.name)}})}
+const secretsURL=`https://github.com/${REPO}/settings/secrets/actions/new`;
+const A={
+ close:closeSheet,call:()=>withKey(startCall),discuss:()=>withKey(()=>round("",true)),
+ ok(){const e=onOk?.();if(typeof e==="string")toast(e)},
+ pick(b){if(b.dataset.one)b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));else b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");if(b.parentNode.id==="aP")$("aLw").hidden=got("aP")[0]!=="other"},
+ pageOn(b){const c=byId(b.dataset.i);c.on=!c.on;changed((c.on?"شُغّلت صفحة: ":"أُوقفت صفحة: ")+c.name)},
+ pageNew(){D.channels.length>=MAX?toast(`الحد ${MAX} صفحات`):pageForm()},pageEdit:b=>pageForm(byId(b.dataset.i)),
+ pageDel(b){if(!twice(b))return;const c=byId(b.dataset.i);D.channels=D.channels.filter(x=>x!==c);D.accounts.forEach(a=>{if(a.channel===c.id)a.channel=""});closeSheet();changed("حُذفت صفحة: "+c.name);location.hash="#pages"},
+ set(b){const v=b.dataset.i;byId(view[1]).settings[b.dataset.k]=b.dataset.k==="voice"?v:+v;changed()},
+ topicOn(b){const t=byId(view[1]).topics[+b.dataset.i];t.on=!t.on;changed()},
+ topic(b){const c=byId(view[1]),i=+b.dataset.i,t=i<0?{name:"",keywords:[],sources:[],priority:"normal"}:c.topics[i];
+  sheet(i<0?"موضوع جديد":"تعديل الموضوع",inp("tN","اسم الموضوع",t.name,"مثال: أدوات للطلاب",'maxlength="40"')+inp("tK","كلمات البحث، بينها فاصلة",t.keywords.join("، "),"AI, study")+pick("tP","الأولوية",[["normal","عادية"],["high","عالية"]],[t.priority],1)+pick("tS","المصادر (اتركها فارغة إذا لم يكن أخباراً)",D.sources.map(x=>[x.id,x.name]),t.sources)+okb(i<0?"إضافة":"تم")+(i<0?"":del("topicDel",i,"حذف الموضوع")),()=>{
+   const v={name:val("tN"),keywords:val("tK").split(/[,،]/).map(x=>x.trim()).filter(Boolean),priority:got("tP")[0],sources:got("tS")};if(!v.name)return"اكتب اسم الموضوع";
+   if(i<0)c.topics.push({id:"t"+Date.now().toString(36),on:true,...v});else Object.assign(t,v);closeSheet();changed()})},
+ topicDel(b){if(!twice(b))return;byId(view[1]).topics.splice(+b.dataset.i,1);closeSheet();changed()},
+ acc(b){const i=+b.dataset.i,a=i<0?{platform:"youtube",label:"",handle:"",channel:D.channels[0].id}:D.accounts[i];
+  sheet(i<0?"إضافة حساب":"تعديل الحساب",pick("aP","المنصة",[...Object.entries(PF),["other","منصة أخرى"]],[a.platform],1)+`<div id="aLw" ${a.platform==="other"?"":"hidden"}>${inp("aL","اسم المنصة",a.label||"","",'maxlength="30"')}</div>`+inp("aH","اسم الحساب أو رابطه",a.handle,"@name",'dir="ltr" maxlength="120" autocomplete="off"')+pick("aC","يتبع للصفحة",D.channels.map(c=>[c.id,c.name]),[a.channel],1)+`<p class="mute sm">اسم الحساب يُحفظ في ملف عام. لا تكتب كلمة السر.</p>`+okb(i<0?"إضافة":"تم")+(i<0?"":del("accDel",i,"حذف الحساب من التطبيق")),()=>{
+   const v={platform:got("aP")[0],label:val("aL"),handle:val("aH"),channel:got("aC")[0]||""};if(!v.handle)return"اكتب اسم الحساب";if(v.platform==="other"&&!v.label)return"اكتب اسم المنصة";
+   if(i<0)D.accounts.push(v);else Object.assign(a,v);const c=byId(v.channel);if(c&&PF[v.platform]&&!c.platforms.includes(v.platform))c.platforms.push(v.platform);closeSheet();changed("حُفظ حساب "+pfName(v))})},
+ accDel(b){if(!twice(b))return;D.accounts.splice(+b.dataset.i,1);closeSheet();changed()},
+ src(b){const i=+b.dataset.i,x=i<0?{name:"",url:""}:D.sources[i];sheet(i<0?"مصدر جديد":"تعديل المصدر",inp("sN","الاسم",x.name,"OpenAI",'maxlength="40"')+inp("sU","رابط RSS",x.url,"https://…/rss.xml",'dir="ltr" inputmode="url"')+okb(i<0?"إضافة":"تم")+(i<0?"":del("srcDel",i,"حذف المصدر")),()=>{
+   const n=val("sN"),u=val("sU");if(!n)return"اكتب اسم المصدر";try{if(new URL(u).protocol!=="https:")throw 0}catch{return"الرابط يجب أن يبدأ بـ https://"}
+   if(i<0)D.sources.push({id:"s"+Date.now().toString(36),name:n,url:u,checked:false});else{if(x.url!==u)x.checked=false;x.name=n;x.url=u}closeSheet();changed()})},
+ srcDel(b){if(!twice(b))return;const [x]=D.sources.splice(+b.dataset.i,1);D.channels.forEach(c=>c.topics.forEach(t=>t.sources=t.sources.filter(k=>k!==x.id)));closeSheet();changed()},
+ gkey:()=>keySheet(()=>render()),
+ gkeyDel(b){if(!twice(b))return;LS("gkey",null);LS("gmodel",null);closeSheet();render()},
+ ghkey(b){const [n,l,u,url]=b.dataset.i.split("\u0001"),d=LS("keysDone")||{},own=(LS("customKeys")||[]).some(k=>k.name===n);
+  sheet(esc(l),`<p>${esc(u)}</p><ol>${url?`<li><a href="${esc(url)}" target="_blank" rel="noopener">احصل على المفتاح</a>.</li>`:""}<li>انسخ هذا الاسم: <bdi><b>${esc(n)}</b></bdi></li><li>افتح GitHub، والصق الاسم في خانة Name والمفتاح في خانة Secret.</li></ol><button class="btn full" data-a="cp" data-i="${esc(n)}">نسخ الاسم</button><a class="btn full" href="${secretsURL}" target="_blank" rel="noopener">فتح GitHub</a>`+okb(d[n]?"إلغاء علامة الإضافة":"أضفته")+(own?del("keyDel",n,"حذف الخانة"):""),()=>{d[n]?delete d[n]:d[n]=1;LS("keysDone",d);closeSheet();render()})},
+ cp:b=>copy(b.dataset.i),
+ keyNew(){sheet("خانة مفتاح جديدة",inp("kL","اسم الخدمة","","مثال: ElevenLabs",'maxlength="40"')+inp("kU","فائدته","","مثال: صوت أفضل",'maxlength="80"')+inp("kN","اسم المفتاح بالإنكليزي","","ELEVENLABS_API_KEY",'dir="ltr" maxlength="60" autocapitalize="characters"')+`<p class="mute sm">لا تكتب المفتاح نفسه هنا. بعد الإضافة اضغط على الخانة لترى أين تضعه.</p>`+okb("إضافة"),()=>{
+   const l=val("kL"),u=val("kU"),n=val("kN").toUpperCase(),c=LS("customKeys")||[];if(!l)return"اكتب اسم الخدمة";if(!/^[A-Z][A-Z0-9_]{2,59}$/.test(n)||n.startsWith("GITHUB_"))return"اسم المفتاح: أحرف إنكليزية وأرقام و _ فقط";
+   if(["GEMINI_API_KEY","PEXELS_API_KEY","TELEGRAM_BOT_TOKEN"].includes(n)||c.some(k=>k.name===n))return"هذه الخانة موجودة";LS("customKeys",[...c,{label:l,use:u||"خدمة إضافية",name:n}]);closeSheet();render()})},
+ keyDel(b){if(!twice(b))return;LS("customKeys",(LS("customKeys")||[]).filter(k=>k.name!==b.dataset.i));closeSheet();render()},
+ ghtok(){sheet("الحفظ المباشر",`<ol><li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة المفاتيح في GitHub</a>.</li><li>اختر Only select repositories ثم NA_IMI_C.</li><li>من Permissions اختر Contents: Read and write فقط، وحدد مدة انتهاء.</li></ol>`+inp("gt","المفتاح","","",'type="password" dir="ltr" autocomplete="off"')+`<p class="mute sm">من يملك هذا المفتاح يستطيع تعديل ملفات المشروع. لا تضفه على جهاز ليس لك.</p>`+okb("حفظ")+(LS("ghtoken")?del("ghtokDel","","حذف المفتاح"):""),()=>{const t=val("gt");if(t.length<20)return"المفتاح غير مكتمل";LS("ghtoken",t);closeSheet();render()})},
+ ghtokDel(b){if(!twice(b))return;LS("ghtoken",null);closeSheet();render()},
+ export:()=>copy(JSON.stringify(D,null,2)+"\n","تم نسخ الإعدادات"),
+ wipeChat(b){if(!twice(b))return;["groupLog","agentMem","activity"].forEach(k=>LS(k,null));render();toast("تم الحذف")},
+ wipeAll(b){if(!twice(b))return;["groupLog","agentMem","activity","gkey","gmodel","ghtoken","draft","savedCfg","customKeys","keysDone","read","newsDraft","posted","theme"].forEach(k=>LS(k,null));D=clone(BASE);render();toast("تم الحذف")},
+ read(){LS("read",1);location.hash="#home"},
+ undo(){D=clone(BASE);changed();if(view[0]==="pages"&&view[1]&&!byId(view[1]))location.hash="#pages"},
+ save(b){if(LS("ghtoken"))return saveGH(b);sheet("حفظ التعديلات",`<ol><li>اضغط «نسخ الإعدادات».</li><li>افتح الملف على GitHub وامسح كل ما فيه.</li><li>الصق، ثم اضغط Commit changes.</li></ol><button class="btn p full" data-a="export">نسخ الإعدادات</button><a class="btn full" href="https://github.com/${REPO}/edit/${BRANCH}/${FILE}" target="_blank" rel="noopener">فتح الملف على GitHub</a><button class="btn full" data-a="ghtok">تفعيل الحفظ بضغطة واحدة</button>`)},
+ async install(){if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;render()}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&A[b.dataset.a]){if(b.tagName!=="A")e.preventDefault();A[b.dataset.a](b)}});
+async function saveGH(b){b.disabled=true;const u=`https://api.github.com/repos/${REPO}/contents/${FILE}`,H={authorization:"Bearer "+LS("ghtoken"),accept:"application/vnd.github+json"};
+  try{const g=await fetch(`${u}?ref=${encodeURIComponent(BRANCH)}`,{headers:H,cache:"no-store"});if(!g.ok)throw g.status;const f=await g.json(),mine=clone(editable(D));
+    const remote=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,"")),c=>c.charCodeAt(0)))),bytes=new TextEncoder().encode(JSON.stringify({...remote,...mine},null,2)+"\n");let bin="";bytes.forEach(x=>bin+=String.fromCharCode(x));
+    const p=await fetch(u,{method:"PUT",headers:{...H,"content-type":"application/json"},body:JSON.stringify({message:"Update pages from the app",content:btoa(bin),sha:f.sha,branch:BRANCH})});if(!p.ok)throw p.status;
+    LS("savedCfg",{t:Date.now(),d:mine});Object.assign(BASE,clone(mine));changed("حُفظت التعديلات");toast("تم الحفظ")}
+  catch(c){toast(c===401||c===403||c===404?"GitHub رفض المفتاح. راجعه من الإعدادات.":c===409?"الملف تغيّر. اضغط حفظ مرة ثانية.":"لم يتم الحفظ. تأكد من الإنترنت.")}b.disabled=false}
+
+/* ---------- Gemini: مفتاح المستخدم، من المتصفح مباشرة ---------- */
+const GAPI="https://generativelanguage.googleapis.com/v1beta/",SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function keySheet(then){sheet("مفتاح Gemini",`<p>الفريق يعمل بـ Gemini من Google. تحتاج مفتاحاً مجانياً مرة واحدة.</p><a class="btn full" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">احصل على مفتاح مجاني</a>`+inp("gk","الصق المفتاح هنا","","",'type="password" dir="ltr" autocomplete="off"')+`<p class="mute sm">يبقى على جهازك ويُرسل إلى Google فقط. استخدم مفتاحاً بدون دفع، ولا تذكر معلومات خاصة في المحادثة.</p>`+okb("حفظ")+(LS("gkey")?del("gkeyDel","","حذف المفتاح"):""),()=>{const k=val("gk");if(k.length<20)return"المفتاح غير مكتمل";LS("gkey",k);LS("gmodel",null);MODELS=null;closeSheet();render();then()})}
+const withKey=f=>{if(!D)return;LS("gkey")?f():keySheet(f)};
+async function api(path,body){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
+  try{const x=await fetch(GAPI+path,{method:body?"POST":"GET",cache:"no-store",signal:ctl.signal,headers:{"x-goog-api-key":LS("gkey"),...(body?{"content-type":"application/json"}:{})},body:body&&JSON.stringify(body)}),j=await x.json().catch(()=>({}));
+    if(!x.ok)throw Object.assign(new Error(j.error?.message||"HTTP "+x.status),{code:x.status});return j}finally{clearTimeout(t)}}
+let MODELS=null; // أسماء النماذج بتتغير، فمنسأل Google شو المتاح ومنجرب الأحدث أول
+async function gen(contents,sys,tools){if(!MODELS){const ver=n=>parseFloat(n.match(/gemini-([\d.]+)/)[1]),l=((await api("models?pageSize=200")).models||[]).filter(m=>m.supportedGenerationMethods?.includes("generateContent")).map(m=>m.name.replace("models/","")).filter(n=>/^gemini-[\d.]+-flash(-lite)?$/.test(n)).sort((a,b)=>ver(b)-ver(a)||a.length-b.length),s=LS("gmodel");
+    if(!l.length)throw new Error("no model");MODELS=[...new Set([...(l.includes(s)?[s]:[]),...l])].slice(0,4)}
+  let err;for(const m of [...MODELS]){try{const j=await api(`models/${m}:generateContent`,{systemInstruction:{parts:[{text:sys}]},contents,...(tools?{tools:TOOLS}:{})});MODELS=[m,...MODELS.filter(x=>x!==m)];LS("gmodel",m);return j}
+    catch(e){err=e;if(![403,404,429,500,503].includes(e.code))throw e}}throw err}
+// دور كامل: رد + تنفيذ الأوامر المطلوبة
+async function turn(h,sys,tools,alive=()=>true){let out="";for(let i=0;i<5;i++){const m=(await gen(h,sys,tools)).candidates?.[0]?.content;if(!alive())return null;if(!m?.parts)throw new Error("empty");
+    h.push(m); // كما هو: فيه توقيعات لازم ترجع لـ Gemini
+    out=m.parts.filter(x=>x.text&&!x.thought).map(x=>x.text).join(" ").trim();const f=m.parts.filter(x=>x.functionCall);if(!f.length||!tools)break;
+    h.push({role:"user",parts:f.map(x=>({functionResponse:{...(x.functionCall.id?{id:x.functionCall.id}:{}),name:x.functionCall.name,response:runTool(x.functionCall.name,x.functionCall.args)}}))})}return out}
+const errText=e=>e.code===429?"انتهى الحد المجاني حالياً. حاول لاحقاً.":[400,401,403].includes(e.code)?"Google رفض المفتاح. راجعه من الإعدادات.":navigator.onLine===false?"لا يوجد إنترنت.":"تعذر الوصول إلى Gemini. حاول مرة ثانية.";
+const CHP={type:"STRING",description:"page id"},STR={type:"STRING"},BOOL={type:"BOOLEAN"},PFS={type:"ARRAY",items:{type:"STRING",enum:Object.keys(PF)}},fn=(name,description,properties,required)=>({name,description,parameters:{type:"OBJECT",properties,required}});
+const TOOLS=[{functionDeclarations:[
+ fn("add_page","Add a new page with its own new team member. Content can be anything the user wants",{name:STR,worker:{type:"STRING",description:"unique Arabic member name"},brief:{type:"STRING",description:"Arabic description of content and style"},platforms:PFS},["name","worker","brief","platforms"]),
+ fn("set_page","Change a page: start or stop it, rename it, change its content or platforms",{page:CHP,on:BOOL,name:STR,brief:STR,platforms:PFS},["page"]),
+ fn("set_topic","Turn a topic on or off, or change its priority",{page:CHP,id:{type:"STRING",description:"topic id"},on:BOOL,priority:{type:"STRING",enum:["normal","high"]}},["page","id"]),
+ fn("add_topic","Add a topic to a page",{page:CHP,name:STR,keywords:{type:"ARRAY",items:STR},sources:{type:"ARRAY",items:STR,description:"source ids; empty when not news"}},["page","name","keywords"]),
+ fn("set_video","Change a page's video settings",{page:CHP,perDay:{type:"INTEGER"},seconds:{type:"INTEGER"},voice:{type:"STRING",enum:VOICES.map(v=>v[0])}},["page"])]}];
+let touched=new Set();
+function runTool(n,a={}){const tx=(x,m)=>String(x||"").trim().slice(0,m),pf=x=>[...new Set(x||[])].filter(k=>PF[k]);let c,what="";
+  if(n==="add_page"){const v={name:tx(a.name,50),worker:tx(a.worker,30),brief:tx(a.brief,400),platforms:pf(a.platforms)};if(!v.name||!v.worker||!v.brief||!v.platforms.length)return{error:"name, worker, brief and a valid platform are required"};if(D.channels.length>=MAX)return{error:"max pages reached"};if(D.channels.some(x=>x.worker===v.worker))return{error:"worker name already used"};
+    c=newPage(v);D.channels.push(c);what="إضافة صفحة "+v.name}
+  else{c=byId(a.page);if(!c)return{error:"no such page id"};
+   if(n==="set_page"){if(typeof a.on==="boolean")c.on=a.on;if(tx(a.name,50))c.name=tx(a.name,50);if(tx(a.brief,400))c.brief=tx(a.brief,400);if(pf(a.platforms).length)c.platforms=pf(a.platforms);what="تعديل صفحة "+c.name}
+   else if(n==="set_topic"){const t=c.topics.find(x=>x.id===a.id);if(!t)return{error:"no such topic id in this page"};if(typeof a.on==="boolean")t.on=a.on;if(["normal","high"].includes(a.priority))t.priority=a.priority;what=`${t.on?"تشغيل":"إيقاف"} موضوع ${t.name}`}
+   else if(n==="add_topic"){const name=tx(a.name,40);if(!name)return{error:"name is required"};c.topics.push({id:"t"+Date.now().toString(36)+c.topics.length,name,on:true,priority:"normal",keywords:(a.keywords||[]).map(String).slice(0,12),sources:[...new Set(a.sources||[])].filter(k=>D.sources.some(x=>x.id===k))});what="إضافة موضوع "+name}
+   else if(n==="set_video"){const s={...c.settings};if(a.perDay!=null){if(![1,2].includes(a.perDay))return{error:"perDay must be 1 or 2"};s.perDay=a.perDay}if(a.seconds!=null){if(![30,45,60].includes(a.seconds))return{error:"seconds must be 30, 45 or 60"};s.seconds=a.seconds}if(a.voice){if(!VOICES.some(v=>v[0]===a.voice))return{error:"unknown voice"};s.voice=a.voice}c.settings=s;what="تعديل إعدادات الفيديو"}
+   else return{error:"unknown tool"}}
+  const line=`طلب المدير من ${c.worker}: ${what}`;touched.add(c.id);say("sys",line);gAdd("sys",line);changed(line);return{ok:true,page:c.id,note:"Changed on this device only. The user must press حفظ to save it."}}
+const state4AI=()=>JSON.stringify({pages:D.channels.map(c=>({...c,topics:c.topics.map(({id,name,on,priority})=>({id,name,on,priority}))})),accounts:D.accounts.map(a=>({platform:pfName(a),page:a.channel})),sources:D.sources.map(({id,name})=>({id,name})),videos:D.queue});
+const bossSys=x=>`أنت مدير فريق NA_IMI. صاحب المشروع يتحدث معك أنت فقط، وأنت توزع العمل على أعضاء الفريق. تكلم بلهجة شامية بسيطة وواضحة، من جملة إلى ثلاث جمل، بلا رموز ولا قوائم ولا روابط.
+المشروع: صفحات فيديو قصير بالعربية على منصات التواصل. محتوى كل صفحة حر، يحدده صاحب المشروع معك ويغيره متى أراد (brief). كل صفحة لها مسؤول (worker). الأخبار من المصادر المسجلة فقط، وكل فيديو ينتظر موافقته قبل النشر.
+تعدّل بالأدوات فقط. لا تقل إنك نفذت شيئاً إلا إذا رجعت الأداة ok، وبعد التعديل ذكّره بزر الحفظ. اسأله فقط إذا كان الطلب غير واضح. لا تحذف: قل له أن يحذف من التطبيق.
+ليس لديك إنترنت ولا أخبار اليوم ولا أرقام مشاهدات، فلا تخترعها. ${D.agent==="on"?"":"صنع الفيديو والنشر غير مفعّلين بعد، فلا تعد بفيديو."}
+الوضع الحالي: ${state4AI()}
+${x}`;
+
+/* ---------- الجروب: كل عضو طلب مستقل بشخصيته ---------- */
+let busy="";
+const nameOf=w=>w==="me"?"أنت":w==="boss"?"المدير":byId(w)?.worker||"عضو سابق";
+function gAdd(who,text){LS("groupLog",[...(LS("groupLog")||[]),{who,text:String(text).slice(0,900),t:Date.now()}].slice(-100));renderLog()}
+function renderLog(){const el=$("log");if(!el||!D)return;const l=LS("groupLog")||[];
+  el.innerHTML=(l.map(m=>m.who==="sys"?`<div class="note">${esc(m.text)}</div>`:`<div class="m">${av(nameOf(m.who),m.who==="me"?"#536471":m.who==="boss"?"#1d9bf0":color(m.who))}<div><div class="n">${esc(nameOf(m.who))} <small>${when(m.t)}</small></div><p>${esc(m.text)}</p></div></div>`).join("")||`<p class="mute">هنا ترى كلام الفريق مع بعضه وتشارك فيه. اكتب طلبك، أو اضغط «نقاش» ليتناقشوا بأفكار الفيديوهات القادمة.</p>`)+(busy?`<div class="note">${esc(nameOf(busy))} يكتب الآن…</div>`:"");el.scrollTop=1e7}
+async function member(who,sys,tools){busy=who;renderLog();const hist=(LS("groupLog")||[]).slice(-24).map(m=>(m.who==="sys"?"(إشعار)":m.who==="me"?"صاحب المشروع":nameOf(m.who))+": "+m.text).join("\n");
+  const out=await turn([{role:"user",parts:[{text:`محادثة الجروب:\n${hist}\n\nاكتب رسالتك التالية فقط، بدون اسمك في أولها.`}]}],sys,tools);if(out)gAdd(who,out);return out||""}
+const workSys=c=>`أنت ${c.worker}، عضو في فريق NA_IMI ومسؤول عن صفحة «${c.name}». محتواها: ${c.brief}
+تكتب في جروب الفريق بلهجة شامية بسيطة، رسالة واحدة قصيرة. قدّم أفكاراً عملية لصفحتك أو اعتراضاً مفيداً. لا تغيّر إعدادات: اقترح والمدير يقرر.
+ليس لديك إنترنت ولا أخبار اليوم ولا أرقام، فلا تخترعها، ولا تقل إنك صنعت أو نشرت فيديو.${D.agent==="on"?"":" صنع الفيديو غير مفعّل بعد."}
+صفحتك: ${JSON.stringify({settings:c.settings,topics:c.topics.map(({name,on,priority})=>({name,on,priority}))})}`;
+async function round(txt,discuss){if(busy)return;if(txt)gAdd("me",txt);touched=new Set();
+  try{const o=await member("boss",bossSys(discuss?"أنت الآن في جروب مكتوب. افتح نقاشاً عن أفكار الفيديوهات القادمة، واذكر أسماء كل الأعضاء.":"أنت الآن في جروب مكتوب. رد على آخر رسالة من صاحب المشروع. إذا احتجت رد عضو، اذكر اسمه كما هو مكتوب."),!discuss),said=(txt||"")+" "+o;
+    const team=D.channels.filter(c=>(c.on||touched.has(c.id))&&(discuss||touched.has(c.id)||said.includes(c.worker))).slice(0,3);
+    for(const c of team)await member(c.id,workSys(c),false);
+    if(discuss&&team.length)await member("boss",bossSys("أنت الآن في جروب مكتوب. لخّص النقاش لصاحب المشروع بجملتين، واسأله سؤالاً واحداً ليقرر."),false)}
+  catch(e){gAdd("sys",errText(e))}busy="";renderLog();if(view[0]==="team")render()}
+document.addEventListener("submit",e=>{if(e.target.id!=="gForm")return;e.preventDefault();const v=val("gTxt");if(!v||busy)return;withKey(()=>{if($("gTxt"))$("gTxt").value="";round(v,false)})});
+
+/* ---------- المكالمة ---------- */
+let C=null;$("cMic").innerHTML=I(IC.mic);$("cEnd").innerHTML=I(IC.phone);
+function say(who,t){if(!C)return;const p=document.createElement("p");p.className=who;p.textContent=t;$("cLog").append(p);$("cLog").scrollTop=1e7}
+const CST={listen:"يسمعك",think:"يفكر",speak:"يتكلم",idle:"المايك متوقف"};
+function state(s){$("call").dataset.s=s;$("cState").textContent=CST[s]}
+const hush=()=>window.speechSynthesis?.cancel();
+async function ask(txt){const c=C;if(!c||c.busy||!txt.trim())return;c.busy=true;stopMic();hush();say("me",txt);state("think");const mark=c.h.length;c.h.push({role:"user",parts:[{text:txt}]});let out;
+  try{out=await turn(c.h,bossSys("أنت الآن في مكالمة صوتية، وكلامك يُقرأ بصوت."),true,()=>C===c);if(C!==c)return;out=out||"تمام.";LS("agentMem",[...(LS("agentMem")||[]),{u:txt,a:out}].slice(-12))}
+  catch(e){if(C!==c)return;c.h.length=mark;out=errText(e)}c.busy=false;say("ai",out);speak(out)}
+function speak(t){const c=C;if(!c)return;const S=window.speechSynthesis;let fin=false;const done=()=>{if(fin||C!==c)return;fin=true;clearTimeout(c.st);if(!c.busy)listen()};if(!S){done();return}
+  state("speak");const u=new SpeechSynthesisUtterance(t);u.lang="ar";const v=S.getVoices().find(v=>/^ar/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}u.onend=u.onerror=done;c.u=u;c.st=setTimeout(done,3000+t.length*130);S.speak(u)}
+function stopMic(){const r=C?.r;if(r){C.r=null;r.onend=r.onresult=r.onerror=null;try{r.abort()}catch{}}}
+function listen(){const c=C;if(!c)return;stopMic();if(c.mute||!SR){state("idle");return}const r=c.r=new SR();let txt="",err="";r.lang="ar-SY";r.interimResults=true;state("listen");
+  r.onresult=e=>{txt=[...e.results].map(x=>x[0].transcript).join(" ")};r.onerror=e=>{err=e.error};
+  r.onend=()=>{if(C!==c||c.r!==r)return;c.r=null;if(txt.trim()){c.quiet=0;ask(txt)}else if(err==="not-allowed"||err==="service-not-allowed"){mute(true);say("sys","المايك غير مسموح. اسمح به من إعدادات المتصفح، أو اكتب.")}
+    else if(++c.quiet>=4){mute(true);say("sys","توقف المايك لعدم وجود صوت. اضغط زر المايك للمتابعة.")}else setTimeout(()=>C===c&&!c.busy&&!c.r&&listen(),350)};try{r.start()}catch{mute(true)}}
+function mute(m){if(!C)return;C.mute=m;C.quiet=0;$("cMic").setAttribute("aria-pressed",m);if(m){stopMic();if(!C.busy)state("idle")}else if(!C.busy){hush();listen()}}
+function startCall(){C={h:(LS("agentMem")||[]).flatMap(x=>[{role:"user",parts:[{text:x.u}]},{role:"model",parts:[{text:x.a}]}]),quiet:0,mute:false,busy:false,t0:Date.now()};$("cLog").innerHTML="";$("cMic").setAttribute("aria-pressed","false");$("cTime").textContent="0:00";$("call").classList.add("on");
+  C.tm=setInterval(()=>{const s=Math.floor((Date.now()-C.t0)/1000);$("cTime").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`},500);act("مكالمة مع المدير");
+  if(!SR)say("sys","المتصفح لا يدعم المايك. افتح التطبيق من Chrome، أو اكتب.");const hi="أهلاً، كيف بقدر ساعدك؟";say("ai",hi);speak(hi)}
+function endCall(){if(!C)return;stopMic();clearInterval(C.tm);clearTimeout(C.st);C=null;hush();$("call").classList.remove("on");render()}
+$("cEnd").onclick=endCall;$("cMic").onclick=()=>mute(!C?.mute);$("cForm").onsubmit=e=>{e.preventDefault();const v=val("cTxt");if(!C||C.busy||!v)return;$("cTxt").value="";ask(v)};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)endCall()});
+addEventListener("keydown",e=>{if(e.key==="Escape")C?endCall():closeSheet()});
+
+/* ---------- البداية ---------- */
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(view[0]==="settings")render()});
+addEventListener("appinstalled",()=>{deferred=null;render()});
+if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+route();
+fetch("data/topics.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(load).catch(()=>{$("v").innerHTML='<p class="pad">تعذر تحميل البيانات. تأكد من الإنترنت وافتح التطبيق مرة ثانية.</p>'});
+}
+</script>
+</body>
+</html>
