@@ -1,0 +1,30 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.naimi.app"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.naimi.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // نسخة احتياطية من صفحات التطبيق داخل الـ APK، ليفتح حتى بدون إنترنت
+    sourceSets.main.assets.srcDirs = ["src/main/assets"]
+    // التوقيع: بمتغيرات بيئة، والمفتاح ما بينحط بالمستودع أبداً
+    def ks = System.getenv("NAIMI_KEYSTORE")
+    if (ks) {
+        signingConfigs { release {
+            storeFile file(ks)
+            storePassword System.getenv("NAIMI_KEYSTORE_PASS")
+            keyAlias "naimi"
+            keyPassword System.getenv("NAIMI_KEYSTORE_PASS")
+        } }
+        buildTypes.release.signingConfig signingConfigs.release
+    }
+}

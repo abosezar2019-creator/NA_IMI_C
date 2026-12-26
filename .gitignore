@@ -1,2 +1,8 @@
 media/raw/
 media/output/
+android/**/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/site/
+*.keystore
+*.apk
