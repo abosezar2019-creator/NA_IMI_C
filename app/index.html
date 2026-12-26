@@ -158,10 +158,12 @@ a.lnk{color:var(--a);text-decoration:none}
 .voices button{flex-direction:column;gap:0;min-height:62px;padding:6px 2px}.voices small{color:var(--mute);font-size:12px}
 .voices button[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
 .pick{display:flex;flex-wrap:wrap;gap:8px}.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list .cur .tb b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--a)}
+#nCh{margin-top:8px;outline:0;scroll-margin-top:12px}#nCh small{display:block}
 .del{color:#ff7b7b}[data-t=dawn] .del{color:#b3261e}
 .save{display:none;position:sticky;bottom:calc(var(--safe-b) + 92px);z-index:5;background:var(--bg2);border:1px solid var(--a);border-radius:20px;padding:10px 14px;align-items:center;gap:8px;box-shadow:0 10px 30px #0007}
 .save.on{display:flex}.save span{flex:1;font-size:14px}
-.callc{grid-template-columns:auto 1fr;align-items:center}
+.callc{display:grid;gap:12px;grid-template-columns:auto 1fr;align-items:center}
 .callc .pri{width:58px;min-height:58px;border-radius:50%;padding:0}
 #call{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;grid-template-rows:auto auto 1fr auto;gap:14px;padding:calc(var(--safe-t) + 22px) 20px calc(var(--safe-b) + 22px);justify-items:center;text-align:center}
 #call.on{display:grid}
@@ -175,6 +177,15 @@ a.lnk{color:var(--a);text-decoration:none}
 #call form{display:flex;gap:8px;width:100%}#call .ctl{display:grid;gap:14px;width:100%;max-width:560px}
 #call .btns{display:flex;justify-content:center;gap:26px}#call .btns button{width:64px;min-height:64px;border-radius:50%;padding:0}
 #call .end{background:#d92d3a;color:#fff;border:0}#call .end svg{transform:rotate(135deg)}#cMic[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#grp{position:fixed;inset:0;z-index:15;background:var(--bg);display:none;grid-template-rows:auto 1fr auto;gap:10px;padding:calc(var(--safe-t) + 12px) 14px calc(var(--safe-b) + 14px);max-width:640px;margin:0 auto}
+#grp.on{display:grid}.gh{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}.gh>div{flex:1;line-height:1.3}.gh small{display:block;font-size:13px}
+#gBack{width:44px;padding:0;border-radius:50%}#gTalk{font-size:14px}
+#gLog{overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 0}
+#gLog .m{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:end;max-width:90%}
+#gLog .m i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--w)}
+#gLog .m p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 13px;width:fit-content;overflow-wrap:anywhere}#gLog .m small{color:var(--mute);font-size:12px;display:block}
+#gLog .m.me{align-self:flex-end;display:block}#gLog .m.me p{background:var(--ink);color:var(--bg)}#gLog .sys{align-self:center;color:var(--mute);font-size:13px;text-align:center}
+#gForm{display:flex;gap:8px}
 .steps{margin:0;padding-inline-start:22px;display:grid;gap:6px}
 .btnl{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
 </style>
@@ -209,13 +220,14 @@ a.lnk{color:var(--a);text-decoration:none}
   <section id="news">
     <div><span id="nState"></span><h1>لوحة الأخبار</h1></div>
     <div class="card stats" id="nStats"></div>
-    <div class="card callc"><button type="button" class="pri" id="nCall" aria-label="اتصل بالوكيل"><svg class="i" viewBox="0 0 24 24"><path d="M22 17v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3l2 5-2.5 1.5a14 14 0 0 0 6 6L15 13z"/></svg></button><div><b>اتصل بالوكيل</b><p class="mute small">احكي معه بصوتك: شغّل موضوع، ضيف واحد، أو خد أفكار.</p></div></div>
+    <div class="card"><div class="callc"><button type="button" class="pri" id="nCall" aria-label="اتصل بالمدير"><svg class="i" viewBox="0 0 24 24"><path d="M22 17v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3l2 5-2.5 1.5a14 14 0 0 0 6 6L15 13z"/></svg></button><div><b>اتصل بالمدير</b><p class="mute small">بتحكي معه هو بس، وهو بيوزّع الشغل على الموظفين.</p></div></div><ul class="list" id="nTeam"></ul><button type="button" id="nChAdd">ضيف صفحة وموظف</button><button type="button" id="nGrp"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.5A8 8 0 1 1 21 12zM9 10h7M9 14h4"/></svg>جروب الفريق</button></div>
+    <h2 id="nCh"></h2><p class="mute" id="nBrief"></p>
     <div class="card"><h2>المواضيع <button type="button" id="nAdd">ضيف موضوع</button></h2><ul class="list" id="nTopics"></ul></div>
     <div class="card"><h2>المذيع</h2><div class="voices" id="nVoice"></div></div>
     <div class="card"><h2>الفيديو</h2><div class="kv"><small>كم فيديو باليوم</small><div class="seg" id="nPer"></div></div><div class="kv"><small>الطول</small><div class="seg" id="nLen"></div></div><p class="mute small">ما بينتشر أي فيديو قبل ما توافق عليه.</p></div>
     <div class="card"><h2>الفيديوهات الجاية</h2><ul class="list" id="nQueue"></ul></div>
     <div class="card"><h2>المصادر <small>رسمية بس</small></h2><ul class="list" id="nSrc"></ul></div>
-    <button type="button" id="nKey">مفتاح المكالمات</button>
+    <button type="button" id="nKey">مفتاح الفريق</button>
     <div class="save" id="nSave"><span>في تعديلات مش محفوظة</span><button type="button" id="nUndo">تراجع</button><button type="button" class="pri" id="nGo">حفظ</button></div>
   </section>
 
@@ -259,12 +271,17 @@ a.lnk{color:var(--a);text-decoration:none}
   <a href="#week"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>الجدول</a>
 </nav>
 
-<div id="call" role="dialog" aria-modal="true" aria-label="مكالمة مع الوكيل" data-s="idle">
-  <div><b style="font-size:20px">وكيل NA_IMI</b><div class="mute small"><span id="cState" role="status"></span> · <span id="cTime" dir="ltr">0:00</span></div></div>
+<div id="call" role="dialog" aria-modal="true" aria-label="مكالمة مع المدير" data-s="idle">
+  <div><b style="font-size:20px">مدير NA_IMI</b><div class="mute small"><span id="cState" role="status"></span> · <span id="cTime" dir="ltr">0:00</span></div></div>
   <div class="orb"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></div>
   <div id="cLog" aria-live="polite"></div>
-  <div class="ctl"><form id="cForm"><input id="cTxt" autocomplete="off" aria-label="اكتب للوكيل" placeholder="أو اكتب هون"><button>ابعت</button></form>
+  <div class="ctl"><form id="cForm"><input id="cTxt" autocomplete="off" aria-label="اكتب للمدير" placeholder="أو اكتب هون"><button>ابعت</button></form>
   <div class="btns"><button type="button" id="cMic" aria-label="كتم المايك" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M3 3l18 18"/></svg></button><button type="button" class="end" id="cEnd" aria-label="إنهاء المكالمة"><svg class="i" viewBox="0 0 24 24"><path d="M22 17v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3l2 5-2.5 1.5a14 14 0 0 0 6 6L15 13z"/></svg></button></div></div>
+</div>
+<div id="grp" role="dialog" aria-modal="true" aria-label="جروب الفريق">
+  <div class="gh"><button type="button" id="gBack" aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div><b>جروب الفريق</b><small class="mute" id="gWho"></small></div><button type="button" id="gTalk">خلّيهم يتناقشوا</button></div>
+  <div id="gLog" aria-live="polite"></div>
+  <form id="gForm"><input id="gTxt" autocomplete="off" aria-label="اكتب بالجروب" placeholder="اكتب للفريق"><button class="pri">ابعت</button></form>
 </div>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
@@ -402,42 +419,60 @@ const QST={draft:["wait","عم ينكتب"],review:["wait","ناطر موافق�
 const clone=o=>JSON.parse(JSON.stringify(o));
 // صيغة ثابتة للمقارنة: ترتيب المفاتيح ما بيأثر
 const same=(a,b)=>{const n=o=>Array.isArray(o)?o.map(n):o&&typeof o==="object"?Object.fromEntries(Object.keys(o).sort().map(k=>[k,n(o[k])])):o;return JSON.stringify(n(a))===JSON.stringify(n(b))};
-let NBASE=null,NEWS=null;
-const editable=d=>({settings:d.settings,topics:d.topics});
+let NBASE=null,NEWS=null,ch=0;
+const cur=()=>NEWS.channels[ch]||NEWS.channels[ch=0];
+const PF={youtube:"يوتيوب",instagram:"إنستغرام"},MAXCH=6;
+const newChannel=(v)=>({id:"c"+Date.now().toString(36)+NEWS.channels.length,on:true,settings:{perDay:1,voice:VOICES[0][0],seconds:45},topics:[],...v});
+const editable=d=>({channels:d.channels});
 const dirty=()=>NEWS&&!same(editable(NEWS),editable(NBASE));
 function loadNews(d){NBASE=d;NEWS=clone(d);const dr=LS("newsDraft");
-  if(dr&&dr.settings&&Array.isArray(dr.topics)){NEWS.settings=dr.settings;NEWS.topics=dr.topics}
+  if(Array.isArray(dr?.channels)&&dr.channels.length&&dr.channels.every(c=>Array.isArray(c.platforms)))NEWS.channels=dr.channels;
   if(!dirty())LS("newsDraft",null);renderNews()}
 function changed(){LS("newsDraft",dirty()?editable(NEWS):null);renderNews();navigator.vibrate?.(8)}
 const srcName=id=>(NEWS.sources.find(x=>x.id===id)||{name:id}).name;
-function renderNews(){if(!NEWS)return;const on=NEWS.topics.filter(t=>t.on),st=NEWS.settings,live=NEWS.agent==="on";
-  $("nState").innerHTML=`<span class="badge ${live?"ok":"wait"}"><i></i>${live?"الوكيل شغّال":"الوكيل لسا ما تركّب"}</span>`;
-  $("nStats").innerHTML=[[on.length,"موضوع شغّال"],[new Set(on.flatMap(t=>t.sources)).size,"مصدر"],[st.perDay,"فيديو باليوم"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
-  $("nTopics").innerHTML=NEWS.topics.map((t,i)=>`<li class="${t.on?"":"off"}"><button type="button" class="tb" data-nt="${i}" aria-label="تعديل ${esc(t.name)}"><b>${esc(t.name)}${t.priority==="high"?' <span class="badge ok">أولوية</span>':""}</b><small>${esc(t.sources.map(srcName).join("، ")||"بلا مصدر")}</small></button><button type="button" class="swt" role="switch" aria-checked="${!!t.on}" aria-label="تشغيل ${esc(t.name)}" data-nsw="${i}"><i></i></button></li>`).join("")||'<li><span class="mute">ما في مواضيع. ضيف أول واحد.</span></li>';
+function renderNews(){if(!NEWS)return;const on=cur().topics.filter(t=>t.on),st=cur().settings,act=NEWS.channels.filter(c=>c.on),live=NEWS.agent==="on";
+  $("nState").innerHTML=`<span class="badge ${live?"ok":"wait"}"><i></i>${live?"الفريق شغّال":"صنع الفيديوهات لسا ما تركّب"}</span>`;
+  $("nStats").innerHTML=[[act.length,"صفحات شغّالة"],[act.flatMap(c=>c.topics).filter(t=>t.on).length,"مواضيع"],[act.reduce((n,c)=>n+c.settings.perDay,0),"فيديو باليوم"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+  $("nTeam").innerHTML=NEWS.channels.map((c,i)=>`<li class="${c.on?"":"off"} ${i===ch?"cur":""}"><button type="button" class="tb" data-nch="${i}" aria-pressed="${i===ch}"><b>${esc(c.worker)}</b><small>${esc(c.name)} (${c.platforms.map(x=>PF[x]).join(" و")})</small></button><button type="button" class="swt" role="switch" aria-checked="${!!c.on}" aria-label="تشغيل ${esc(c.name)}" data-nchsw="${i}"><i></i></button></li>`).join("");
+  $("gWho").textContent=["المدير",...NEWS.channels.map(c=>c.worker),"إنت"].join("، ");
+  $("nCh").innerHTML=`<span>${esc(cur().name)} <small>${on.length} مواضيع شغّالة</small></span><button type="button" id="nChEd">تعديل</button>`;$("nBrief").textContent=cur().brief;
+  $("nTopics").innerHTML=cur().topics.map((t,i)=>`<li class="${t.on?"":"off"}"><button type="button" class="tb" data-nt="${i}" aria-label="تعديل ${esc(t.name)}"><b>${esc(t.name)}${t.priority==="high"?' <span class="badge ok">أولوية</span>':""}</b><small>${esc(t.sources.map(srcName).join("، ")||"أفكار عامة، بلا أخبار")}</small></button><button type="button" class="swt" role="switch" aria-checked="${!!t.on}" aria-label="تشغيل ${esc(t.name)}" data-nsw="${i}"><i></i></button></li>`).join("")||'<li><span class="mute">ما في مواضيع. ضيف أول واحد.</span></li>';
   $("nVoice").innerHTML=VOICES.map(([k,n,l])=>`<button type="button" data-nset="voice" data-val="${k}" aria-pressed="${st.voice===k}"><b>${n}</b><small>${l}</small></button>`).join("");
   $("nPer").innerHTML=[1,2].map(n=>`<button type="button" data-nset="perDay" data-val="${n}" aria-pressed="${st.perDay===n}">${n===1?"واحد":"اتنين"}</button>`).join("");
   $("nLen").innerHTML=[30,45,60].map(n=>`<button type="button" data-nset="seconds" data-val="${n}" aria-pressed="${st.seconds===n}">${n} ثانية</button>`).join("");
-  $("nQueue").innerHTML=(NEWS.queue||[]).map(q=>`<li><span><b>${esc(q.title)}</b><br><span class="mute small">${esc(q.source)}</span></span><span class="badge ${(QST[q.status]||QST.draft)[0]}"><i></i>${(QST[q.status]||QST.draft)[1]}</span></li>`).join("")||'<li><span class="mute small">ما في فيديوهات لسا. أول ما يشتغل الوكيل، بتبين هون مع حالتها.</span></li>';
+  $("nQueue").innerHTML=(NEWS.queue||[]).map(q=>`<li><span><b>${esc(q.title)}</b><br><span class="mute small">${esc(q.source)}</span></span><span class="badge ${(QST[q.status]||QST.draft)[0]}"><i></i>${(QST[q.status]||QST.draft)[1]}</span></li>`).join("")||'<li><span class="mute small">ما في فيديوهات لسا. أول ما يشتغل الفريق، بتبين هون مع حالتها.</span></li>';
   $("nSrc").innerHTML=NEWS.sources.map(x=>`<li><span><b>${esc(x.name)}</b><br><span class="mute small" dir="ltr">${esc(x.url.replace(/^https:\/\//,"").split("/")[0])}</span></span><span class="badge ${x.checked?"ok":"done"}"><i></i>${x.checked?"شغّال":"لسا ما انفحص"}</span></li>`).join("");
   $("nSave").classList.toggle("on",dirty());}
-function openTopic(i){const t=i<0?{name:"",on:true,priority:"normal",keywords:[],sources:[]}:NEWS.topics[i];
+function openChannel(add){const c=add?{name:"",worker:"",brief:"",platforms:["youtube"]}:cur();
+  openSheet(`<h2>${add?"صفحة جديدة":"تعديل الصفحة"}</h2><label>اسم الصفحة<input id="chN" maxlength="50" value="${esc(c.name)}" placeholder="مثلاً: معلومة بدقيقة"></label><label>شو محتواها؟ اكتب بحريتك<textarea id="chB" maxlength="400" placeholder="مثلاً: قصص نجاح قصيرة، بأسلوب حماسي">${esc(c.brief)}</textarea></label><label>اسم الموظف المسؤول<input id="chW" maxlength="30" value="${esc(c.worker)}" placeholder="مثلاً: راوي القصص"></label><div class="kv"><small>وين بينتشر</small><div class="pick" id="chP">${Object.entries(PF).map(([k,l])=>`<button type="button" data-cp2="${k}" aria-pressed="${c.platforms.includes(k)}">${l}</button>`).join("")}</div></div><button type="button" class="pri" data-chok="${add?"new":"ed"}">${add?"ضيف الصفحة":"تمام"}</button>${!add&&NEWS.channels.length>1?'<button type="button" class="del" data-chdel="1">حذف الصفحة وموظفها</button>':""}`)}
+$("sheet").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.cp2)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");
+  else if(d.chdel){if(d.chdel==="1"){d.chdel="2";b.textContent="أكيد؟ اضغط مرة تانية للحذف";return}NEWS.channels.splice(ch,1);ch=0;closeSheet();changed();toast("انحذفت الصفحة")}
+  else if(d.chok){const v={name:$("chN").value.trim(),worker:$("chW").value.trim(),brief:$("chB").value.trim(),platforms:[...$("chP").querySelectorAll("[aria-pressed=true]")].map(x=>x.dataset.cp2)};
+    if(!v.name||!v.worker||!v.brief){toast("عبّي الاسم والمحتوى والموظف");return}if(!v.platforms.length){toast("اختار وين بينتشر");return}
+    if(NEWS.channels.some((c,i)=>c.worker===v.worker&&(d.chok==="new"||i!==ch))){toast("في موظف بنفس الاسم");return}
+    if(d.chok==="new"){NEWS.channels.push(newChannel(v));ch=NEWS.channels.length-1}else Object.assign(cur(),v);closeSheet();changed()}});
+function openTopic(i){const t=i<0?{name:"",on:true,priority:"normal",keywords:[],sources:[]}:cur().topics[i];
   openSheet(`<h2>${i<0?"موضوع جديد":"تعديل الموضوع"}</h2><label>الاسم<input id="ntN" maxlength="40" value="${esc(t.name)}" placeholder="مثلاً: ذكاء اصطناعي للطلاب"></label>
   <label>كلمات البحث، بينهن فاصلة<input id="ntK" value="${esc(t.keywords.join("، "))}" placeholder="students, study, تعليم"></label>
   <div class="kv"><small>الأولوية</small><div class="seg" id="ntP">${[["normal","عادية"],["high","عالية"]].map(([k,l])=>`<button type="button" data-np="${k}" aria-pressed="${t.priority===k}">${l}</button>`).join("")}</div></div>
-  <div class="kv"><small>المصادر</small><div class="pick" id="ntS">${NEWS.sources.map(x=>`<button type="button" data-ns="${esc(x.id)}" aria-pressed="${t.sources.includes(x.id)}">${esc(x.name)}</button>`).join("")}</div></div>
+  <div class="kv"><small>المصادر (اتركها فاضية إذا مش أخبار)</small><div class="pick" id="ntS">${NEWS.sources.map(x=>`<button type="button" data-ns="${esc(x.id)}" aria-pressed="${t.sources.includes(x.id)}">${esc(x.name)}</button>`).join("")}</div></div>
   <button type="button" class="pri" data-nok="${i}">${i<0?"ضيف الموضوع":"تمام"}</button>${i<0?"":`<button type="button" class="del" data-ndel="${i}">حذف الموضوع</button>`}`)}
 $("sheet").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.np)$("ntP").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   else if(d.ns)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");
-  else if(d.ndel){NEWS.topics.splice(+d.ndel,1);closeSheet();changed();toast("انحذف الموضوع")}
+  else if(d.ndel){cur().topics.splice(+d.ndel,1);closeSheet();changed();toast("انحذف الموضوع")}
   else if(d.nok){const name=$("ntN").value.trim(),src=[...$("ntS").querySelectorAll("[aria-pressed=true]")].map(x=>x.dataset.ns);
-    if(!name){toast("اكتب اسم الموضوع");$("ntN").focus();return}if(!src.length){toast("اختار مصدر واحد عالأقل");return}
+    if(!name){toast("اكتب اسم الموضوع");$("ntN").focus();return}
     const v={name,priority:$("ntP").querySelector("[aria-pressed=true]").dataset.np,keywords:$("ntK").value.split(/[,،]/).map(x=>x.trim()).filter(Boolean),sources:src},i=+d.nok;
-    if(i<0)NEWS.topics.push({id:"t"+Date.now().toString(36),on:true,...v});else Object.assign(NEWS.topics[i],v);closeSheet();changed()}});
+    if(i<0)cur().topics.push({id:"t"+Date.now().toString(36),on:true,...v});else Object.assign(cur().topics[i],v);closeSheet();changed()}});
 $("news").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!NEWS)return;const d=b.dataset;
-  if(d.nt)openTopic(+d.nt);else if(d.nsw){const t=NEWS.topics[+d.nsw];t.on=!t.on;changed();$("nTopics").querySelector(`[data-nsw="${d.nsw}"]`)?.focus()}
-  else if(d.nset){NEWS.settings[d.nset]=d.nset==="voice"?d.val:+d.val;changed()}
-  else if(b.id==="nKey")keySheet();
+  if(d.nch){ch=+d.nch;renderNews();$("nCh").scrollIntoView({behavior:"smooth",block:"start"})}else if(d.nchsw){const c=NEWS.channels[+d.nchsw];c.on=!c.on;changed()}else if(b.id==="nChEd")openChannel();
+  else if(b.id==="nChAdd")NEWS.channels.length>=MAXCH?toast("الحد 6 صفحات"):openChannel(true);
+  else if(d.nt)openTopic(+d.nt);else if(d.nsw){const t=cur().topics[+d.nsw];t.on=!t.on;changed();$("nTopics").querySelector(`[data-nsw="${d.nsw}"]`)?.focus()}
+  else if(d.nset){cur().settings[d.nset]=d.nset==="voice"?d.val:+d.val;changed()}
+  else if(b.id==="nGrp")openGroup();
+  else if(b.id==="nKey")keySheet(()=>toast("انحفظ المفتاح"));
   else if(b.id==="nAdd")openTopic(-1);
   else if(b.id==="nUndo"){NEWS=clone(NBASE);changed();toast("رجعت الإعدادات")}
   else if(b.id==="nGo")openSheet(`<h2>حفظ التعديلات</h2><ol class="steps"><li>اضغط «انسخ الإعدادات».</li><li>افتح الملف على GitHub، وامسح كل اللي فيه.</li><li>الصق، واضغط Commit changes.</li></ol><button type="button" class="pri" data-ncopy="1">انسخ الإعدادات</button><a class="btnl" href="${EDIT_URL}" target="_blank" rel="noopener">افتح الملف على GitHub</a><p class="mute small">بدو تسجيل دخول بحسابك على GitHub. التعديلات محفوظة على موبايلك لحد ما تخلص.</p>`)});
@@ -446,10 +481,10 @@ $("sheet").addEventListener("click",e=>{if(e.target.closest("[data-ncopy]"))copy
 /* ---------- voice call: مايك المتصفح ← Gemini بمفتاح المستخدم ← صوت الموبايل ---------- */
 const GAPI="https://generativelanguage.googleapis.com/v1beta/",SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let C=null; // المكالمة الحالية
-const keySheet=()=>openSheet(`<h2>جهّز المكالمات</h2><p>الوكيل بيفكر بـ Gemini من Google. بدك مفتاح مجاني مرة وحدة بس.</p><a class="btnl" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">خد مفتاح مجاني</a><label>الصق المفتاح هون<input id="gk" type="password" autocomplete="off" dir="ltr"></label><button type="button" class="pri" data-gk="1">احفظ واتصل</button><p class="mute small">المفتاح بيضل على موبايلك وبينبعت لـ Google بس. استعمل مفتاح بلا دفع، ولا تحكي معلومات خاصة: كلامك بيروح لـ Google.</p>${LS("gkey")?'<button type="button" class="del" data-gkdel="1">امسح المفتاح وذاكرة الوكيل</button>':""}`);
+let afterKey=null;const keySheet=(then=startCall)=>{afterKey=then;openSheet(`<h2>جهّز الفريق</h2><p>الفريق بيفكر بـ Gemini من Google. بدك مفتاح مجاني مرة وحدة بس.</p><a class="btnl" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">خد مفتاح مجاني</a><label>الصق المفتاح هون<input id="gk" type="password" autocomplete="off" dir="ltr"></label><button type="button" class="pri" data-gk="1">احفظ وكمّل</button><p class="mute small">المفتاح بيضل على موبايلك وبينبعت لـ Google بس. استعمل مفتاح بلا دفع، ولا تحكي معلومات خاصة: كلامك بيروح لـ Google.</p>${LS("gkey")?'<button type="button" class="del" data-gkdel="1">امسح المفتاح وذاكرة المدير</button>':""}`)};
 $("sheet").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.gk){const k=$("gk").value.trim();if(k.length<20){toast("المفتاح ناقص");return}LS("gkey",k);LS("gmodel",null);closeSheet();startCall()}
-  else if(b.dataset.gkdel){["gkey","gmodel","agentMem"].forEach(k=>LS(k,null));closeSheet();toast("انمسح")}});
+  if(b.dataset.gk){const k=$("gk").value.trim();if(k.length<20){toast("المفتاح ناقص");return}LS("gkey",k);LS("gmodel",null);closeSheet();afterKey()}
+  else if(b.dataset.gkdel){["gkey","gmodel","agentMem","groupLog"].forEach(k=>LS(k,null));closeSheet();toast("انمسح")}});
 $("nCall").onclick=()=>LS("gkey")?startCall():keySheet();
 
 async function api(path,body){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
@@ -458,25 +493,34 @@ async function api(path,body){const ctl=new AbortController(),t=setTimeout(()=>c
 // أسماء النماذج بتتغير، فمنسأل Google شو المتاح ومنجرب الأحدث أول
 async function models(){const j=await api("models?pageSize=200"),ver=n=>parseFloat(n.match(/gemini-([\d.]+)/)[1]);
   return (j.models||[]).filter(m=>m.supportedGenerationMethods?.includes("generateContent")).map(m=>m.name.replace("models/","")).filter(n=>/^gemini-[\d.]+-flash(-lite)?$/.test(n)).sort((a,b)=>ver(b)-ver(a)||a.length-b.length)}
+const CHP={type:"STRING",description:"channel id"},PFS={type:"ARRAY",items:{type:"STRING",enum:Object.keys(PF)}};
 const TOOLS=[{functionDeclarations:[
- {name:"set_topic",description:"Turn an existing news topic on or off, or change its priority",parameters:{type:"OBJECT",properties:{id:{type:"STRING"},on:{type:"BOOLEAN"},priority:{type:"STRING",enum:["normal","high"]}},required:["id"]}},
- {name:"add_topic",description:"Add a new news topic",parameters:{type:"OBJECT",properties:{name:{type:"STRING",description:"Arabic name"},keywords:{type:"ARRAY",items:{type:"STRING"}},sources:{type:"ARRAY",items:{type:"STRING"},description:"source ids from the list"}},required:["name","keywords","sources"]}},
- {name:"set_settings",description:"Change video settings",parameters:{type:"OBJECT",properties:{perDay:{type:"INTEGER"},seconds:{type:"INTEGER"},voice:{type:"STRING",enum:VOICES.map(v=>v[0])}}}}]}];
-function runTool(n,a={}){
-  if(n==="set_topic"){const t=NEWS.topics.find(x=>x.id===a.id);if(!t)return{error:"no such topic id"};if(typeof a.on==="boolean")t.on=a.on;if(["normal","high"].includes(a.priority))t.priority=a.priority}
-  else if(n==="add_topic"){const src=(a.sources||[]).filter(i=>NEWS.sources.some(x=>x.id===i)),name=String(a.name||"").trim().slice(0,40);if(!name||!src.length)return{error:"name and at least one valid source id are required"};
-    NEWS.topics.push({id:"t"+Date.now().toString(36),name,on:true,priority:"normal",keywords:(a.keywords||[]).map(String).slice(0,12),sources:[...new Set(src)]})}
-  else if(n==="set_settings"){const s={...NEWS.settings};
+ {name:"add_channel",description:"Add a new page/channel with its own new employee. Content can be anything the user wants, not only news",parameters:{type:"OBJECT",properties:{name:{type:"STRING"},worker:{type:"STRING",description:"unique Arabic employee name"},brief:{type:"STRING",description:"Arabic description of the content and style"},platforms:PFS},required:["name","worker","brief","platforms"]}},
+ {name:"set_channel",description:"Change a page: start or stop it, rename it, change its content brief or platforms",parameters:{type:"OBJECT",properties:{channel:CHP,on:{type:"BOOLEAN"},name:{type:"STRING"},brief:{type:"STRING"},platforms:PFS},required:["channel"]}},
+ {name:"set_topic",description:"Turn an existing news topic on or off, or change its priority",parameters:{type:"OBJECT",properties:{channel:CHP,id:{type:"STRING",description:"topic id"},on:{type:"BOOLEAN"},priority:{type:"STRING",enum:["normal","high"]}},required:["channel","id"]}},
+ {name:"add_topic",description:"Give a channel's employee a new topic",parameters:{type:"OBJECT",properties:{channel:CHP,name:{type:"STRING",description:"Arabic name"},keywords:{type:"ARRAY",items:{type:"STRING"}},sources:{type:"ARRAY",items:{type:"STRING"},description:"source ids from the list; empty when the topic is not news"}},required:["channel","name","keywords"]}},
+ {name:"set_settings",description:"Change a channel's video settings",parameters:{type:"OBJECT",properties:{channel:CHP,perDay:{type:"INTEGER"},seconds:{type:"INTEGER"},voice:{type:"STRING",enum:VOICES.map(v=>v[0])}},required:["channel"]}}]}];
+function runTool(n,a={}){const txt=(x,m)=>String(x||"").trim().slice(0,m),pfs=x=>[...new Set(x||[])].filter(k=>PF[k]);
+  if(n==="add_channel"){const v={name:txt(a.name,50),worker:txt(a.worker,30),brief:txt(a.brief,400),platforms:pfs(a.platforms)};
+    if(!v.name||!v.worker||!v.brief||!v.platforms.length)return{error:"name, worker, brief and a valid platform are required"};if(NEWS.channels.length>=MAXCH)return{error:"max 6 channels"};if(NEWS.channels.some(c=>c.worker===v.worker))return{error:"worker name already used"};
+    const c=newChannel(v);NEWS.channels.push(c);a={channel:c.id}}
+  const i=NEWS.channels.findIndex(x=>x.id===a.channel),c=NEWS.channels[i];if(!c)return{error:"no such channel id"};
+  if(n==="add_channel"){}
+  else if(n==="set_channel"){if(typeof a.on==="boolean")c.on=a.on;if(txt(a.name,50))c.name=txt(a.name,50);if(txt(a.brief,400))c.brief=txt(a.brief,400);if(pfs(a.platforms).length)c.platforms=pfs(a.platforms)}
+  else if(n==="set_topic"){const t=c.topics.find(x=>x.id===a.id);if(!t)return{error:"no such topic id in this channel"};if(typeof a.on==="boolean")t.on=a.on;if(["normal","high"].includes(a.priority))t.priority=a.priority}
+  else if(n==="add_topic"){const src=(a.sources||[]).filter(k=>NEWS.sources.some(x=>x.id===k)),name=String(a.name||"").trim().slice(0,40);if(!name)return{error:"name is required"};
+    c.topics.push({id:"t"+Date.now().toString(36)+c.topics.length,name,on:true,priority:"normal",keywords:(a.keywords||[]).map(String).slice(0,12),sources:[...new Set(src)]})}
+  else if(n==="set_settings"){const s={...c.settings};
     if(a.perDay!=null){if(![1,2].includes(a.perDay))return{error:"perDay must be 1 or 2"};s.perDay=a.perDay}
     if(a.seconds!=null){if(![30,45,60].includes(a.seconds))return{error:"seconds must be 30, 45 or 60"};s.seconds=a.seconds}
-    if(a.voice){if(!VOICES.some(v=>v[0]===a.voice))return{error:"unknown voice"};s.voice=a.voice}NEWS.settings=s}
+    if(a.voice){if(!VOICES.some(v=>v[0]===a.voice))return{error:"unknown voice"};s.voice=a.voice}c.settings=s}
   else return{error:"unknown tool"};
-  changed();say("sys","تعدّلت اللوحة");return{ok:true,note:"Changed on the phone only. The user must press حفظ in the panel to save it."}}
-const sysText=()=>`أنت وكيل NA_IMI، بتحكي مع صاحب المشروع بمكالمة صوتية بلهجة شامية. جاوب بجملة لتلات جمل قصيرة، بلا رموز ولا قوائم ولا روابط، لأن كلامك بينقرا بصوت.
-المشروع: شورتات يوتيوب عربية من أخبار الذكاء الاصطناعي من مصادر رسمية، وكل فيديو بيستنى موافقته قبل النشر.
-بتقدر تعدّل المواضيع والإعدادات بالأدوات بس. لا تقل إنك عملت شي إلا إذا الأداة رجعت ok، وبعد أي تعديل ذكّره يضغط حفظ. ما بتحذف مواضيع: قله يحذفها من اللوحة.
+  ch=i;changed();say("sys","وصل الأمر لـ "+c.worker);gAdd("sys","المدير عطى أمر لـ "+c.worker);touched.add(c.id);return{ok:true,channel:c.id,note:"Changed on the phone only. The user must press حفظ in the panel to save it."}}
+const sysText=()=>`أنت المدير بفريق NA_IMI، بتحكي مع صاحب المشروع بمكالمة صوتية بلهجة شامية. جاوب بجملة لتلات جمل قصيرة، بلا رموز ولا قوائم ولا روابط، لأن كلامك بينقرا بصوت.
+المشروع: صفحات شورتات عربية على يوتيوب وإنستغرام. محتوى كل صفحة حر: صاحب المشروع بيحدده معك وبيغيّره وقت ما بده (brief)، وبتقدر تضيف صفحة جديدة مع موظفها. الأخبار لازم تكون من المصادر الرسمية بس. كل صفحة إلها موظف (worker) إنت بتعطيه الأوامر بالأدوات. صاحب المشروع بيحكي معك إنت بس: إنت بتقرر لأي موظف الشغل، وبتسأله بس إذا القناة مش واضحة. إذا طلب ملخص، لخّص وضع كل القنوات. كل فيديو بيستنى موافقته قبل النشر.
+بتقدر تعدّل المواضيع والإعدادات بالأدوات بس. لا تقل إنك عملت شي إلا إذا الأداة رجعت ok، وبعد أي تعديل ذكّره يضغط حفظ. ما بتحذف مواضيع ولا صفحات: قله يحذفها من اللوحة، أو وقّفها إنت.
 ما معك إنترنت ولا أخبار اليوم، فلا تخترع أخبار أو أرقام. ${NEWS.agent==="on"?"":"نظام صنع الفيديوهات لسا ما تركّب، فلا توعد بفيديو."}
-الوضع الحالي: ${JSON.stringify({settings:NEWS.settings,topics:NEWS.topics.map(({id,name,on,priority})=>({id,name,on,priority})),sources:NEWS.sources.map(({id,name})=>({id,name})),queue:NEWS.queue})}`;
+الوضع الحالي: ${JSON.stringify({channels:NEWS.channels.map(c=>({...c,topics:c.topics.map(({id,name,on,priority})=>({id,name,on,priority}))})),sources:NEWS.sources.map(({id,name})=>({id,name})),queue:NEWS.queue})}`;
 function say(who,txt){const p=document.createElement("p");p.className=who;p.textContent=txt;$("cLog").append(p);$("cLog").scrollTop=1e6}
 const CST={listen:"عم بسمعك",think:"عم فكّر",speak:"عم احكي",idle:"المايك واقف"};
 function state(s){$("call").dataset.s=s;$("cState").textContent=CST[s]}
@@ -491,7 +535,7 @@ async function ask(txt){const c=C;if(!c||c.busy||!txt.trim())return;c.busy=true;
     out=k===429?"خلص الحد المجاني هلق. جرّب بعد شوي.":k===400||k===401||k===403?"Google رفض المفتاح. غيّره من زر المفتاح باللوحة.":navigator.onLine===false?"ما في نت.":"ما قدرت وصل لـ Gemini. جرّب كمان مرة."}
   c.busy=false;say("ai",out);speak(out)}
 async function gen(c){if(!c.models){const saved=LS("gmodel"),l=await models();if(!l.length)throw new Error("no model");c.models=[...new Set([...(l.includes(saved)?[saved]:[]),...l])].slice(0,4)}
-  let err;for(const m of [...c.models]){try{const j=await api(`models/${m}:generateContent`,{systemInstruction:{parts:[{text:sysText()}]},contents:c.h,tools:TOOLS});c.models=[m,...c.models.filter(x=>x!==m)];LS("gmodel",m);return j}
+  let err;for(const m of [...c.models]){try{const j=await api(`models/${m}:generateContent`,{systemInstruction:{parts:[{text:c.sys||sysText()}]},contents:c.h,...(c.noTools?{}:{tools:TOOLS})});c.models=[m,...c.models.filter(x=>x!==m)];LS("gmodel",m);return j}
     catch(e){err=e;if(![403,404,429,500,503].includes(e.code))throw e}}throw err}
 function speak(t){const c=C;if(!c)return;const S=window.speechSynthesis;let fin=false;const done=()=>{if(fin||C!==c)return;fin=true;clearTimeout(c.st);if(!c.busy)listen()};
   if(!S){done();return}state("speak");const u=new SpeechSynthesisUtterance(t);u.lang="ar";const v=S.getVoices().find(v=>/^ar/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}
@@ -515,7 +559,39 @@ function endCall(){if(!C)return;stopMic();clearInterval(C.tm);clearTimeout(C.st)
 $("cEnd").onclick=endCall;$("cMic").onclick=()=>mute(!C.mute);
 $("cForm").onsubmit=e=>{e.preventDefault();const v=$("cTxt").value;if(C?.busy||!v.trim())return;$("cTxt").value="";ask(v)};
 document.addEventListener("visibilitychange",()=>{if(document.hidden)endCall()});
-addEventListener("keydown",e=>{if(e.key==="Escape")endCall()});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(C)endCall();else $("grp").classList.remove("on")}});
+
+/* ---------- group chat: كل عضو طلب لحاله لـ Gemini بشخصيته ---------- */
+let touched=new Set(),gBusy=false,GM=null;
+const WCOL=["#0a7f6b","#b04a1f","#8a3fb0","#2f62b8"];
+const gName=w=>w==="me"?"صاحب المشروع":w==="boss"?"المدير":NEWS.channels.find(c=>c.id===w)?.worker||"موظف سابق";
+function gAdd(who,text){LS("groupLog",[...(LS("groupLog")||[]),{who,text:String(text).slice(0,900)}].slice(-80));renderGroup()}
+function renderGroup(){if(!NEWS)return;const l=LS("groupLog")||[];
+  $("gLog").innerHTML=(l.map(m=>m.who==="sys"?`<div class="sys">${esc(m.text)}</div>`:m.who==="me"?`<div class="m me"><p>${esc(m.text)}</p></div>`:`<div class="m"><i style="--w:${m.who==="boss"?"#4a46d6":WCOL[Math.max(0,NEWS.channels.findIndex(c=>c.id===m.who))%4]}">${esc(gName(m.who).replace(/^ال/,"")[0])}</i><div><small>${esc(gName(m.who))}</small><p>${esc(m.text)}</p></div></div>`).join("")||'<div class="sys">ما في رسائل لسا. اكتب للفريق، أو خلّيهم يتناقشوا.</div>')+(gBusy?`<div class="sys">${esc(gBusy)} عم يكتب…</div>`:"");
+  $("gLog").scrollTop=1e6}
+const gHist=()=>[{role:"user",parts:[{text:"محادثة الجروب لحد هلق:\n"+(LS("groupLog")||[]).slice(-24).map(m=>(m.who==="sys"?"(إشعار)":gName(m.who))+": "+m.text).join("\n")+"\n\nاكتب رسالتك الجاية إنت بس، بلا اسمك بأولها."}]}];
+async function gTurn(who,sys,tools){gBusy=gName(who);renderGroup();const g={h:gHist(),sys,noTools:!tools,models:GM};let out="";
+  for(let i=0;i<5;i++){const j=await gen(g),m=j.candidates?.[0]?.content;if(!m?.parts)throw new Error("empty");GM=g.models;g.h.push(m);
+    out=m.parts.filter(x=>x.text&&!x.thought).map(x=>x.text).join(" ").trim();const f=m.parts.filter(x=>x.functionCall);if(!f.length||!tools)break;
+    g.h.push({role:"user",parts:f.map(x=>({functionResponse:{...(x.functionCall.id?{id:x.functionCall.id}:{}),name:x.functionCall.name,response:runTool(x.functionCall.name,x.functionCall.args)}}))})}
+  if(out)gAdd(who,out);return out}
+const bossSys=x=>sysText()+"\nهلق إنت بجروب مكتوب مع الموظفين وصاحب المشروع، مش بمكالمة. اكتب رسالة قصيرة. إذا بدك موظف يرد، نادِه باسمه متل ما هو مكتوب. "+x;
+const workSys=c=>`أنت ${c.worker}، موظف بفريق NA_IMI ومسؤول عن صفحة «${c.name}»، ومحتواها: ${c.brief} مديرك هو المدير، وبتكتب بجروب الفريق بلهجة شامية برسالة وحدة قصيرة. ركّز على قناتك: أفكار شورتات، زوايا، ترتيب مواضيع، أو اعتراض مفيد. ما بتغيّر إعدادات: اقترح والمدير بيقرر.
+ما معك إنترنت ولا أخبار اليوم ولا أرقام مشاهدات، فلا تخترعهن، ولا تقل إنك عملت أو نشرت فيديو.${NEWS.agent==="on"?"":" صنع الفيديوهات لسا ما تركّب."}
+قناتك: ${JSON.stringify({settings:c.settings,topics:c.topics.map(({name,on,priority})=>({name,on,priority}))})}`;
+async function gRound(txt,discuss){if(gBusy)return;if(txt)gAdd("me",txt);touched=new Set();
+  try{const o=await gTurn("boss",bossSys(discuss?"افتح نقاش مفيد عن أفكار الشورتات الجاية، ونادِ كل الموظفين بأساميهم.":"رد على آخر رسالة من صاحب المشروع."),!discuss);
+    const said=(txt||"")+" "+o,act=NEWS.channels.filter(c=>c.on||touched.has(c.id));
+    const team=act.filter(c=>discuss||touched.has(c.id)||said.includes(c.worker)).slice(0,3);
+    for(const c of team)await gTurn(c.id,workSys(c),false);
+    if(discuss&&team.length)await gTurn("boss",bossSys("لخّص النقاش لصاحب المشروع بجملتين، واسأله سؤال واحد ليقرر."),false)}
+  catch(e){const k=e.code;gAdd("sys",k===429?"خلص الحد المجاني هلق. جرّبوا بعد شوي.":[400,401,403].includes(k)?"Google رفض المفتاح. غيّره من «مفتاح الفريق».":"ما قدرنا نوصل لـ Gemini. جرّب كمان مرة.")}
+  gBusy=false;renderGroup()}
+function openGroup(){if(!NEWS)return;$("grp").classList.add("on");renderGroup()}
+const withKey=f=>LS("gkey")?f():keySheet(f);
+$("gBack").onclick=()=>$("grp").classList.remove("on");
+$("gTalk").onclick=()=>withKey(()=>gRound("",true));
+$("gForm").onsubmit=e=>{e.preventDefault();const v=$("gTxt").value.trim();if(!v||gBusy)return;withKey(()=>{$("gTxt").value="";gRound(v,false)})};
 
 /* ---------- routing ---------- */
 const VIEWS=["home","news","videos","studio","week"];

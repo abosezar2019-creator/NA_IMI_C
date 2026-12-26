@@ -36,9 +36,11 @@ python3 - <<'EOF' && ok "مواضيع الأخبار" || bad "مواضيع ال�
 import json
 d=json.load(open("content/news/topics.json")); ids={s["id"] for s in d["sources"]}
 assert all(s["url"].startswith("https://") for s in d["sources"])
-assert len({t["id"] for t in d["topics"]})==len(d["topics"])
-for t in d["topics"]: assert t["name"] and t["sources"] and set(t["sources"])<=ids, t["id"]
-assert d["settings"]["perDay"] in (1,2)
+assert len({c["id"] for c in d["channels"]})==len(d["channels"])>0
+for c in d["channels"]:
+    assert c["name"] and c["worker"] and c["brief"] and c["platforms"] and set(c["platforms"])<={"youtube","instagram"} and c["settings"]["perDay"] in (1,2), c["id"]
+    assert len({t["id"] for t in c["topics"]})==len(c["topics"]), c["id"]
+    for t in c["topics"]: assert t["name"] and set(t["sources"])<=ids, t["id"]
 EOF
 
 # 4) الخطوط ورخصها
