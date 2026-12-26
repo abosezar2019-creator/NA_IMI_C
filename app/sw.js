@@ -1,6 +1,6 @@
 // NA_IMI service worker: يشغّل التطبيق بدون نت ويحدّث قائمة الفيديوهات أول ما يرجع النت.
 const V = "na-imi-__BUILD__";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "data/videos.json",
+const SHELL = ["./", "index.html", "manifest.webmanifest", "data/videos.json", "data/topics.json",
   "fonts/ArefRuqaa-Bold.ttf", "fonts/Amiri-Bold.ttf",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/mark-96.png"];
 
@@ -12,9 +12,9 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== "GET") return;
+  if (r.method !== "GET" || u.hostname === "generativelanguage.googleapis.com") return; // ردود Gemini ما بتتخزن
   // القائمة: من النت أولاً (حتى تبين تحديثات الوكلاء)، ومن الكاش إذا ما في نت
-  if (u.pathname.endsWith("/data/videos.json")) {
+  if (/\/data\/(videos|topics)\.json$/.test(u.pathname)) {
     e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); return res; }).catch(() => caches.match(r)));
     return;
   }

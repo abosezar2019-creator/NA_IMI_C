@@ -31,6 +31,16 @@ print(("✗" if err else "✓")+f" قائمة الفيديوهات: {len(ns)} ف
 sys.exit(err)
 EOF
 
+# 3ب) مواضيع الأخبار: كل موضوع مصادره موجودة وروابطها https
+python3 - <<'EOF' && ok "مواضيع الأخبار" || bad "مواضيع الأخبار (content/news/topics.json)"
+import json
+d=json.load(open("content/news/topics.json")); ids={s["id"] for s in d["sources"]}
+assert all(s["url"].startswith("https://") for s in d["sources"])
+assert len({t["id"] for t in d["topics"]})==len(d["topics"])
+for t in d["topics"]: assert t["name"] and t["sources"] and set(t["sources"])<=ids, t["id"]
+assert d["settings"]["perDay"] in (1,2)
+EOF
+
 # 4) الخطوط ورخصها
 for f in ArefRuqaa-Bold Amiri-Bold; do [[ -s .claude/fonts/$f.ttf ]] && ok "خط $f" || bad "خط $f مفقود"; done
 ls .claude/fonts/OFL-*.txt >/dev/null 2>&1 && ok "رخص الخطوط" || bad "رخص الخطوط مفقودة"

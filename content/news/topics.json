@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "agent": "off",
+  "settings": { "perDay": 1, "voice": "ar-SY-LaithNeural", "seconds": 45 },
+  "topics": [
+    { "id": "models", "name": "نماذج الذكاء الاصطناعي", "on": true, "priority": "high", "keywords": ["model", "release", "GPT", "Gemini", "Claude", "Llama"], "sources": ["openai", "deepmind", "hf"] },
+    { "id": "tools", "name": "أدوات مجانية مفيدة", "on": true, "priority": "high", "keywords": ["free", "open source", "tool", "launch"], "sources": ["google-ai", "hf", "github"] },
+    { "id": "updates", "name": "تحديثات التطبيقات", "on": true, "priority": "normal", "keywords": ["update", "feature", "app", "rollout"], "sources": ["google-ai", "openai"] },
+    { "id": "chips", "name": "الأجهزة والشرائح", "on": false, "priority": "normal", "keywords": ["GPU", "chip", "hardware"], "sources": ["nvidia"] },
+    { "id": "dev", "name": "البرمجة والمطورين", "on": false, "priority": "normal", "keywords": ["developer", "API", "coding"], "sources": ["github", "hf"] }
+  ],
+  "sources": [
+    { "id": "openai", "name": "OpenAI", "url": "https://openai.com/news/rss.xml", "checked": false },
+    { "id": "deepmind", "name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml", "checked": false },
+    { "id": "google-ai", "name": "Google AI", "url": "https://blog.google/technology/ai/rss/", "checked": false },
+    { "id": "hf", "name": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml", "checked": false },
+    { "id": "nvidia", "name": "NVIDIA", "url": "https://blogs.nvidia.com/feed/", "checked": false },
+    { "id": "github", "name": "GitHub", "url": "https://github.blog/feed/", "checked": false }
+  ],
+  "queue": []
+}
