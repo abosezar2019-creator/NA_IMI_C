@@ -126,7 +126,7 @@ const editable=d=>({channels:d.channels,accounts:d.accounts||[],sources:d.source
 const valid=e=>e&&Array.isArray(e.channels)&&e.channels.length&&e.channels.every(c=>Array.isArray(c.platforms)&&Array.isArray(c.topics)&&c.settings)&&Array.isArray(e.accounts)&&Array.isArray(e.sources);
 function load(d){d.accounts=d.accounts||[];d.queue=d.queue||[];const sv=LS("savedCfg");
   if(sv&&Date.now()-sv.t<9e5&&valid(sv.d))Object.assign(d,clone(sv.d)); // محفوظ على GitHub وعم ينتشر
-  BASE=d;D=clone(d);const dr=LS("draft");if(valid(dr))Object.assign(D,dr);render()}
+  BASE=d;D=clone(d);const dr=LS("draft");if(valid(dr))Object.assign(D,dr);render();daily()}
 function changed(note){LS("draft",dirty()?editable(D):null);if(note)act(note);render()}
 function act(text){LS("activity",[{t:Date.now(),text},...(LS("activity")||[])].slice(0,60))}
 const byId=id=>D.channels.find(c=>c.id===id),color=id=>COL[Math.max(0,D.channels.findIndex(c=>c.id===id))%COL.length],ini=n=>esc([...String(n).replace(/^ال/,"")][0]||"؟");
@@ -146,11 +146,11 @@ const V={
   if(!LS("read"))todo.push({t:"اقرأ المعلومات المهمة",s:"الحدود المجانية والخصوصية والحقوق.",href:"#settings/info"});
   return {title:"NA_IMI",logo:1,html:(D.agent==="on"?"":sec("",`<div class="row"><span><b>صنع الفيديو والنشر غير مفعّلين بعد</b><small>الفريق حالياً يخطط ويرتب الصفحات فقط.</small></span></div>`))+
    sec("",`<div class="nums"><div><b>${on.length}</b><span>صفحات تعمل</span></div><div><b>${on.reduce((n,c)=>n+c.settings.perDay,0)}</b><span>فيديو باليوم</span></div><div><b>${wait.length}</b><span>بانتظار موافقتك</span></div></div><div class="pad" style="grid-template-columns:1fr 1fr;padding-top:0"><button class="btn p" data-a="call">${I(IC.phone)}اتصل بالمدير</button><a class="btn" href="#team">افتح الجروب</a></div>`)+
-   (todo.length?sec("خطوات التجهيز",todo.map(row).join("")):"")+(wait.length?sec("بانتظار موافقتك",wait.map(task).join("")):"")+sec("آخر النشاط",actList(5))}},
- team(s){const tabs=`<div class="sub"><a href="#team" class="${s?"":"on"}">الجروب</a><a href="#team/members" class="${s?"on":""}">الأعضاء</a></div>`,call=`<button class="ic" data-a="call" aria-label="اتصل بالمدير">${I(IC.phone)}</button>`;
-  if(!s)return {title:"الفريق",chat:1,right:call,html:`<div class="chatw">${tabs}<div id="log" aria-live="polite"></div><form class="comp" id="gForm"><button type="button" class="btn" data-a="discuss">نقاش</button><input id="gTxt" autocomplete="off" aria-label="اكتب للفريق" placeholder="اكتب للفريق"><button class="btn p">إرسال</button></form></div>`};
+   (todo.length?sec("خطوات التجهيز",todo.map(row).join("")):"")+(wait.length?sec("بانتظار موافقتك",wait.map(task).join("")):"")+sec("الجروب",(LS("groupLog")||[]).slice(-3).map(m=>`<a class="row" href="#team">${m.who==="sys"?"":av(nameOf(m.who),whoColor(m.who))}<span>${m.who==="sys"?"":`<b>${esc(nameOf(m.who))}</b>`}<small>${esc(m.text.slice(0,110))}</small></span><span class="tag" style="flex:none">${when(m.t)}</span></a>`).join("")+(busy?`<p class="pad mute sm" id="live">${esc(nameOf(busy))} يكتب الآن…</p>`:(LS("groupLog")||[]).length?"":empty(LS("gkey")?"لا توجد رسائل بعد. افتح الجروب واضغط «نقاش».":"أضف مفتاح Gemini ليبدأ الفريق بالكلام.")))+sec("آخر النشاط",actList(5))}},
+ team(s){const tabs=`<div class="sub"><a href="#team" class="${s?"":"on"}">المحادثة</a><a href="#team/members" class="${s?"on":""}">الأعضاء</a></div>`,call=`<button class="ic" data-a="call" aria-label="اتصل بالمدير">${I(IC.phone)}</button>`;
+  if(!s)return {title:"الجروب",chat:1,right:call,html:`<div class="chatw">${tabs}<div id="log" aria-live="polite"></div><form class="comp" id="gForm"><button type="button" class="btn" data-a="discuss">نقاش</button><input id="gTxt" autocomplete="off" aria-label="اكتب للفريق" placeholder="اكتب للفريق"><button class="btn p">إرسال</button></form></div>`};
   const last=w=>(LS("groupLog")||[]).filter(m=>m.who===w).at(-1),st=(w,on)=>busy===w?["يكتب الآن","ok"]:on?["جاهز",""]:["متوقف",""];
-  return {title:"الفريق",right:call,html:tabs+sec("",`<div class="row">${av("المدير","#1d9bf0")}<span><b>المدير</b><small>${esc(last("boss")?.text.slice(0,70)||"يستلم طلباتك ويوزعها على الفريق")}</small></span><span class="tag ${st("boss",1)[1]}" style="flex:none">${st("boss",1)[0]}</span></div>`+
+  return {title:"الجروب",right:call,html:tabs+sec("",`<div class="row">${av("المدير","#1d9bf0")}<span><b>المدير</b><small>${esc(last("boss")?.text.slice(0,70)||"يستلم طلباتك ويوزعها على الفريق")}</small></span><span class="tag ${st("boss",1)[1]}" style="flex:none">${st("boss",1)[0]}</span></div>`+
    D.channels.map(c=>{const x=st(c.id,c.on);return `<a class="row" href="#pages/${esc(c.id)}">${av(c.worker,color(c.id))}<span><b>${esc(c.worker)}</b><small>مسؤول عن: ${esc(c.name)}</small><small>${esc(last(c.id)?.text.slice(0,70)||"")}</small></span><span class="tag ${x[1]}" style="flex:none">${x[0]}</span></a>`}).join(""))+info("تطلب من المدير، وهو يعطي الأوامر. الأعضاء يعملون عندما يكون التطبيق مفتوحاً.")}},
  pages(id,s){const c=byId(id);if(!c)return {title:"الصفحات",right:`<button class="ic" data-a="pageNew" aria-label="إضافة صفحة">${I(IC.plus)}</button>`,html:sec("",D.channels.map(c=>`<div class="row ${c.on?"":"off"}"><a href="#pages/${esc(c.id)}" class="row" style="padding:0;flex:1">${av(c.name,color(c.id))}<span><b>${esc(c.name)}</b><small>${esc(c.platforms.map(p=>PF[p]).join("، "))}</small></span></a>${sw("pageOn",c.id,c.on,"تشغيل "+c.name)}</div>`).join(""))+`<div class="pad"><button class="btn full" data-a="pageNew">إضافة صفحة</button></div>`+info(`حتى ${MAX} صفحات. المحتوى تحدده أنت أو تطلبه من المدير.`)};
   const tab=["topics","video"].includes(s)?s:"",u="#pages/"+esc(c.id),t0=c.topics.find(t=>t.on),q=D.queue.filter(x=>x.channel===c.id),ac=accOf(c.id);
@@ -160,18 +160,19 @@ const V={
    :`<div class="pad"><div class="frame"><b class="sm">${esc(c.name)}</b><span class="cap">${esc(t0?t0.name:"عنوان الفيديو")}</span><span class="mute sm">${esc(ac[0]?.handle||c.platforms.map(p=>PF[p]).join("، "))}<br>${c.settings.seconds} ثانية</span></div><p class="mute sm" style="text-align:center">مثال لشكل الفيديو، وليس فيديو حقيقياً.</p></div>`+sec("فيديوهات الصفحة",q.map(task).join("")||empty("لا توجد فيديوهات بعد."));
   return {title:c.name,back:"#pages",html:head+body}},
  tasks(){const g=(t,f,e)=>{const l=D.queue.filter(f);return sec(t,l.map(task).join("")||empty(e))};return {title:"المهام",html:g("بانتظار موافقتك",q=>q.step===5,"لا يوجد شيء بانتظارك.")+g("قيد العمل",q=>!(q.step>=5),D.agent==="on"?"لا يوجد عمل حالياً.":"صنع الفيديو غير مفعّل بعد. عند تفعيله ستظهر هنا مراحل كل فيديو.")+g("تم النشر",q=>q.step===6,"لم يُنشر شيء بعد.")+sec("سجل النشاط",actList(30))+`<div class="pad"><p class="mute sm">مراحل كل فيديو: ${STEPS.join("، ")}.</p></div>`}},
- settings(s){const S={accounts:"الحسابات",keys:"المفاتيح",sources:"مصادر الأخبار",info:"معلومات مهمة",data:"البيانات والحفظ"};
-  if(!S[s])return {title:"الإعدادات",html:sec("",row({t:"الحسابات",s:"يوتيوب، إنستغرام، تيك توك وغيرها",href:"#settings/accounts",tag:D.accounts.length||""})+row({t:"المفاتيح",s:"الذكاء الاصطناعي وخدمات الفيديو والنشر",href:"#settings/keys",tag:LS("gkey")?"":"ناقص",tc:"wait"})+row({t:"مصادر الأخبار",s:"المواقع التي يأخذ منها الفريق الأخبار",href:"#settings/sources",tag:D.sources.length})+row({t:"البيانات والحفظ",s:"الحفظ المباشر، النسخ، والحذف",href:"#settings/data"})+row({t:"معلومات مهمة",s:"اقرأها قبل الاستخدام",href:"#settings/info"}))+(deferred?`<div class="pad"><button class="btn p full" data-a="install">تثبيت التطبيق على الشاشة</button></div>`:info("لتثبيت التطبيق: من قائمة Chrome اختر «إضافة إلى الشاشة الرئيسية»."))};
+ settings(s){const S={accounts:"الحسابات",keys:"المفاتيح",team:"صوت المدير ونشاط الفريق",sources:"مصادر الأخبار",info:"معلومات مهمة",data:"البيانات والحفظ"};
+  if(!S[s])return {title:"الإعدادات",html:sec("",row({t:"الحسابات",s:"يوتيوب، إنستغرام، تيك توك وغيرها",href:"#settings/accounts",tag:D.accounts.length||""})+row({t:"المفاتيح",s:"الذكاء الاصطناعي وخدمات الفيديو والنشر",href:"#settings/keys",tag:LS("gkey")?"":"ناقص",tc:"wait"})+row({t:"صوت المدير ونشاط الفريق",s:"اختيار الصوت والنقاش اليومي",href:"#settings/team"})+row({t:"مصادر الأخبار",s:"المواقع التي يأخذ منها الفريق الأخبار",href:"#settings/sources",tag:D.sources.length})+row({t:"البيانات والحفظ",s:"الحفظ المباشر، النسخ، والحذف",href:"#settings/data"})+row({t:"معلومات مهمة",s:"اقرأها قبل الاستخدام",href:"#settings/info"}))+(deferred?`<div class="pad"><button class="btn p full" data-a="install">تثبيت التطبيق على الشاشة</button></div>`:window.NaimiNative?"":info("لتثبيت التطبيق: من قائمة Chrome اختر «إضافة إلى الشاشة الرئيسية»."))};
   const H={
    accounts:()=>info("أضف حسابك واختر الصفحة التي يتبع لها. إضافة الحساب لا تعطي أحداً صلاحية الدخول إليه، ولا تُكتب كلمة السر هنا أبداً. الربط للنشر التلقائي يتم لاحقاً بتسجيل دخول رسمي.")+sec("",D.accounts.map((a,i)=>row({t:pfName(a),s:`${a.handle} · ${byId(a.channel)?.name||"بدون صفحة"}`,a:"acc",i,tag:"النشر غير مفعّل"})).join("")||empty("لا توجد حسابات بعد."))+`<div class="pad"><button class="btn p full" data-a="acc" data-i="-1">إضافة حساب</button></div>`,
    keys:()=>{const done=LS("keysDone")||{},K=[["GEMINI_API_KEY","Gemini","كتابة نصوص الفيديو. مجاني بحد يومي.","https://aistudio.google.com/apikey"],["PEXELS_API_KEY","Pexels","مقاطع الفيديو. مجاني.","https://www.pexels.com/api/"],["TELEGRAM_BOT_TOKEN","تيليجرام","يرسل لك الفيديو للموافقة. مجاني.","https://t.me/BotFather"],...(LS("customKeys")||[]).map(k=>[k.name,k.label,k.use,""])];
      return sec("مفتاح الفريق",row({t:"Gemini",s:"المكالمات والجروب. يُحفظ على هذا الجهاز فقط.",a:"gkey",tag:LS("gkey")?"مضاف":"غير مضاف",tc:LS("gkey")?"ok":"wait"}))+sec("مفاتيح صنع الفيديو والنشر",info("هذه المفاتيح تُحفظ مخفية في GitHub وليس هنا، لأن الفيديو يُصنع هناك. اضغط على أي مفتاح لترى الخطوات.")+K.map(k=>row({t:k[1],s:k[2],a:"ghkey",i:k.join("\u0001"),tag:done[k[0]]?"أضفته":"غير مضاف",tc:done[k[0]]?"ok":""})).join(""))+`<div class="pad"><button class="btn full" data-a="keyNew">إضافة خانة مفتاح</button></div>`+info("استخدم خانة جديدة لأي خدمة نضيفها مستقبلاً. المفتاح الجديد يعمل بعد ربط خدمته بالمشروع.")},
+   team:()=>sec("صوت المدير",info("اضغط على الصوت لتسمعه.")+GV.map(([k,n])=>`<button class="row" data-a="voice" data-i="${k}" aria-pressed="${gv()===k}"><span><b>${n}</b></span><span class="tag ok" style="flex:none">${gv()===k?"مختار":""}</span></button>`).join("")+info("الصوت الطبيعي من Google وله حد يومي مجاني قليل. عندما ينتهي تكمل المكالمة بصوت الجهاز."))+sec("نشاط الفريق",`<div class="row"><span><b>نقاش يومي تلقائي</b><small>يبدأ الفريق نقاشاً عند أول فتح للتطبيق كل يوم. حوالي 4 رسائل من حدك المجاني.</small></span>${sw("autoSw","",!LS("autoOff"),"نقاش يومي تلقائي")}</div>`),
    sources:()=>info("يأخذ الفريق الأخبار من هذه المواقع فقط. الأفضل المواقع الرسمية.")+sec("",D.sources.map((x,i)=>row({t:x.name,s:x.url.replace(/^https:\/\//,"").split("/")[0],a:"src",i,tag:x.checked?"يعمل":"لم يُفحص",tc:x.checked?"ok":""})).join("")||empty("لا توجد مصادر."))+`<div class="pad"><button class="btn full" data-a="src" data-i="-1">إضافة مصدر</button></div>`,
    data:()=>sec("الحفظ المباشر",info("بدون هذا المفتاح تحفظ بالنسخ واللصق. معه يصبح الحفظ بضغطة واحدة.")+row({t:"مفتاح GitHub",s:"اختياري. يُحفظ على هذا الجهاز فقط.",a:"ghtok",tag:LS("ghtoken")?"مضاف":"غير مضاف",tc:LS("ghtoken")?"ok":""}))+sec("بياناتك",row({t:"نسخ كل الإعدادات",s:"الصفحات والمواضيع والحسابات، بدون المفاتيح",a:"export"})+`<div class="pad"><button class="btn bad full" data-a="wipeChat">حذف محادثات الفريق</button><button class="btn bad full" data-a="wipeAll">حذف كل شيء من هذا الجهاز</button></div>`)+info("الصفحات والمواضيع وأسماء الحسابات تُحفظ في ملف عام على GitHub، ويمكن لأي شخص رؤيتها. المفاتيح والمحادثات تبقى على جهازك."),
    info:()=>[["التكلفة",["التطبيق مجاني. استخدم مفاتيح بدون بطاقة دفع حتى لا تُحاسب.","للخدمات المجانية حد يومي. كل رسالة من أي عضو تُحسب، والنقاش الواحد حوالي 4 رسائل."]],["الخصوصية",["ما تقوله أو تكتبه للفريق يُرسل إلى Google، وتحويل صوتك إلى نص يتم عبر المتصفح.","لا تذكر كلمات سر أو معلومات شخصية."]],["الأخبار",["لا يوجد ذكاء اصطناعي دقيق 100%. راجع كل فيديو قبل الموافقة.","الفريق في المحادثة لا يرى أخبار اليوم."]],["الحقوق",["نستخدم فقط مقاطع مسموحة مثل Pexels، ونذكر مصدر الخبر.","لا تستخدم مقاطع أو موسيقى من حسابات أخرى."]],["النشر",["لا يُنشر شيء بدون موافقتك.","إنستغرام يحتاج حساباً احترافياً (Creator أو Business)، وهو مجاني.","قد تنزل فيديوهات يوتيوب «خاصة» في البداية حتى تراجع Google المشروع."]],["الاستمرارية",["التطبيق على حسابك في GitHub ولا يحتاج اشتراك Claude.","لا تحذف المستودع أو فروعه، حتى التي فيها اسم claude."]]].map(([t,l])=>sec(t,`<div class="pad"><ul class="t">${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`)).join("")+(LS("read")?"":`<div class="pad"><button class="btn p full" data-a="read">قرأتها</button></div>`)};
   return {title:S[s],back:"#settings",html:H[s]()}}
 };
-const TABS=[["home","الرئيسية"],["team","الفريق"],["pages","الصفحات"],["tasks","المهام"],["settings","الإعدادات"]];
+const TABS=[["home","الرئيسية"],["team","الجروب"],["pages","الصفحات"],["tasks","المهام"],["settings","الإعدادات"]];
 let deferred=null,shown="";
 function render(){if(!D)return;const f=document.activeElement?.dataset||{},key=view.join("/"),r=(V[view[0]]||V.home)(...view.slice(1));
   $("tabs").firstElementChild.innerHTML=TABS.map(([k,n])=>`<a href="#${k}" class="${k===view[0]?"on":""}" ${k===view[0]?'aria-current="page"':""}>${I(IC[k])}${n}</a>`).join("");
@@ -223,7 +224,8 @@ const A={
    const n=val("sN"),u=val("sU");if(!n)return"اكتب اسم المصدر";try{if(new URL(u).protocol!=="https:")throw 0}catch{return"الرابط يجب أن يبدأ بـ https://"}
    if(i<0)D.sources.push({id:"s"+Date.now().toString(36),name:n,url:u,checked:false});else{if(x.url!==u)x.checked=false;x.name=n;x.url=u}closeSheet();changed()})},
  srcDel(b){if(!twice(b))return;const [x]=D.sources.splice(+b.dataset.i,1);D.channels.forEach(c=>c.topics.forEach(t=>t.sources=t.sources.filter(k=>k!==x.id)));closeSheet();changed()},
- gkey:()=>keySheet(()=>render()),
+ gkey:()=>keySheet(()=>{location.hash="#team";daily()}),
+ autoSw(){LS("autoOff",LS("autoOff")?null:1);render()},voice:b=>pickVoice(b.dataset.i),
  gkeyDel(b){if(!twice(b))return;LS("gkey",null);LS("gmodel",null);closeSheet();render()},
  ghkey(b){const [n,l,u,url]=b.dataset.i.split("\u0001"),d=LS("keysDone")||{},own=(LS("customKeys")||[]).some(k=>k.name===n);
   sheet(esc(l),`<p>${esc(u)}</p><ol>${url?`<li><a href="${esc(url)}" target="_blank" rel="noopener">احصل على المفتاح</a>.</li>`:""}<li>انسخ هذا الاسم: <bdi><b>${esc(n)}</b></bdi></li><li>افتح GitHub، والصق الاسم في خانة Name والمفتاح في خانة Secret.</li></ol><button class="btn full" data-a="cp" data-i="${esc(n)}">نسخ الاسم</button><a class="btn full" href="${secretsURL}" target="_blank" rel="noopener">فتح GitHub</a>`+okb(d[n]?"إلغاء علامة الإضافة":"أضفته")+(own?del("keyDel",n,"حذف الخانة"):""),()=>{d[n]?delete d[n]:d[n]=1;LS("keysDone",d);closeSheet();render()})},
@@ -236,7 +238,7 @@ const A={
  ghtokDel(b){if(!twice(b))return;LS("ghtoken",null);closeSheet();render()},
  export:()=>copy(JSON.stringify(D,null,2)+"\n","تم نسخ الإعدادات"),
  wipeChat(b){if(!twice(b))return;["groupLog","agentMem","activity"].forEach(k=>LS(k,null));render();toast("تم الحذف")},
- wipeAll(b){if(!twice(b))return;["groupLog","agentMem","activity","gkey","gmodel","ghtoken","draft","savedCfg","customKeys","keysDone","read","newsDraft","posted","theme"].forEach(k=>LS(k,null));D=clone(BASE);render();toast("تم الحذف")},
+ wipeAll(b){if(!twice(b))return;["groupLog","agentMem","activity","autoDay","autoOff","ttsOff","gvoice",...GV.map(v=>"hi_"+v[0]),"gkey","gmodel","ghtoken","draft","savedCfg","customKeys","keysDone","read","newsDraft","posted","theme"].forEach(k=>LS(k,null));D=clone(BASE);render();toast("تم الحذف")},
  read(){LS("read",1);location.hash="#home"},
  undo(){D=clone(BASE);changed();if(view[0]==="pages"&&view[1]&&!byId(view[1]))location.hash="#pages"},
  save(b){if(LS("ghtoken"))return saveGH(b);sheet("حفظ التعديلات",`<ol><li>اضغط «نسخ الإعدادات».</li><li>افتح الملف على GitHub وامسح كل ما فيه.</li><li>الصق، ثم اضغط Commit changes.</li></ol><button class="btn p full" data-a="export">نسخ الإعدادات</button><a class="btn full" href="https://github.com/${REPO}/edit/${BRANCH}/${FILE}" target="_blank" rel="noopener">فتح الملف على GitHub</a><button class="btn full" data-a="ghtok">تفعيل الحفظ بضغطة واحدة</button>`)},
@@ -252,13 +254,16 @@ async function saveGH(b){b.disabled=true;const u=`https://api.github.com/repos/$
 
 /* ---------- Gemini: مفتاح المستخدم، من المتصفح مباشرة ---------- */
 const GAPI="https://generativelanguage.googleapis.com/v1beta/",SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function keySheet(then){sheet("مفتاح Gemini",`<p>الفريق يعمل بـ Gemini من Google. تحتاج مفتاحاً مجانياً مرة واحدة.</p><a class="btn full" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">احصل على مفتاح مجاني</a>`+inp("gk","الصق المفتاح هنا","","",'type="password" dir="ltr" autocomplete="off"')+`<p class="mute sm">يبقى على جهازك ويُرسل إلى Google فقط. استخدم مفتاحاً بدون دفع، ولا تذكر معلومات خاصة في المحادثة.</p>`+okb("حفظ")+(LS("gkey")?del("gkeyDel","","حذف المفتاح"):""),()=>{const k=val("gk");if(k.length<20)return"المفتاح غير مكتمل";LS("gkey",k);LS("gmodel",null);MODELS=null;closeSheet();render();then()})}
+function keySheet(then){sheet("مفتاح Gemini",`<p>الفريق يعمل بـ Gemini من Google. تحتاج مفتاحاً مجانياً مرة واحدة.</p><a class="btn full" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">احصل على مفتاح مجاني</a>`+inp("gk","الصق المفتاح هنا","","",'type="password" dir="ltr" autocomplete="off"')+`<p class="mute sm">يبقى على جهازك ويُرسل إلى Google فقط. استخدم مفتاحاً بدون دفع، ولا تذكر معلومات خاصة في المحادثة.</p>`+okb("حفظ")+(LS("gkey")?del("gkeyDel","","حذف المفتاح"):""),()=>{const k=val("gk");if(k.length<20)return"المفتاح غير مكتمل";const b=$("sheet").querySelector("[data-a=ok]"),old=LS("gkey");if(b.disabled)return;b.disabled=true;b.textContent="جاري فحص المفتاح…";LS("gkey",k);LS("gmodel",null);MODELS=NAMES=null;
+  names().then(()=>{toast("المفتاح يعمل");closeSheet();render();then()}).catch(e=>{LS("gkey",old);NAMES=null;toast(errText(e));b.disabled=false;b.textContent="حفظ"})})}
 const withKey=f=>{if(!D)return;LS("gkey")?f():keySheet(f)};
 async function api(path,body){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
   try{const x=await fetch(GAPI+path,{method:body?"POST":"GET",cache:"no-store",signal:ctl.signal,headers:{"x-goog-api-key":LS("gkey"),...(body?{"content-type":"application/json"}:{})},body:body&&JSON.stringify(body)}),j=await x.json().catch(()=>({}));
     if(!x.ok)throw Object.assign(new Error(j.error?.message||"HTTP "+x.status),{code:x.status});return j}finally{clearTimeout(t)}}
+let NAMES=null;const names=async()=>NAMES=NAMES||((await api("models?pageSize=200")).models||[]).map(m=>({n:m.name.replace("models/",""),g:m.supportedGenerationMethods}));
+const ver=n=>parseFloat(n.match(/gemini-([\d.]+)/)[1]);
 let MODELS=null; // أسماء النماذج بتتغير، فمنسأل Google شو المتاح ومنجرب الأحدث أول
-async function gen(contents,sys,tools){if(!MODELS){const ver=n=>parseFloat(n.match(/gemini-([\d.]+)/)[1]),l=((await api("models?pageSize=200")).models||[]).filter(m=>m.supportedGenerationMethods?.includes("generateContent")).map(m=>m.name.replace("models/","")).filter(n=>/^gemini-[\d.]+-flash(-lite)?$/.test(n)).sort((a,b)=>ver(b)-ver(a)||a.length-b.length),s=LS("gmodel");
+async function gen(contents,sys,tools){if(!MODELS){const l=(await names()).filter(m=>m.g?.includes("generateContent")).map(m=>m.n).filter(n=>/^gemini-[\d.]+-flash(-lite)?$/.test(n)).sort((a,b)=>ver(b)-ver(a)||a.length-b.length),s=LS("gmodel");
     if(!l.length)throw new Error("no model");MODELS=[...new Set([...(l.includes(s)?[s]:[]),...l])].slice(0,4)}
   let err;for(const m of [...MODELS]){try{const j=await api(`models/${m}:generateContent`,{systemInstruction:{parts:[{text:sys}]},contents,...(tools?{tools:TOOLS}:{})});MODELS=[m,...MODELS.filter(x=>x!==m)];LS("gmodel",m);return j}
     catch(e){err=e;if(![403,404,429,500,503].includes(e.code))throw e}}throw err}
@@ -267,7 +272,7 @@ async function turn(h,sys,tools,alive=()=>true){let out="";for(let i=0;i<5;i++){
     h.push(m); // كما هو: فيه توقيعات لازم ترجع لـ Gemini
     out=m.parts.filter(x=>x.text&&!x.thought).map(x=>x.text).join(" ").trim();const f=m.parts.filter(x=>x.functionCall);if(!f.length||!tools)break;
     h.push({role:"user",parts:f.map(x=>({functionResponse:{...(x.functionCall.id?{id:x.functionCall.id}:{}),name:x.functionCall.name,response:runTool(x.functionCall.name,x.functionCall.args)}}))})}return out}
-const errText=e=>e.code===429?"انتهى الحد المجاني حالياً. حاول لاحقاً.":[400,401,403].includes(e.code)?"Google رفض المفتاح. راجعه من الإعدادات.":navigator.onLine===false?"لا يوجد إنترنت.":"تعذر الوصول إلى Gemini. حاول مرة ثانية.";
+const errText=e=>e.code===429?"انتهى الحد المجاني حالياً. حاول لاحقاً.":[401,403].includes(e.code)||e.code===400&&/key/i.test(e.message)?"Google رفض المفتاح. راجعه من الإعدادات.":navigator.onLine===false?"لا يوجد إنترنت.":`تعذر الوصول إلى Gemini. حاول مرة ثانية.${e.code?" (رمز "+e.code+")":""}`;
 const CHP={type:"STRING",description:"page id"},STR={type:"STRING"},BOOL={type:"BOOLEAN"},PFS={type:"ARRAY",items:{type:"STRING",enum:Object.keys(PF)}},fn=(name,description,properties,required)=>({name,description,parameters:{type:"OBJECT",properties,required}});
 const TOOLS=[{functionDeclarations:[
  fn("add_page","Add a new page with its own new team member. Content can be anything the user wants",{name:STR,worker:{type:"STRING",description:"unique Arabic member name"},brief:{type:"STRING",description:"Arabic description of content and style"},platforms:PFS},["name","worker","brief","platforms"]),
@@ -296,11 +301,13 @@ ${x}`;
 
 /* ---------- الجروب: كل عضو طلب مستقل بشخصيته ---------- */
 let busy="";
+const whoColor=w=>w==="me"?"#536471":w==="boss"?"#1d9bf0":color(w);
 const nameOf=w=>w==="me"?"أنت":w==="boss"?"المدير":byId(w)?.worker||"عضو سابق";
-function gAdd(who,text){LS("groupLog",[...(LS("groupLog")||[]),{who,text:String(text).slice(0,900),t:Date.now()}].slice(-100));renderLog()}
+function gAdd(who,text){LS("groupLog",[...(LS("groupLog")||[]),{who,text:String(text).slice(0,900),t:Date.now()}].slice(-100));if(who!=="me"&&who!=="sys")act(`${nameOf(who)}: ${String(text).slice(0,70)}`);live()}
+const live=()=>{renderLog();if(view[0]==="home"||view[0]==="tasks"||view[1]==="members")render()};
 function renderLog(){const el=$("log");if(!el||!D)return;const l=LS("groupLog")||[];
-  el.innerHTML=(l.map(m=>m.who==="sys"?`<div class="note">${esc(m.text)}</div>`:`<div class="m">${av(nameOf(m.who),m.who==="me"?"#536471":m.who==="boss"?"#1d9bf0":color(m.who))}<div><div class="n">${esc(nameOf(m.who))} <small>${when(m.t)}</small></div><p>${esc(m.text)}</p></div></div>`).join("")||`<p class="mute">هنا ترى كلام الفريق مع بعضه وتشارك فيه. اكتب طلبك، أو اضغط «نقاش» ليتناقشوا بأفكار الفيديوهات القادمة.</p>`)+(busy?`<div class="note">${esc(nameOf(busy))} يكتب الآن…</div>`:"");el.scrollTop=1e7}
-async function member(who,sys,tools){busy=who;renderLog();const hist=(LS("groupLog")||[]).slice(-24).map(m=>(m.who==="sys"?"(إشعار)":m.who==="me"?"صاحب المشروع":nameOf(m.who))+": "+m.text).join("\n");
+  el.innerHTML=(l.map(m=>m.who==="sys"?`<div class="note">${esc(m.text)}</div>`:`<div class="m">${av(nameOf(m.who),whoColor(m.who))}<div><div class="n">${esc(nameOf(m.who))} <small>${when(m.t)}</small></div><p>${esc(m.text)}</p></div></div>`).join("")||`<p class="mute">هنا ترى كلام الفريق مع بعضه وتشارك فيه. اكتب طلبك، أو اضغط «نقاش» ليتناقشوا بأفكار الفيديوهات القادمة.</p>`)+(busy?`<div class="note">${esc(nameOf(busy))} يكتب الآن…</div>`:"");el.scrollTop=1e7}
+async function member(who,sys,tools){busy=who;live();const hist=(LS("groupLog")||[]).slice(-24).map(m=>(m.who==="sys"?"(إشعار)":m.who==="me"?"صاحب المشروع":nameOf(m.who))+": "+m.text).join("\n");
   const out=await turn([{role:"user",parts:[{text:`محادثة الجروب:\n${hist}\n\nاكتب رسالتك التالية فقط، بدون اسمك في أولها.`}]}],sys,tools);if(out)gAdd(who,out);return out||""}
 const workSys=c=>`أنت ${c.worker}، عضو في فريق NA_IMI ومسؤول عن صفحة «${c.name}». محتواها: ${c.brief}
 تكتب في جروب الفريق بلهجة شامية بسيطة، رسالة واحدة قصيرة. قدّم أفكاراً عملية لصفحتك أو اعتراضاً مفيداً. لا تغيّر إعدادات: اقترح والمدير يقرر.
@@ -311,7 +318,9 @@ async function round(txt,discuss){if(busy)return;if(txt)gAdd("me",txt);touched=n
     const team=D.channels.filter(c=>(c.on||touched.has(c.id))&&(discuss||touched.has(c.id)||said.includes(c.worker))).slice(0,3);
     for(const c of team)await member(c.id,workSys(c),false);
     if(discuss&&team.length)await member("boss",bossSys("أنت الآن في جروب مكتوب. لخّص النقاش لصاحب المشروع بجملتين، واسأله سؤالاً واحداً ليقرر."),false)}
-  catch(e){gAdd("sys",errText(e))}busy="";renderLog();if(view[0]==="team")render()}
+  catch(e){gAdd("sys",errText(e));act("لم يكتمل النقاش: "+errText(e))}busy="";live();if(view[0]==="team")render()}
+// أول فتح كل يوم (وأول ما ينضاف المفتاح): الفريق بيبدأ نقاش لحاله
+function daily(){const d=new Date().toDateString();if(!D||busy||!LS("gkey")||LS("autoOff")||LS("autoDay")===d)return;LS("autoDay",d);act("بدأ الفريق نقاش اليوم");round("",true)}
 document.addEventListener("submit",e=>{if(e.target.id!=="gForm")return;e.preventDefault();const v=val("gTxt");if(!v||busy)return;withKey(()=>{if($("gTxt"))$("gTxt").value="";round(v,false)})});
 
 /* ---------- المكالمة ---------- */
@@ -319,21 +328,36 @@ let C=null;$("cMic").innerHTML=I(IC.mic);$("cEnd").innerHTML=I(IC.phone);
 function say(who,t){if(!C)return;const p=document.createElement("p");p.className=who;p.textContent=t;$("cLog").append(p);$("cLog").scrollTop=1e7}
 const CST={listen:"يسمعك",think:"يفكر",speak:"يتكلم",idle:"المايك متوقف"};
 function state(s){$("call").dataset.s=s;$("cState").textContent=CST[s]}
-const hush=()=>window.speechSynthesis?.cancel();
+/* صوت Gemini الطبيعي. إذا خلص حده المجاني منرجع لصوت الجهاز حتى ما توقف المكالمة */
+const GV=[["Charon","رجل، هادئ"],["Achird","رجل، ودود"],["Puck","رجل، حيوي"],["Sulafat","امرأة، دافئة"],["Kore","امرأة، واثقة"],["device","صوت الجهاز (آلي، بدون حد يومي)"]],HI="أهلاً، كيف بقدر ساعدك؟",gv=()=>GV.some(v=>v[0]===LS("gvoice"))?LS("gvoice"):"Charon";
+let AC=null,SRC=null,SP=0;const wake=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch{}};
+const hush=()=>{SP++;window.speechSynthesis?.cancel();const x=SRC;SRC=null;if(x){x.onended=null;try{x.stop()}catch{}}};
+async function voiceData(t,voice){const day=new Date().toDateString(),off=LS("ttsOff")||{},keep=t===HI,k="hi_"+voice;if(keep&&LS(k))return LS(k);
+  const l=(await names()).map(m=>m.n).filter(n=>/^gemini-[\d.]+-flash(-lite)?-tts$/.test(n)&&off[n]!==day).sort((a,b)=>ver(b)-ver(a)||a.length-b.length);let err=Object.assign(new Error("no voice"),{code:429});
+  for(const m of l.slice(0,3)){try{const j=await api(`models/${m}:generateContent`,{contents:[{role:"user",parts:[{text:t,speechMetadata:{style:"Warm, relaxed phone call with a friend. Natural conversational pace. Accent: Levantine Arabic as spoken in Damascus, Syria."}}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}});
+      const d=j.candidates?.[0]?.content?.parts?.find(x=>x.inlineData)?.inlineData;if(!d)throw new Error("no audio");const o={d:d.data,m:d.mimeType||""};if(keep)LS(k,o);return o}
+    catch(e){err=e;if(e.code===429){off[m]=day;LS("ttsOff",off)}else if([401].includes(e.code))throw e}}throw err}
+async function playVoice(o,done){const b=Uint8Array.from(atob(o.d),c=>c.charCodeAt(0)),wav=b[0]===82&&b[1]===73&&b[2]===70;let a;
+  if(wav)a=await AC.decodeAudioData(b.buffer);else{const n=b.length>>1,v=new DataView(b.buffer);a=AC.createBuffer(1,n,+(o.m.match(/rate=(\d+)/)||[])[1]||24000);const c=a.getChannelData(0);for(let i=0;i<n;i++)c[i]=v.getInt16(i*2,true)/32768}
+  return ()=>{const x=AC.createBufferSource();x.buffer=a;x.connect(AC.destination);x.onended=()=>{if(SRC===x)SRC=null;done()};SRC=x;x.start();return a.duration}}
+function pickVoice(v){LS("gvoice",v);render();hush();if(v==="device"||!LS("gkey"))return;wake();const my=SP;toast("جاري تجهيز الصوت…");voiceData(HI,v).then(o=>playVoice(o,()=>{})).then(f=>my===SP&&f()).catch(e=>toast(e.code===429?"انتهى حد الصوت الطبيعي لليوم.":errText(e)))}
 async function ask(txt){const c=C;if(!c||c.busy||!txt.trim())return;c.busy=true;stopMic();hush();say("me",txt);state("think");const mark=c.h.length;c.h.push({role:"user",parts:[{text:txt}]});let out;
   try{out=await turn(c.h,bossSys("أنت الآن في مكالمة صوتية، وكلامك يُقرأ بصوت."),true,()=>C===c);if(C!==c)return;out=out||"تمام.";LS("agentMem",[...(LS("agentMem")||[]),{u:txt,a:out}].slice(-12))}
   catch(e){if(C!==c)return;c.h.length=mark;out=errText(e)}c.busy=false;say("ai",out);speak(out)}
-function speak(t){const c=C;if(!c)return;const S=window.speechSynthesis;let fin=false;const done=()=>{if(fin||C!==c)return;fin=true;clearTimeout(c.st);if(!c.busy)listen()};if(!S){done();return}
-  state("speak");const u=new SpeechSynthesisUtterance(t);u.lang="ar";const v=S.getVoices().find(v=>/^ar/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}u.onend=u.onerror=done;c.u=u;c.st=setTimeout(done,3000+t.length*130);S.speak(u)}
+function speak(t){const c=C;if(!c)return;hush();const my=SP;let fin=false;const done=()=>{if(fin||C!==c||my!==SP)return;fin=true;clearTimeout(c.st);if(!c.busy)listen()},guard=ms=>{clearTimeout(c.st);c.st=setTimeout(done,ms)};
+  const device=()=>{const S=window.speechSynthesis;if(!S){done();return}state("speak");const u=new SpeechSynthesisUtterance(t);u.lang="ar";const v=S.getVoices().find(v=>/^ar/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}u.onend=u.onerror=done;c.u=u;guard(3000+t.length*130);S.speak(u)};
+  if(gv()==="device"||!AC){device();return}
+  state("think");voiceData(t,gv()).then(o=>playVoice(o,done)).then(f=>{if(C!==c||my!==SP)return;state("speak");guard(f()*1000+3000)})
+   .catch(e=>{if(C!==c||my!==SP)return;if(!c.told){c.told=1;say("sys",e.code===429?"انتهى حد الصوت الطبيعي المجاني لليوم. نكمل بصوت الجهاز.":"الصوت الطبيعي غير متاح الآن. نكمل بصوت الجهاز.")}device()})}
 function stopMic(){const r=C?.r;if(r){C.r=null;r.onend=r.onresult=r.onerror=null;try{r.abort()}catch{}}}
 function listen(){const c=C;if(!c)return;stopMic();if(c.mute||!SR){state("idle");return}const r=c.r=new SR();let txt="",err="";r.lang="ar-SY";r.interimResults=true;state("listen");
   r.onresult=e=>{txt=[...e.results].map(x=>x[0].transcript).join(" ")};r.onerror=e=>{err=e.error};
   r.onend=()=>{if(C!==c||c.r!==r)return;c.r=null;if(txt.trim()){c.quiet=0;ask(txt)}else if(err==="not-allowed"||err==="service-not-allowed"){mute(true);say("sys","المايك غير مسموح. اسمح به من إعدادات المتصفح، أو اكتب.")}
     else if(++c.quiet>=4){mute(true);say("sys","توقف المايك لعدم وجود صوت. اضغط زر المايك للمتابعة.")}else setTimeout(()=>C===c&&!c.busy&&!c.r&&listen(),350)};try{r.start()}catch{mute(true)}}
 function mute(m){if(!C)return;C.mute=m;C.quiet=0;$("cMic").setAttribute("aria-pressed",m);if(m){stopMic();if(!C.busy)state("idle")}else if(!C.busy){hush();listen()}}
-function startCall(){C={h:(LS("agentMem")||[]).flatMap(x=>[{role:"user",parts:[{text:x.u}]},{role:"model",parts:[{text:x.a}]}]),quiet:0,mute:false,busy:false,t0:Date.now()};$("cLog").innerHTML="";$("cMic").setAttribute("aria-pressed","false");$("cTime").textContent="0:00";$("call").classList.add("on");
+function startCall(){wake();C={h:(LS("agentMem")||[]).flatMap(x=>[{role:"user",parts:[{text:x.u}]},{role:"model",parts:[{text:x.a}]}]),quiet:0,mute:false,busy:false,t0:Date.now()};$("cLog").innerHTML="";$("cMic").setAttribute("aria-pressed","false");$("cTime").textContent="0:00";$("call").classList.add("on");
   C.tm=setInterval(()=>{const s=Math.floor((Date.now()-C.t0)/1000);$("cTime").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`},500);act("مكالمة مع المدير");
-  if(!SR)say("sys","المتصفح لا يدعم المايك. افتح التطبيق من Chrome، أو اكتب.");const hi="أهلاً، كيف بقدر ساعدك؟";say("ai",hi);speak(hi)}
+  if(!SR)say("sys","المتصفح لا يدعم المايك. افتح التطبيق من Chrome، أو اكتب.");say("ai",HI);speak(HI)}
 function endCall(){if(!C)return;stopMic();clearInterval(C.tm);clearTimeout(C.st);C=null;hush();$("call").classList.remove("on");render()}
 $("cEnd").onclick=endCall;$("cMic").onclick=()=>mute(!C?.mute);$("cForm").onsubmit=e=>{e.preventDefault();const v=val("cTxt");if(!C||C.busy||!v)return;$("cTxt").value="";ask(v)};
 document.addEventListener("visibilitychange",()=>{if(document.hidden)endCall()});
